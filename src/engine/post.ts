@@ -128,6 +128,22 @@ export function createPost(renderer: WebGPURenderer, scene: Scene, camera: Camer
     target.multiplyMatrices(activeCamera.projectionMatrix, currentView);
   }
 
+  /* three keys each object's render state on the call depth it renders at, and the scene
+     pass renders one call deep, inside the post chain's own render. A compile or a render
+     called from outside the chain looks up depth 0, so the first frame would build every
+     object a second time, and recompile each InstancedMesh, whose shader names its own
+     matrix buffer. `run` makes its lookups at the scene pass's depth instead. */
+  function atScenePassDepth<T>(run: () => T): T {
+    const contexts = (renderer as unknown as { _renderContexts: { get(target: RenderTarget | null, mrt: MRTNode | null, depth?: number): unknown } })._renderContexts;
+    const get = contexts.get;
+    contexts.get = (target, mrt) => get.call(contexts, target, mrt, 1);
+    try {
+      return run();
+    } finally {
+      delete (contexts as { get?: unknown }).get;
+    }
+  }
+
   function updateMotionBlurMatrix() {
     computeViewProjection(currentViewProjection);
     if (!previousMatrixInitialized) {
@@ -164,11 +180,12 @@ export function createPost(renderer: WebGPURenderer, scene: Scene, camera: Camer
     },
     /* Compiles every object in the scene for the scene pass before the first frame, culling
        off, with async pipeline creation so the driver compiles in parallel off the main
-       thread. three's compileAsync awaits each pipeline in turn, so each object gets its own
-       call; one object per material and geometry layout goes first, because objects sharing
-       a material would otherwise each build its node graph while the first build is pending.
-       `onProgress` counts those first objects as they finish; the rest mostly reuse their
-       shaders and finish in a moment. */
+       thread. Hidden objects compile too: a pooled effect waits invisible until the run first
+       uses it, and would otherwise compile on that frame. three's compileAsync awaits each
+       pipeline in turn, so each object gets its own call; one object per material and geometry
+       layout goes first, because objects sharing a material would otherwise each build its
+       node graph while the first build is pending. `onProgress` counts those first objects as
+       they finish; the rest mostly reuse their shaders and finish in a moment. */
     async compileAsync(onProgress?: (done: number, total: number) => void) {
       const pass = scenePass as unknown as { renderTarget: RenderTarget; _mrt: MRTNode | null };
       pass.renderTarget.samples = sceneSamples;
@@ -176,9 +193,11 @@ export function createPost(renderer: WebGPURenderer, scene: Scene, camera: Camer
       const firsts = new Map<string, Object3D>();
       const rest: Object3D[] = [];
       const culled: Object3D[] = [];
-      scene.traverseVisible((object) => {
+      const hidden = new Set<Object3D>();
+      scene.traverse((object) => {
         const mesh = object as Object3D & { material?: { id: number } | Array<{ id: number }>; geometry?: { attributes: Record<string, unknown> } };
         if (!mesh.material) return;
+        if (!object.visible) hidden.add(object);
         if (object.frustumCulled) {
           culled.push(object);
           object.frustumCulled = false;
@@ -191,21 +210,18 @@ export function createPost(renderer: WebGPURenderer, scene: Scene, camera: Camer
       const total = firsts.size;
       let done = 0;
       onProgress?.(done, total);
-      /* three keys each object's render state on the call depth it renders at, and the scene
-         pass renders one call deep, inside the post chain's own render. compileAsync always
-         looks up depth 0, so the first frame would build every object a second time, and
-         recompile each InstancedMesh, whose shader names its own matrix buffer. compileAsync
-         makes that lookup before it first yields, so the override covers only these calls. */
-      const contexts = (renderer as unknown as { _renderContexts: { get(target: RenderTarget | null, mrt: MRTNode | null, depth?: number): unknown } })._renderContexts;
-      const get = contexts.get;
-      const compile = (objects: Object3D[], onCompiled?: () => void) => {
-        contexts.get = (target, mrt) => get.call(contexts, target, mrt, 1);
+      /* compileAsync looks its render state up before it first yields, so the depth override
+         covers only these calls. three skips an invisible object while it collects what to
+         compile, which it also does before it first yields. */
+      const compile = (objects: Object3D[], onCompiled?: () => void) => atScenePassDepth(() => Promise.all(objects.map((object) => {
+        const wasHidden = hidden.has(object);
+        if (wasHidden) object.visible = true;
         try {
-          return Promise.all(objects.map((object) => renderer.compileAsync(object, camera, scene).then(onCompiled)));
+          return renderer.compileAsync(object, camera, scene).then(onCompiled);
         } finally {
-          delete (contexts as { get?: unknown }).get;
+          if (wasHidden) object.visible = false;
         }
-      };
+      })));
       const previousTarget = renderer.getRenderTarget();
       const previousMrt = renderer.getMRT();
       renderer.setRenderTarget(pass.renderTarget);
@@ -216,6 +232,43 @@ export function createPost(renderer: WebGPURenderer, scene: Scene, camera: Camer
       } finally {
         renderer.setRenderTarget(previousTarget);
         renderer.setMRT(previousMrt);
+        for (const object of culled) object.frustumCulled = true;
+      }
+    },
+    /* Draws the scene pass once with every object shown and culling off, so each pipeline the
+       run can need exists before the first frame. compileAsync has built the shaders by then,
+       but not always the pipeline the draw asks for: three compiles a double-sided transparent
+       material after it has put the material's side back, so the back and front passes each
+       still create their own pipeline on the first draw. Lights stay as they are, because
+       showing one would change every lit shader. Call it behind the loading screen, before a
+       normal frame that draws over the result. */
+    warmUpPipelines() {
+      const pass = scenePass as unknown as { renderTarget: RenderTarget; _mrt: MRTNode | null };
+      const hidden: Object3D[] = [];
+      const culled: Object3D[] = [];
+      const reveal = (object: Object3D) => {
+        if ((object as { isLight?: boolean }).isLight) return;
+        if (!object.visible) {
+          hidden.push(object);
+          object.visible = true;
+        }
+        if (object.frustumCulled) {
+          culled.push(object);
+          object.frustumCulled = false;
+        }
+        for (const child of object.children) reveal(child);
+      };
+      reveal(scene);
+      const previousTarget = renderer.getRenderTarget();
+      const previousMrt = renderer.getMRT();
+      renderer.setRenderTarget(pass.renderTarget);
+      renderer.setMRT(pass._mrt);
+      try {
+        atScenePassDepth(() => renderer.render(scene, activeCamera));
+      } finally {
+        renderer.setRenderTarget(previousTarget);
+        renderer.setMRT(previousMrt);
+        for (const object of hidden) object.visible = false;
         for (const object of culled) object.frustumCulled = true;
       }
     },

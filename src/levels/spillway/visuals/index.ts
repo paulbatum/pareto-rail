@@ -138,7 +138,7 @@ export function createEnvironment(scene: Scene, renderer: WebGPURenderer) {
     scene.add(warm.body);
     warmSpotter = warm.body;
   }
-  warmUp = warmUpShaders(scene, [...enemyWarmUpObjects(ENEMY_COLORS), createLetterMesh('S', LETTER_COLORS), createFlareMesh(SIGNAL.flareCore, SIGNAL.flare)]);
+  warmUp = warmUpShaders(scene, [...enemyWarmUpObjects(ENEMY_COLORS), createLetterMesh('S', LETTER_COLORS), createFlareMesh(SIGNAL.flareCore, SIGNAL.flare), createMarker()]);
   return environment;
 }
 
@@ -367,8 +367,7 @@ function bracketGeometry(width: number) {
 const BRACKET_RED = bracketGeometry(0.06);
 const BRACKET_DARK = bracketGeometry(0.13);
 
-function attachMarker(record: EnemyRecord, scene: Scene) {
-  if (record.marker) return;
+function createMarker() {
   const marker = new Group();
   const dark = new Mesh(BRACKET_DARK, MARKER_DARK);
   const red = new Mesh(BRACKET_RED, MARKER_RED);
@@ -377,6 +376,12 @@ function attachMarker(record: EnemyRecord, scene: Scene) {
   red.position.z = 0.01;
   marker.add(dark, red);
   marker.userData.raildIgnoreOcclusion = true;
+  return marker;
+}
+
+function attachMarker(record: EnemyRecord, scene: Scene) {
+  if (record.marker) return;
+  const marker = createMarker();
   marker.userData.attachedAt = elapsed;
   record.marker = marker;
   scene.add(marker);

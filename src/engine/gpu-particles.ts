@@ -454,6 +454,19 @@ export function createGpuParticles(renderer: WebGPURenderer, options: GpuParticl
     }
   }
 
+  /* A kernel's pipeline compiles on its first dispatch. Dispatching all three on the first
+     update puts those compiles on the first frame, instead of on the first emit and the first
+     reset. Nothing has spawned before a dispatch succeeds, so the reset clears nothing, and
+     the spawn kernel does nothing with no requests. */
+  let kernelsWarmed = false;
+  function warmKernels() {
+    if (!dispatch(resetKernel)) return;
+    kernelsWarmed = true;
+    if (pending.length > 0) return;
+    requestCount.value = 0;
+    dispatch(spawnKernel);
+  }
+
   function flushRequests() {
     if (pending.length === 0) return;
     const batch = pending.splice(0, MAX_REQUESTS_PER_FRAME);
@@ -501,6 +514,7 @@ export function createGpuParticles(renderer: WebGPURenderer, options: GpuParticl
       frame += 1;
       dtUniform.value = Math.max(0, dt);
       timeUniform.value += Math.max(0, dt);
+      if (!kernelsWarmed) warmKernels();
       flushRequests();
       dispatch(updateKernel);
     },

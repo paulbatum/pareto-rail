@@ -356,10 +356,17 @@ function buildGodrays(config: GodraysStageConfig, input: LevelPostColorNode, con
 
 /* Both addon nodes render their pass from updateBefore, and nothing else in the frame drives
    them. At exactly zero intensity the blend contributes nothing, so the passes can be skipped;
-   any value above zero renders before it is read, so the first visible frame is a fresh one. */
+   any value above zero renders before it is read, so the first visible frame is a fresh one.
+   The first frame renders them whatever the intensity, so their shaders compile with the rest
+   of the chain instead of on the frame a level first raises it. */
 function skipPassWhileZero<T extends Node>(node: T, intensity: UniformNode<'float', number>) {
   const render = node.updateBefore.bind(node);
-  node.updateBefore = (frame) => (intensity.value === 0 ? undefined : render(frame));
+  let compiled = false;
+  node.updateBefore = (frame) => {
+    if (compiled && intensity.value === 0) return undefined;
+    compiled = true;
+    return render(frame);
+  };
 }
 
 /* three renders a light's shadow map only while a lit, shadow-receiving object is drawn.

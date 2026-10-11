@@ -347,12 +347,16 @@ export async function mountGame({ host, level, launchContext, onRunEnd, onProgre
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(app);
     stack.add(() => resizeObserver.disconnect());
-    /* The post chain's passes compile on the frame that first draws them. Draw one frame
-       while the loading screen still covers the canvas and wait for the GPU to finish it,
-       so the first frame the player sees does not stall. */
+    /* The post chain's passes compile on the frame that first draws them, and so does
+       whatever the level's first update switches on: compute kernels, a pass it had faded
+       out. Run one update, create the pipelines of objects the run has yet to show, and
+       draw one frame while the loading screen still covers the canvas, then wait for the
+       GPU to finish it, so the first frame the player sees does not stall. */
     onProgress?.({ stage: 'effects' });
     await nextFrame();
     if (signal?.aborted) return abort();
+    runtime.update(1 / 60, performance.now() / 1000);
+    post?.warmUpPipelines();
     if (post) post.render({ advanceMotionBlur: false });
     else renderer.render(scene, camera);
     await (renderer.backend as { device?: GPUDevice }).device?.queue.onSubmittedWorkDone();

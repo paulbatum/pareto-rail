@@ -126,8 +126,10 @@ export function createRibbonTrail(options: RibbonTrailOptions = {}): RibbonTrail
     across.push(new Vector4(1, 0, 0, 0));
     tangents.push(new Vector3(0, 0, 1));
   }
-  const pointsUniform = uniformArray<'vec4'>(points, 'vec4');
-  const acrossUniform = uniformArray<'vec4'>(across, 'vec4');
+  /* Named, because three otherwise names each buffer after its node id and every trail's
+     shader text differs: a pool of identical trails would compile one shader per trail. */
+  const pointsUniform = uniformArray<'vec4'>(points, 'vec4').setName('ribbonPoints');
+  const acrossUniform = uniformArray<'vec4'>(across, 'vec4').setName('ribbonAcross');
   const timeUniform = uniform(0);
 
   const geometry = createStripGeometry(pointCount);
