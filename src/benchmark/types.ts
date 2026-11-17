@@ -51,6 +51,8 @@ export interface BenchmarkHarness {
 export interface BenchmarkRunMetrics {
   generationWallTimeSeconds: number;
   totalWallTimeSeconds: number;
+  /** Codex service tier the run used, when one was requested (`priority` is fast mode). Shortens wall time only. */
+  serviceTier?: string;
   result: string;
   orchestrationTreatment: string;
   harness?: BenchmarkHarness;

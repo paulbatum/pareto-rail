@@ -8,7 +8,9 @@ The adapter is `scripts/benchmark/codex-cli.mjs`. It is pinned by the plan's mat
 
 Set per configuration in the plan row's `stage` block, not here:
 
-`model`, `effort`, `timeoutSeconds`, `budget.usd`, `networkAccess`, `enable-multi-agent`.
+`model`, `effort`, `timeoutSeconds`, `budget.usd`, `networkAccess`, `enable-multi-agent`, `serviceTier`.
+
+`serviceTier` (for example `"priority"`, Codex's fast mode) is optional and is a run condition rather than part of configuration identity: it speeds the model up without changing its behavior, so it shortens wall time and nothing else. The adapter refuses to launch unless the selected model's catalog entry advertises the tier — Codex itself would silently fall back to standard speed — and records the advertised and selected tiers in `selected-model.json`. The manifest's stage record carries the tier, and `result.json` records whether the session rollout's turn context confirms it, so wall times from a fast-mode run are never read against standard-speed ones unknowingly.
 
 ## Model and effort
 
@@ -62,6 +64,6 @@ A stage completes when `codex exec` exits zero, reports one session id, and repo
 
 ## Cost
 
-Measured after the run by ccusage against the run's isolated `CODEX_HOME`, per `benchmark/README.md`, "Cost". Codex is the harness for which ccusage attributes per-model tokens but not per-model cost, so `cost.models` carries token detail without a per-model `costUsd` and the run total stands.
+Measured after the run by ccusage against the run's isolated `CODEX_HOME`, per `benchmark/README.md`, "Cost". ccusage values tokens at standard rates, so a run on a priority service tier is valued at standard rates too: fast mode is treated as cost-equivalent. Codex is the harness for which ccusage attributes per-model tokens but not per-model cost, so `cost.models` carries token detail without a per-model `costUsd` and the run total stands.
 
 No usage counter is captured for this harness in practice: every Codex run on record writes `cost.reconciliation.status: "unavailable"`, where Claude runs write `agreed`. So a Codex cost figure rests on transcript replay with no second source to catch a replay that lost a message — the gap the cross-check exists to find. Treat the number as single-sourced. Where a resumed round does report a counter, it restates the whole session rather than that round's share, so the final round's counter would be the run's counter and rounds are never summed.

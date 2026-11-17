@@ -480,7 +480,7 @@ function EntrantRecordDetail({ record, themeTarget, onNavigate }: { record: Benc
       {run && (
         <dl className="catalog-stats">
           <div className="stat-cost"><dt>Generation cost</dt><dd>{formatCost(entrant.generationCost)}</dd></div>
-          <div><dt>Gen wall time</dt><dd title={`${count(Math.round(run.generationWallTimeSeconds))} seconds`}>{formatWallTime(run.generationWallTimeSeconds)}</dd></div>
+          <div><dt>Gen wall time</dt><dd title={`${count(Math.round(run.generationWallTimeSeconds))} seconds`}>{formatWallTime(run.generationWallTimeSeconds)}{run.serviceTier && <span className="run-condition"> · {run.serviceTier === 'priority' ? 'fast mode' : `${run.serviceTier} tier`}</span>}</dd></div>
           <TokenTotals models={run.models} />
           {entrant.linesOfCode !== undefined && (
             <div><dt>Lines of code</dt><dd title="Non-blank lines of authored TypeScript in the level's source">{count(entrant.linesOfCode)}</dd></div>

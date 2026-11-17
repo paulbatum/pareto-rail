@@ -336,10 +336,12 @@ function runMetrics(entrant, manifest, labels) {
     ...(model.usageSource !== undefined ? { usageSource: model.usageSource } : {}),
     ...(model.costUsd !== undefined ? { costUsd: Number(model.costUsd.toFixed(8)) } : {}),
   }));
+  const serviceTier = manifest.stages.find((stage) => typeof stage.serviceTier === 'string')?.serviceTier;
   const incomplete = manifest.stages.find((stage) => stage.result !== 'completed');
   return {
     generationWallTimeSeconds: Number(generationWallTimeSeconds.toFixed(3)),
     totalWallTimeSeconds: Number(totalWallTimeSeconds.toFixed(3)),
+    ...(serviceTier ? { serviceTier } : {}),
     result: incomplete?.result ?? 'completed',
     orchestrationTreatment: manifest.cost.orchestrationTreatment,
     harness: runHarness(entrant, manifest),

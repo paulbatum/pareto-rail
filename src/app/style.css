@@ -315,6 +315,7 @@ kbd { padding: 2px 7px; color: var(--muted); border: 1px solid var(--hairline); 
 .run-details.expanded > .run-details-body { padding-top: 0; }
 .run-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; margin: 0 0 14px; }
 .run-facts div { min-width: 0; }
+.run-condition { color: var(--muted); font-size: .85em; }
 .run-facts dt { color: var(--muted); font: 8px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
 .run-facts dd { margin: 4px 0 0; color: var(--ink); font: 10px/1.35 var(--mono); overflow-wrap: anywhere; }
 .model-usage-list > p { margin: 0 0 8px !important; color: var(--muted) !important; font: 8px var(--mono); letter-spacing: .12em; text-transform: uppercase; }

@@ -45,7 +45,7 @@ async function writeJson(filePath, value) {
 // the entrant's context intact instead of restarting against a worktree it does not remember.
 const CONTINUABLE_ADAPTERS = new Set(['claude-cli', 'pi-cli', 'prime-agent-cli']);
 
-const ADAPTERS = {
+export const ADAPTERS = {
   'codex-cli': {
     scriptPath: path.join(ROOT, 'scripts/benchmark/codex-cli.mjs'),
     stageDir: 'stages/solo/codex',
@@ -64,7 +64,10 @@ const ADAPTERS = {
     // re-declares it (workaround for https://github.com/openai/codex/issues/31814). Claude's Agent
     // tool needs no equivalent, so claude-cli has no delegation args.
     delegationArgs: ['--enable-multi-agent', 'true'],
-    stageArgs: (definition) => ['--network-access', String(codexNetworkAccess(definition))],
+    stageArgs: (definition) => [
+      '--network-access', String(codexNetworkAccess(definition)),
+      ...(definition.stage.serviceTier ? ['--service-tier', definition.stage.serviceTier] : []),
+    ],
   },
   'claude-cli': {
     scriptPath: path.join(ROOT, 'scripts/benchmark/claude-cli.mjs'),
@@ -605,6 +608,10 @@ function validateStage(value, label, errors) {
   if (!Number.isInteger(value.timeoutSeconds) || value.timeoutSeconds < 1) errors.push(`${label}.timeoutSeconds must be a positive integer.`);
   if (value.provider !== undefined) validateString(value.provider, `${label}.provider`, errors);
   if (value.networkAccess !== undefined && typeof value.networkAccess !== 'boolean') errors.push(`${label}.networkAccess must be a boolean.`);
+  if (value.serviceTier !== undefined) {
+    validateString(value.serviceTier, `${label}.serviceTier`, errors);
+    if (value.adapter !== 'codex-cli') errors.push(`${label}.serviceTier is only supported by the codex-cli adapter.`);
+  }
   if (value.sandbox !== undefined && typeof value.sandbox !== 'boolean') errors.push(`${label}.sandbox must be a boolean.`);
   if (value.autonomous !== undefined && typeof value.autonomous !== 'boolean') errors.push(`${label}.autonomous must be a boolean.`);
   if (value.autonomousGate !== undefined) validateString(value.autonomousGate, `${label}.autonomousGate`, errors);
@@ -696,7 +703,7 @@ async function prepareInputs(definition, materialsCommit, outputDirectory) {
   return { renderedPath };
 }
 
-function buildStageArgs({ adapter, definition, worktree, inputs, stageDirectory, resumeRound }) {
+export function buildStageArgs({ adapter, definition, worktree, inputs, stageDirectory, resumeRound }) {
   const stageArgs = [adapter.scriptPath, '--worktree', worktree.worktree, '--prompt', inputs.renderedPath, '--out', stageDirectory, '--model', definition.stage.model, '--effort', definition.stage.effort, '--timeout-seconds', String(definition.stage.timeoutSeconds)];
   if (definition.stage.budget) stageArgs.push('--budget-usd', String(definition.stage.budget.usd));
   if (definition.stage[adapter.binField]) stageArgs.push(adapter.binFlag, definition.stage[adapter.binField]);
@@ -924,7 +931,7 @@ function buildStages({ definition, adapter, cost, commandRecords, interruptedRou
   };
   const promptSha256 = renderedMeta.rendering.sha256;
   const delegationPromptSha256 = renderedMeta.delegation?.sha256;
-  const shared = { harness, sessionId: usage.sessionId, ...(rolloutArtifactSha256 ? { rolloutArtifactSha256 } : {}), outputArtifactSha256, ...timing, result: stageResult, entrantSandbox: entrantSandboxEnabled(definition), ...(sandboxUnavailable(definition) ? { sandboxUnavailable: true } : {}), ...(continuationRounds > 0 ? { continuationRounds } : {}), ...(interruptedRoundRecords.length > 0 ? { interruptedRounds: interruptedRoundRecords } : {}), ...(budget ? { budget } : {}) };
+  const shared = { harness, sessionId: usage.sessionId, ...(rolloutArtifactSha256 ? { rolloutArtifactSha256 } : {}), outputArtifactSha256, ...timing, result: stageResult, entrantSandbox: entrantSandboxEnabled(definition), ...(sandboxUnavailable(definition) ? { sandboxUnavailable: true } : {}), ...(continuationRounds > 0 ? { continuationRounds } : {}), ...(interruptedRoundRecords.length > 0 ? { interruptedRounds: interruptedRoundRecords } : {}), ...(budget ? { budget } : {}), ...(definition.stage.serviceTier ? { serviceTier: definition.stage.serviceTier } : {}) };
   const delegated = Boolean(definition.delegation) && cost.models.length > 1;
   const pricingSource = costBasis === 'rate-card' ? 'rate-card' : costTool;
 

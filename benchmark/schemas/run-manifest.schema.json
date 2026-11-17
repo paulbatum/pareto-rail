@@ -748,6 +748,11 @@
             }
           }
         },
+        "serviceTier": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Present only when the plan row requested a Codex service tier, such as priority (fast mode). A run condition that shortens wall time without changing model behavior; it is not part of configuration identity."
+        },
         "entrantSandbox": {
           "type": "boolean"
         },

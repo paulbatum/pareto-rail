@@ -80,7 +80,7 @@ export function GenerationDetails({ entrant, expanded = false }: { entrant: Reve
     <div className="run-details-body">
       <dl className="run-facts">
         <div><dt>Level ID</dt><dd>{entrant.levelId}</dd></div>
-        <div><dt>Generation</dt><dd title={`${run.generationWallTimeSeconds.toLocaleString('en-US')} seconds`}>{formatDuration(run.generationWallTimeSeconds)}</dd></div>
+        <div><dt>Generation</dt><dd title={`${run.generationWallTimeSeconds.toLocaleString('en-US')} seconds`}>{formatDuration(run.generationWallTimeSeconds)}{run.serviceTier && <span className="run-condition"> · {serviceTierNote(run.serviceTier)}</span>}</dd></div>
         <div><dt>Full run</dt><dd title={`${run.totalWallTimeSeconds.toLocaleString('en-US')} seconds`}>{formatDuration(run.totalWallTimeSeconds)}</dd></div>
         <div><dt>Result</dt><dd>{formatRunResult(run.result)}</dd></div>
         {run.harness && <div><dt>Harness</dt><dd>{run.harness.name} {run.harness.version}</dd></div>}
@@ -135,4 +135,8 @@ function formatRunResult(result: string): string {
   if (result === 'completed') return 'Completed';
   if (result === 'timed-out') return 'Timed out · playable output retained';
   return result.replaceAll('-', ' ');
+}
+
+function serviceTierNote(tier: string): string {
+  return tier === 'priority' ? 'fast mode' : `${tier} tier`;
 }

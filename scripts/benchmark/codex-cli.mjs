@@ -33,11 +33,12 @@ async function main() {
     [--budget-usd <positive-number>] \\
     [--codex-bin <path-or-command>] \\
     [--enable-multi-agent true] \\
+    [--service-tier <advertised-tier-id>] \\
     [--network-access <true|false>]`);
     return;
   }
   if (rest.length > 0) fail(`Unexpected argument: ${rest.join(' ')}.`);
-  assertOnlyOptions(options, new Set(['help', 'worktree', 'prompt', 'out', 'model', 'effort', 'timeout-seconds', 'budget-usd', 'codex-bin', 'enable-multi-agent', 'network-access']));
+  assertOnlyOptions(options, new Set(['help', 'worktree', 'prompt', 'out', 'model', 'effort', 'timeout-seconds', 'budget-usd', 'codex-bin', 'enable-multi-agent', 'service-tier', 'network-access']));
 
   const worktree = path.resolve(requireOption(options, 'worktree'));
   const promptPath = path.resolve(requireOption(options, 'prompt'));
@@ -48,6 +49,8 @@ async function main() {
   const budgetUsd = parseBudgetUsd(options['budget-usd']);
   const codexBin = options['codex-bin'] ?? 'codex';
   const enableMultiAgent = options['enable-multi-agent'] === 'true';
+  const requestedServiceTier = options['service-tier'];
+  if (requestedServiceTier !== undefined && !requestedServiceTier) fail('--service-tier must be a non-empty tier id.');
   const networkAccess = options['network-access'] === undefined ? true : parseBoolean(options['network-access'], '--network-access');
   const repositoryRoot = await primaryRepository(worktree);
   const outputDirectory = assertPrivateOrExternalPath(requireOption(options, 'out'), repositoryRoot);
@@ -76,6 +79,10 @@ async function main() {
   if (!modelRecord.supported_reasoning_levels?.some(({ effort: supported }) => supported === effort)) {
     fail(`Model ${model} does not support reasoning effort ${effort}.`);
   }
+  // Codex downgrades an unadvertised tier to standard speed with only an `error` item in the stream, so
+  // the tier is checked against the catalog here, before anything launches.
+  const advertisedServiceTiers = advertisedTierIds(modelRecord);
+  const serviceTier = selectServiceTier(model, requestedServiceTier, advertisedServiceTiers);
 
   await fs.writeFile(path.join(outputDirectory, 'model-catalog.json'), catalog.stdout, 'utf8');
   await fs.writeFile(path.join(outputDirectory, 'model-catalog.stderr.log'), catalog.stderr, 'utf8');
@@ -84,6 +91,8 @@ async function main() {
     displayName: modelRecord.display_name,
     supportedReasoningEfforts: modelRecord.supported_reasoning_levels.map(({ effort: supported }) => supported),
     selectedReasoningEffort: effort,
+    advertisedServiceTiers,
+    selectedServiceTier: serviceTier ?? null,
   });
 
   const finalMessage = path.join(outputDirectory, 'final-message.md');
@@ -131,6 +140,7 @@ async function main() {
     '-m', model,
     '-c', `model_reasoning_effort=${JSON.stringify(effort)}`,
     '-c', 'approval_policy="never"',
+    ...serviceTierArgs(serviceTier),
     // The profile must arrive as one inline TOML override: the `-c` dotted-path parser
     // splits keys on every `.`, which would mangle absolute grant paths. It must also be
     // re-declared despite `--ignore-user-config`, which drops the operator's
@@ -210,6 +220,7 @@ async function main() {
         '-m', model,
         '-c', `model_reasoning_effort=${JSON.stringify(effort)}`,
         '-c', 'approval_policy="never"',
+        ...serviceTierArgs(serviceTier),
         ...(networkAccess ? [] : ['-c', 'features.network_proxy=true']),
         '-c', 'default_permissions="entrant"',
         '-c', permissionProfile,
@@ -252,6 +263,10 @@ async function main() {
     budgetSummary = await writeBudgetSummary({ outputDirectory, budgetDirectory, budgetUsd, resumes, finalSpend });
   }
   const rollout = await captureRollout(sessionId, outputDirectory);
+  const serviceTierObservation = serviceTier === undefined ? undefined : await observeServiceTier(rollout, outputDirectory, serviceTier);
+  if (serviceTierObservation && serviceTierObservation.matched === false) {
+    console.error(`Warning: requested service tier ${serviceTier} but the rollout recorded ${JSON.stringify(serviceTierObservation.observed)}: ${serviceTierObservation.reason}`);
+  }
   await writeJson(path.join(outputDirectory, 'result.json'), {
     result: turn.result.code === 0 ? 'completed' : turn.result.timedOut ? 'timed-out' : 'failed',
     exitCode: turn.result.code,
@@ -261,11 +276,56 @@ async function main() {
     eventLogSha256: sha256(turn.result.stdout),
     stderrSha256: sha256(turn.result.stderr),
     rollout,
+    ...(serviceTierObservation ? { serviceTier: { requested: serviceTier, ...serviceTierObservation } } : {}),
     ...(budgetSummary ? { budget: { path: 'budget.json' } } : {}),
   });
 
   if (turn.result.code !== 0) process.exitCode = turn.result.code || 1;
   else console.log(JSON.stringify({ sessionId: turn.usage.sessionId, usage: turn.usage.normalized, wallTimeSeconds: turn.result.wallTimeSeconds }));
+}
+
+export function advertisedTierIds(modelRecord) {
+  return (modelRecord?.service_tiers ?? []).map(({ id }) => id).filter((id) => typeof id === 'string');
+}
+
+// Returns the tier to request, or undefined when none was asked for. Fails unless the model advertises it.
+export function selectServiceTier(model, requested, advertised) {
+  if (requested === undefined) return undefined;
+  if (!advertised.includes(requested)) {
+    fail(`Model ${model} does not advertise service tier ${requested}; advertised: ${advertised.length ? advertised.join(', ') : 'none'}.`);
+  }
+  return requested;
+}
+
+export function serviceTierArgs(serviceTier) {
+  return serviceTier === undefined ? [] : ['-c', `service_tier=${JSON.stringify(serviceTier)}`];
+}
+
+// Distinct `service_tier` values the rollout's turn contexts recorded (null when a context carries none).
+export function rolloutServiceTiers(rolloutContent) {
+  const seen = new Set();
+  for (const line of rolloutContent.split('\n')) {
+    if (!line.includes('"turn_context"')) continue;
+    let record;
+    try { record = JSON.parse(line); } catch { continue; }
+    if (record?.type !== 'turn_context') continue;
+    seen.add(record.payload?.service_tier ?? null);
+  }
+  return [...seen];
+}
+
+// Best-effort like rollout capture: never throws, but a missing or different tier is reported as
+// `matched: false` with the reason, so it shows in result.json and on stderr.
+async function observeServiceTier(rollout, outputDirectory, requested) {
+  if (!rollout.captured) return { matched: false, observed: [], reason: 'No rollout was captured to check.' };
+  try {
+    const observed = rolloutServiceTiers(await fs.readFile(path.join(outputDirectory, 'rollout.jsonl'), 'utf8'));
+    if (observed.length === 0) return { matched: false, observed, reason: 'The rollout contains no turn context.' };
+    const matched = observed.every((tier) => tier === requested);
+    return { matched, observed, ...(matched ? {} : { reason: 'A turn context did not record the requested tier.' }) };
+  } catch (error) {
+    return { matched: false, observed: [], reason: `Could not read the rollout: ${error instanceof Error ? error.message : String(error)}` };
+  }
 }
 
 async function runTurn({ executable, args, cwd, input, timeoutSeconds, outputDirectory, cliVersion, expectedSessionId, round }) {

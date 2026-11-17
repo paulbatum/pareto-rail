@@ -7,7 +7,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { BUDGET_ASSIGNMENT_PARAGRAPH, renderAssignment, renderDelegation } from './render-assignment.mjs';
 import { manifestErrors, resultFromArtifacts, shouldUnblind } from './results.mjs';
-import { assertSiblingSharedInputs, codexNetworkAccess, costBasisFor, dispositionFor, firstLevelOneHeading, interruptedRounds, loadRoundUsages, manifestNeedsRefresh, nextContinuationRound, reusableGateRecord, synthesizeDefinition, unpricedReasonFor, validateEntrantBaseline, validatePlan, validateRunDefinition } from './run.mjs';
+import { ADAPTERS, buildStageArgs, assertSiblingSharedInputs, codexNetworkAccess, costBasisFor, dispositionFor, firstLevelOneHeading, interruptedRounds, loadRoundUsages, manifestNeedsRefresh, nextContinuationRound, reusableGateRecord, synthesizeDefinition, unpricedReasonFor, validateEntrantBaseline, validatePlan, validateRunDefinition } from './run.mjs';
 import { assertMeasurable, collectSessionView, counterUnavailableReason, harnessCounters, harnessCountersForRounds, reconcileCost, reconciliationWarnings, summarizeCost } from './ccusage-cost.mjs';
 import { summarizeAgyCost } from './tokscale-cost.mjs';
 import { rateCardCost } from './rate-card.mjs';
@@ -15,6 +15,7 @@ import { createRecoverySnapshot, makePeriodicSnapshotter, restoreRecoverySnapsho
 import { assertScrubbedBaseline, scrubbedBaselineViolations } from './baseline-policy.mjs';
 import { extractUsage } from './prime-agent-cli.mjs';
 import { catalogListsModel, extractUsage as extractPiUsage } from './pi-cli.mjs';
+import { advertisedTierIds, selectServiceTier, rolloutServiceTiers, serviceTierArgs } from './codex-cli.mjs';
 import { entrantSandboxEnabled, sandboxUnavailable, sandboxWarning } from './entrant-sandbox.mjs';
 import { checkBenchmarkScope } from '../check-benchmark-scope.mjs';
 import {
@@ -127,6 +128,25 @@ assert.equal(entrantSandboxEnabled({ baselinePolicy: 'scrubbed', stage: { adapte
 assert.equal(sandboxUnavailable({ stage: { adapter: 'prime-agent-cli' } }), true);
 assert.match(sandboxWarning({ baselinePolicy: 'scrubbed', stage: { adapter: 'prime-agent-cli' } }), /Entrant sandbox unavailable for prime-agent-cli/);
 assert.equal(sandboxWarning({ baselinePolicy: 'scrubbed', stage: { adapter: 'pi-cli' } }), null);
+// Codex service tier (fast mode)
+const tierPlan = (stage) => { const copy = structuredClone(plan); Object.assign(copy.runs[0].stage, stage); return copy; };
+assert.deepEqual(validatePlan(tierPlan({ serviceTier: 'priority' })), []);
+assert.ok(validatePlan(tierPlan({ serviceTier: '' })).some((error) => error.includes('serviceTier')));
+assert.ok(validatePlan(tierPlan({ serviceTier: 5 })).some((error) => error.includes('serviceTier')));
+assert.ok(validatePlan(tierPlan({ adapter: 'claude-cli', serviceTier: 'priority' })).some((error) => error.includes('only supported by the codex-cli adapter')));
+const tierArgs = (stage) => buildStageArgs({ adapter: ADAPTERS['codex-cli'], definition: { baselinePolicy: 'open', stage: { adapter: 'codex-cli', model: 'm', effort: 'high', timeoutSeconds: 1, ...stage } }, worktree: { worktree: '/w' }, inputs: { renderedPath: '/p' }, stageDirectory: '/o' });
+assert.ok(tierArgs({ serviceTier: 'priority' }).join(' ').includes('--service-tier priority'));
+assert.ok(!tierArgs({}).includes('--service-tier'));
+assert.equal(selectServiceTier('m', undefined, ['priority']), undefined);
+assert.equal(selectServiceTier('m', 'priority', ['priority']), 'priority');
+assert.throws(() => selectServiceTier('m', 'bogus', ['priority']), /does not advertise service tier bogus/);
+assert.deepEqual(serviceTierArgs(undefined), []);
+assert.deepEqual(serviceTierArgs('priority'), ['-c', 'service_tier="priority"']);
+assert.deepEqual(advertisedTierIds({ service_tiers: [{ id: 'priority', name: 'Fast' }] }), ['priority']);
+assert.deepEqual(advertisedTierIds({}), []);
+assert.deepEqual(rolloutServiceTiers('{"type":"session_meta","payload":{}}\n{"type":"turn_context","payload":{"service_tier":"priority"}}\n{"type":"turn_context","payload":{"service_tier":"priority"}}\nnot json "turn_context"\n'), ['priority']);
+assert.deepEqual(rolloutServiceTiers('{"type":"turn_context","payload":{}}\n'), [null]);
+assert.deepEqual(rolloutServiceTiers(''), []);
 assert.deepEqual(dispositionFor({ kind: 'benchmark', passing: false, payload: { payloadCommit: 'a'.repeat(40) } }), { status: 'unadjudicated', reasonCode: 'required-gate-failed' });
 assert.deepEqual(dispositionFor({ kind: 'rehearsal', passing: true, payload: { payloadCommit: 'a'.repeat(40) } }), { status: 'rehearsal' });
 const duplicateSlotPlan = structuredClone(plan);
