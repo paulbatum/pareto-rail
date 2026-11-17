@@ -515,6 +515,12 @@
       "configurationId": "codex-sol-high"
     },
     {
+      "runId": "run-qv0xnwp1cz",
+      "levelId": "broadside-mtiu",
+      "themeId": "broadside",
+      "configurationId": "codex-gpt-6-2-sol-high"
+    },
+    {
       "runId": "run-rah3o96wxqcw",
       "levelId": "hull-run-ns5n",
       "themeId": "hull-run",

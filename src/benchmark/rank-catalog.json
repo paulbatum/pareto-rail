@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-29T22:58:32.182Z",
+  "generatedAt": "2026-11-17T22:42:04.355Z",
   "configurations": [
     {
       "id": "claude-fable-5-high",
@@ -57,6 +57,14 @@
       "modelName": "GPT-6.1 Sol",
       "workflowName": "solo",
       "primaryModel": "gpt-6.1-sol",
+      "effort": "high",
+      "workflowSummary": "One fresh unattended Codex session. The model plans, implements, reviews, and verifies its own level without subagents or operator feedback."
+    },
+    {
+      "id": "codex-gpt-6-2-sol-high",
+      "modelName": "GPT-6.2 Sol",
+      "workflowName": "solo",
+      "primaryModel": "gpt-6.2-sol",
       "effort": "high",
       "workflowSummary": "One fresh unattended Codex session. The model plans, implements, reviews, and verifies its own level without subagents or operator feedback."
     },
@@ -1924,6 +1932,40 @@
       "featured": true,
       "entrantBaseline": "bce6a97aa046c8b675661966f55da2ff218ee30d",
       "materialsCommit": "c347fec9b4263f66e4cb58de15ac89b16d576849"
+    },
+    {
+      "levelId": "broadside-mtiu",
+      "themeId": "broadside",
+      "configurationId": "codex-gpt-6-2-sol-high",
+      "modelName": "GPT-6.2 Sol",
+      "workflowName": "solo",
+      "generationCost": 1.9546436,
+      "linesOfCode": 2038,
+      "run": {
+        "generationWallTimeSeconds": 1020.466,
+        "totalWallTimeSeconds": 1116.933,
+        "serviceTier": "priority",
+        "result": "completed",
+        "orchestrationTreatment": "none",
+        "harness": {
+          "name": "Codex CLI",
+          "version": "0.169.0"
+        },
+        "models": [
+          {
+            "modelName": "gpt-6.2-sol",
+            "role": "solo",
+            "inputTokens": 203378,
+            "outputTokens": 63951,
+            "cacheReadTokens": 9083776,
+            "cacheWriteTokens": 0,
+            "reasoningTokens": 14855
+          }
+        ]
+      },
+      "thumbnailPath": "/level-content/broadside-mtiu/hero.avif",
+      "entrantBaseline": "bce6a97aa046c8b675661966f55da2ff218ee30d",
+      "materialsCommit": "0cb8da5703e2969a72f02cdbf3d4a98a9a065ed0"
     },
     {
       "levelId": "broadside-ob3c",

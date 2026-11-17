@@ -68,6 +68,13 @@ export const configurationLabels = {
     effort: 'high',
     workflowSummary: 'One fresh unattended Codex session. The model plans, implements, reviews, and verifies its own level without subagents or operator feedback.',
   },
+  'codex-gpt-6-2-sol-high': {
+    modelName: 'GPT-6.2 Sol',
+    workflowName: 'solo',
+    primaryModel: 'gpt-6.2-sol',
+    effort: 'high',
+    workflowSummary: 'One fresh unattended Codex session. The model plans, implements, reviews, and verifies its own level without subagents or operator feedback.',
+  },
   'codex-gpt-6-astra-max': {
     modelName: 'GPT-6 Astra',
     workflowName: 'solo',
@@ -228,6 +235,7 @@ export const PUBLISHED_CONFIGURATIONS = new Set([
   'codex-gpt-6-astra-high',
   'codex-gpt-6-astra-max',
   'codex-gpt-6-1-sol-high',
+  'codex-gpt-6-2-sol-high',
   'agy-gemini-3-6-flash-high',
   'agy-gemini-3-7-flash-high',
   'agy-gemini-3-8-flash-high',

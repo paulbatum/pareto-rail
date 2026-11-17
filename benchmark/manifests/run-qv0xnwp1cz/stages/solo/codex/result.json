@@ -1,0 +1,21 @@
+{
+  "result": "completed",
+  "exitCode": 0,
+  "timedOut": false,
+  "sessionId": "01a1eb92-39b9-7110-ac69-ac55c07504b9",
+  "usageSha256": "b8f527a3cd8ad1c06f275c876f69922c7397836701dcf6229ec7838260680594",
+  "eventLogSha256": "fc0bfc9c05573590b08dd3df5ae95ebde55327388332bae4265e846e43a1ccfc",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "rollout": {
+    "captured": true,
+    "sourcePath": "/home/pbatum/vibes/raild/benchmark/private/runs/run-qv0xnwp1cz/harness-home/sessions/2026/11/17/rollout-2026-11-17T14-13-11-01a1eb92-39b9-7110-ac69-ac55c07504b9.jsonl",
+    "sha256": "5e306a140d09246026f3dbf6aeed96adbc8db30b3a5d7c5c41e2365b0f757b25"
+  },
+  "serviceTier": {
+    "requested": "priority",
+    "matched": true,
+    "observed": [
+      "priority"
+    ]
+  }
+}

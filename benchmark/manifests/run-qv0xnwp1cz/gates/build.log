@@ -1,0 +1,73 @@
+
+> pareto-rail@0.0.0 build
+> prisma generate && npm run validate:level-catalog && vite build
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+┌─────────────────────────────────────────────────────────┐
+│  Update available 7.8.0 -> 8.0.0-rc.34                  │
+│                                                         │
+│  This is a major update - please follow the guide at    │
+│  https://pris.ly/d/major-version-upgrade                │
+│                                                         │
+│  Run the following to update                            │
+│    npm i --save-dev prisma@latest                       │
+│    npm i @prisma/client@latest                          │
+└─────────────────────────────────────────────────────────┘
+
+✔ Generated Prisma Client (7.8.0) to ./src/generated/prisma in 64ms
+
+
+> pareto-rail@0.0.0 validate:level-catalog
+> node scripts/validate-level-catalog.mjs
+
+Validated 13 discovered benchmark level module(s).
+vite v8.1.3 building client environment for production...
+[2Ktransforming...✓ 266 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                3.88 kB │ gzip:   1.50 kB
+dist/assets/index-BrjXyBms.css                47.07 kB │ gzip:   9.65 kB
+dist/assets/events-C-SlUeJz.js                 0.20 kB │ gzip:   0.16 kB
+dist/assets/spawn-patterns-Cq7vLtQX.js         0.22 kB │ gzip:   0.16 kB
+dist/assets/audio-trace-GtutyGgA.js            0.40 kB │ gzip:   0.27 kB
+dist/assets/speed-profile-W-oLAii7.js          0.70 kB │ gzip:   0.43 kB
+dist/assets/client-tip-BCJRcgTc.js             0.82 kB │ gzip:   0.42 kB
+dist/assets/rail-pacer-CQdiv32n.js             1.16 kB │ gzip:   0.49 kB
+dist/assets/arrangement-DbzrCudz.js            1.20 kB │ gzip:   0.61 kB
+dist/assets/visual-kit-Cedye6H9.js             1.60 kB │ gzip:   0.75 kB
+dist/assets/hostile-shot-DVBMHmTp.js           1.68 kB │ gzip:   0.75 kB
+dist/assets/camera-feel-DkkeR8AH.js            1.86 kB │ gzip:   1.01 kB
+dist/assets/audio-voices-D2Xsr6xr.js           2.24 kB │ gzip:   0.91 kB
+dist/assets/environment-kit-C64fnoQR.js        2.34 kB │ gzip:   1.12 kB
+dist/assets/glyphs-DALqayjc.js                 2.43 kB │ gzip:   0.53 kB
+dist/assets/BufferGeometryUtils-BfyY4Spk.js    3.78 kB │ gzip:   1.10 kB
+dist/assets/perf-overlay-B13kqucl.js           5.76 kB │ gzip:   2.27 kB
+dist/assets/music-time-CWrSrMmP.js             5.99 kB │ gzip:   2.22 kB
+dist/assets/prism-DHK-2Mup.js                 14.65 kB │ gzip:   5.89 kB
+dist/assets/mass-driver-bczy-DEoihQY5.js      14.92 kB │ gzip:   5.99 kB
+dist/assets/rezdle-C8IF_aUW.js                17.55 kB │ gzip:   7.01 kB
+dist/assets/skyhook-9uib-le2SbRn-.js          18.82 kB │ gzip:   7.59 kB
+dist/assets/mass-driver-7rkv-BKr1dq9V.js      19.48 kB │ gzip:   8.31 kB
+dist/assets/hull-run-cvs3-Dj54ToKT.js         21.63 kB │ gzip:   8.71 kB
+dist/assets/skyhook-81u5-JvpA1yOr.js          22.44 kB │ gzip:   9.01 kB
+dist/assets/hull-run-ns5n-ClEmHCCh.js         22.55 kB │ gzip:   8.70 kB
+dist/assets/GameFrame-Cvol4i-t.js             22.58 kB │ gzip:   7.37 kB
+dist/assets/rush-CEeO4ozm.js                  25.81 kB │ gzip:   9.44 kB
+dist/assets/mass-driver-9281-D2mRUTs9.js      29.84 kB │ gzip:  11.53 kB
+dist/assets/audio-kit-CpSLw_7A.js             30.53 kB │ gzip:  10.41 kB
+dist/assets/broadside-mtiu-BthQzRTN.js        50.08 kB │ gzip:  20.25 kB
+dist/assets/mass-driver-esvz-DmEZifCV.js      50.12 kB │ gzip:  17.33 kB
+dist/assets/crystal-DKOeALJS.js               52.35 kB │ gzip:  17.42 kB
+dist/assets/mass-driver-vyxj-DsYLTnlm.js      59.33 kB │ gzip:  20.51 kB
+dist/assets/mass-driver-wo4m-C8PrcsMX.js      63.02 kB │ gzip:  20.50 kB
+dist/assets/skyhook-snxd-D6ebLPGS.js          72.34 kB │ gzip:  24.44 kB
+dist/assets/helios-GCt-LYc6.js                73.41 kB │ gzip:  24.06 kB
+dist/assets/skyhook-lkor-D37S9lqD.js          75.51 kB │ gzip:  24.98 kB
+dist/assets/three.core-pjYaL7l0.js           248.11 kB │ gzip:  65.56 kB
+dist/assets/index-DVunzXYH.js                298.27 kB │ gzip:  90.29 kB
+dist/assets/word-data-bEQzhfW8.js            622.40 kB │ gzip: 206.10 kB
+dist/assets/three.tsl-c5K8MTFg.js            649.19 kB │ gzip: 182.20 kB
+
+✓ built in 539ms

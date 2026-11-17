@@ -1,0 +1,5 @@
+Built **Broadside** (`broadside-mtiu`), a 60-second fleet battle. Launch from the flagship’s deck, skim beneath a friendly broadside, rake the enemy keel batteries, then make two passes on the enemy flagship. A successful strike breaks the ship apart as the camera pulls back and the orchestral score reprises the launch theme.
+
+Added the [gallery card](/tmp/pareto-rail-run-qv0xnwp1cz/docs/level-gallery.md:157) and [gameplay overview](/tmp/pareto-rail-run-qv0xnwp1cz/public/level-content/broadside-mtiu/overview.png).
+
+Typecheck, production build, benchmark scope, and floor checks passed with zero target occlusion warnings. The perfect simulation won in 60 seconds. The seeded imperfect run cleared all three generators and two of three power relays. I reviewed the victory pullback with bloom off in the snapshot renderer. A hardware WebGPU playtest remains for close-pass readability and the final audio mix.

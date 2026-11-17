@@ -1,0 +1,30 @@
+{
+  "command": [
+    "/home/pbatum/.nvm/versions/node/v22.19.0/bin/node",
+    "/home/pbatum/vibes/raild/scripts/benchmark/codex-cli.mjs",
+    "--worktree",
+    "/tmp/pareto-rail-run-qv0xnwp1cz",
+    "--prompt",
+    "/home/pbatum/vibes/raild/benchmark/private/runs/run-qv0xnwp1cz/rendered-assignment.md",
+    "--out",
+    "/home/pbatum/vibes/raild/benchmark/private/runs/run-qv0xnwp1cz/stages/solo/codex",
+    "--model",
+    "gpt-6.2-sol",
+    "--effort",
+    "high",
+    "--timeout-seconds",
+    "43200",
+    "--network-access",
+    "true",
+    "--service-tier",
+    "priority"
+  ],
+  "exitCode": 0,
+  "startedAt": "2026-11-17T22:13:10.102Z",
+  "finishedAt": "2026-11-17T22:31:09.200Z",
+  "wallTimeSeconds": 1021.1985271,
+  "stdoutSha256": "94d13c149cbe002aae485bfba7f3cce3ad9868fd91e46ec6c9682d45bd4bf1c5",
+  "stderrSha256": "9e0abb3c2819c2dc28a1edc9cf10b8b0db4306abede505f8248454379786766a",
+  "stdout": "{\"sessionId\":\"01a1eb92-39b9-7110-ac69-ac55c07504b9\",\"usage\":{\"inputTokens\":9287154,\"outputTokens\":63951,\"cacheReadInputTokens\":9083776,\"reasoningTokens\":14855,\"vendorFields\":{\"input_tokens\":9287154,\"cached_input_tokens\":9083776,\"cache_write_input_tokens\":0,\"output_tokens\":63951,\"reasoning_output_tokens\":14855}},\"wallTimeSeconds\":1020.4663872149999}\n",
+  "stderr": "Warning: requested service tier priority but the rollout recorded [null]: A turn context did not record the requested tier.\n"
+}
