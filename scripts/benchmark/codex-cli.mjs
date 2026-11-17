@@ -301,15 +301,16 @@ export function serviceTierArgs(serviceTier) {
   return serviceTier === undefined ? [] : ['-c', `service_tier=${JSON.stringify(serviceTier)}`];
 }
 
-// Distinct `service_tier` values the rollout's turn contexts recorded (null when a context carries none).
+// Distinct `service_tier` values the rollout's `thread_settings_applied` events recorded (null when an
+// event carries none). Codex records the thread's tier there, not in its per-turn `turn_context`.
 export function rolloutServiceTiers(rolloutContent) {
   const seen = new Set();
   for (const line of rolloutContent.split('\n')) {
-    if (!line.includes('"turn_context"')) continue;
+    if (!line.includes('"thread_settings_applied"')) continue;
     let record;
     try { record = JSON.parse(line); } catch { continue; }
-    if (record?.type !== 'turn_context') continue;
-    seen.add(record.payload?.service_tier ?? null);
+    if (record?.payload?.type !== 'thread_settings_applied') continue;
+    seen.add(record.payload.thread_settings?.service_tier ?? null);
   }
   return [...seen];
 }
@@ -320,9 +321,9 @@ async function observeServiceTier(rollout, outputDirectory, requested) {
   if (!rollout.captured) return { matched: false, observed: [], reason: 'No rollout was captured to check.' };
   try {
     const observed = rolloutServiceTiers(await fs.readFile(path.join(outputDirectory, 'rollout.jsonl'), 'utf8'));
-    if (observed.length === 0) return { matched: false, observed, reason: 'The rollout contains no turn context.' };
+    if (observed.length === 0) return { matched: false, observed, reason: 'The rollout records no thread settings.' };
     const matched = observed.every((tier) => tier === requested);
-    return { matched, observed, ...(matched ? {} : { reason: 'A turn context did not record the requested tier.' }) };
+    return { matched, observed, ...(matched ? {} : { reason: 'A thread settings event did not record the requested tier.' }) };
   } catch (error) {
     return { matched: false, observed: [], reason: `Could not read the rollout: ${error instanceof Error ? error.message : String(error)}` };
   }

@@ -10,7 +10,7 @@ Set per configuration in the plan row's `stage` block, not here:
 
 `model`, `effort`, `timeoutSeconds`, `budget.usd`, `networkAccess`, `enable-multi-agent`, `serviceTier`.
 
-`serviceTier` (for example `"priority"`, Codex's fast mode) is optional and is a run condition rather than part of configuration identity: it speeds the model up without changing its behavior, so it shortens wall time and nothing else. The adapter refuses to launch unless the selected model's catalog entry advertises the tier — Codex itself would silently fall back to standard speed — and records the advertised and selected tiers in `selected-model.json`. The manifest's stage record carries the tier, and `result.json` records whether the session rollout's turn context confirms it, so wall times from a fast-mode run are never read against standard-speed ones unknowingly.
+`serviceTier` (for example `"priority"`, Codex's fast mode) is optional and is a run condition rather than part of configuration identity: it speeds the model up without changing its behavior, so it shortens wall time and nothing else. The adapter refuses to launch unless the selected model's catalog entry advertises the tier — Codex itself would silently fall back to standard speed — and records the advertised and selected tiers in `selected-model.json`. The manifest's stage record carries the tier, and `result.json` records whether the session rollout's thread settings confirm it, so wall times from a fast-mode run are never read against standard-speed ones unknowingly.
 
 ## Model and effort
 
