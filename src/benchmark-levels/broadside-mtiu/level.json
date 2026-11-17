@@ -1,0 +1,9 @@
+{
+  "id": "broadside-mtiu",
+  "title": "Broadside",
+  "contentImages": {
+    "hero": "/level-content/broadside-mtiu/hero.avif",
+    "overview": "/level-content/broadside-mtiu/overview.avif",
+    "start": "/level-content/broadside-mtiu/start.avif"
+  }
+}
