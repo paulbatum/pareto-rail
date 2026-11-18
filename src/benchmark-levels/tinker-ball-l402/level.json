@@ -1,4 +1,9 @@
 {
   "id": "tinker-ball-l402",
-  "title": "Tinker Ball"
+  "title": "Tinker Ball",
+  "contentImages": {
+    "hero": "/level-content/tinker-ball-l402/hero.avif",
+    "overview": "/level-content/tinker-ball-l402/overview.avif",
+    "start": "/level-content/tinker-ball-l402/start.avif"
+  }
 }

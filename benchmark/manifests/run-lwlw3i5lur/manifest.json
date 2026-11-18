@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 2,
+  "benchmarkVersion": "v1",
+  "runId": "run-lwlw3i5lur",
+  "slotId": "klhz",
+  "configuration": {
+    "id": "codex-gpt-6-2-astra-high"
+  },
+  "theme": {
+    "id": "skyhook",
+    "path": "benchmark/themes/skyhook.md",
+    "sha256": "13c81750545f54ff014f2ba56938a39efce81717ca7a78c42908712320071fa8"
+  },
+  "baseline": {
+    "materialsCommit": "8d1ffe738a2886b88c25563e454c197d0b05b119",
+    "entrantBaseline": {
+      "kind": "git-commit",
+      "identifier": "b8934c6691eb1a59040774e7ec0ab7c75c2011f2"
+    },
+    "guard": {
+      "policy": "open",
+      "violations": [
+        {
+          "path": "benchmark/",
+          "reason": "the tracked benchmark tree is present"
+        },
+        {
+          "path": "scripts/benchmark",
+          "reason": "controller harness or corpus-enumerating suite is present, which names other entrants and the contamination audit"
+        },
+        {
+          "path": "src/benchmark/domain.test.ts",
+          "reason": "controller harness or corpus-enumerating suite is present, which names other entrants and the contamination audit"
+        }
+      ]
+    }
+  },
+  "recipe": {
+    "path": "benchmark/recipes/codex-cli.md",
+    "sha256": "d935202d5ac0610164be8484e3160a82674dda5a4509dcca83e469e9464e59f3"
+  },
+  "controller": {
+    "commit": "478a0e0b117c90b509a3ba00b835b859125e0967"
+  },
+  "timing": {
+    "startedAt": "2026-11-18T04:02:48.668Z",
+    "finishedAt": "2026-11-18T04:19:12.372Z",
+    "wallTimeSeconds": 983.704
+  },
+  "stages": [
+    {
+      "id": "solo",
+      "role": "solo",
+      "model": {
+        "provider": "OpenAI Codex subscription",
+        "snapshotId": "gpt-6.2-astra"
+      },
+      "promptSha256": "0b5d1c038290f45c6c62f13c8b892cb61078565372322b573cdb709b5f712af4",
+      "harness": {
+        "name": "Codex CLI",
+        "version": "codex-cli 0.169.0"
+      },
+      "sessionId": "01a1ecd2-65f2-7f42-b4d6-738feb53a182",
+      "rolloutArtifactSha256": "34fc2f0ea62fd05a03f81043806a607e56b9125d9d63fdf2024ab8dea943ea94",
+      "outputArtifactSha256": "c98547b6bd467355e28aacc41d52bb0249fa34778dbc9d2a5db3bfd874a13145",
+      "startedAt": "2026-11-18T04:02:53.499Z",
+      "finishedAt": "2026-11-18T04:19:00.417Z",
+      "wallTimeSeconds": 896.263647319,
+      "result": "completed",
+      "entrantSandbox": false,
+      "serviceTier": "priority",
+      "usage": {
+        "inputTokens": 140046,
+        "outputTokens": 39190,
+        "cacheReadInputTokens": 5559808,
+        "reasoningTokens": 9197
+      },
+      "pricing": {
+        "status": "measured",
+        "costUsd": 4.9118911999999995,
+        "source": "ccusage"
+      }
+    }
+  ],
+  "cost": {
+    "currency": "USD",
+    "status": "measured",
+    "totalUsd": 4.9118911999999995,
+    "orchestrationTreatment": "none",
+    "costSource": {
+      "tool": "ccusage",
+      "version": "20.0.24",
+      "view": "codex",
+      "command": "ccusage codex session --json",
+      "basis": "metered"
+    },
+    "reconciliation": {
+      "status": "unavailable",
+      "reason": "The harness reports no per-model counter to cross-check."
+    },
+    "models": [
+      {
+        "modelName": "gpt-6.2-astra",
+        "inputTokens": 140046,
+        "outputTokens": 39190,
+        "cacheReadTokens": 5559808,
+        "cacheWriteTokens": 0,
+        "reasoningTokens": 9197
+      }
+    ]
+  },
+  "gates": [
+    {
+      "id": "typecheck",
+      "command": "npm run typecheck",
+      "status": "passed",
+      "exitCode": 0,
+      "wallTimeSeconds": 4.118049573,
+      "outputSha256": "6103a9e20d87ab7e45b50fc7c8f33e2faa92fc732d9eba8e5276ebdcc24608f0"
+    },
+    {
+      "id": "build",
+      "command": "npm run build",
+      "status": "passed",
+      "exitCode": 0,
+      "wallTimeSeconds": 0.8228027229999998,
+      "outputSha256": "d35a01e1c8668d505a9b22697da5f1316a024d563a4ecfd7000527b8492e8f83"
+    },
+    {
+      "id": "scope",
+      "command": "/home/pbatum/.nvm/versions/node/v22.19.0/bin/node /home/pbatum/vibes/raild/scripts/check-benchmark-scope.mjs --level skyhook-klhz --base b8934c6691eb1a59040774e7ec0ab7c75c2011f2",
+      "status": "passed",
+      "exitCode": 0,
+      "wallTimeSeconds": 0.03910328900000059,
+      "outputSha256": "0f3b9d12c8ae691efbeab215e87b8b1c88540e4f7de02c8769f4fe1a761bbdb3"
+    },
+    {
+      "id": "floor",
+      "command": "npm run check:floor -- --level skyhook-klhz",
+      "status": "passed",
+      "exitCode": 0,
+      "wallTimeSeconds": 5.900922891,
+      "outputSha256": "d3941e0d43f38f2986c81ad9e11f88a2e84ea992a984f02a151d75e7d9f0b9ed"
+    }
+  ],
+  "output": {
+    "sourceRoot": "src/benchmark-levels",
+    "levelId": "skyhook-klhz",
+    "title": "Skyhook",
+    "evaluated": {
+      "commit": "0c8f3cebc4e68f2c94556c3bbdaf91909d27b7e5",
+      "branch": "benchmark-run-run-lwlw3i5lur"
+    },
+    "payload": {
+      "commit": "5c82a4109bf75a626aad8043ccb81a5fbfcdc29b",
+      "branch": "benchmark-payload-run-lwlw3i5lur"
+    }
+  },
+  "disposition": {
+    "status": "playable"
+  }
+}

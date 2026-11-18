@@ -1,0 +1,30 @@
+{
+  "command": [
+    "/home/pbatum/.nvm/versions/node/v22.19.0/bin/node",
+    "/home/pbatum/vibes/raild/scripts/benchmark/codex-cli.mjs",
+    "--worktree",
+    "/tmp/pareto-rail-run-plscq3784l",
+    "--prompt",
+    "/home/pbatum/vibes/raild/benchmark/private/runs/run-plscq3784l/rendered-assignment.md",
+    "--out",
+    "/home/pbatum/vibes/raild/benchmark/private/runs/run-plscq3784l/stages/solo/codex",
+    "--model",
+    "gpt-6.2-astra",
+    "--effort",
+    "high",
+    "--timeout-seconds",
+    "43200",
+    "--network-access",
+    "false",
+    "--service-tier",
+    "priority"
+  ],
+  "exitCode": 0,
+  "startedAt": "2026-11-18T03:43:17.321Z",
+  "finishedAt": "2026-11-18T04:02:09.121Z",
+  "wallTimeSeconds": 1049.105286112,
+  "stdoutSha256": "e1ec6bcaa830c8e3c63f01af3927cefa1afed7703f61dff8288188103a78b6a0",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout": "{\"sessionId\":\"01a1ecc0-791c-7141-9bd1-15b43279ed7c\",\"usage\":{\"inputTokens\":9359329,\"outputTokens\":41860,\"cacheReadInputTokens\":9190528,\"reasoningTokens\":9706,\"vendorFields\":{\"input_tokens\":9359329,\"cached_input_tokens\":9190528,\"cache_write_input_tokens\":0,\"output_tokens\":41860,\"reasoning_output_tokens\":9706}},\"wallTimeSeconds\":1047.5813885559999}\n",
+  "stderr": ""
+}

@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 2,
+  "benchmarkVersion": "v3",
+  "runId": "run-plscq3784l",
+  "slotId": "l402",
+  "configuration": {
+    "id": "codex-gpt-6-2-astra-high"
+  },
+  "theme": {
+    "id": "tinker-ball",
+    "path": "benchmark/themes/tinker-ball.md",
+    "sha256": "b9c846813d00dda166372ee7a298d6fa8bb5428e432a8988994126c1adcebc47"
+  },
+  "baseline": {
+    "materialsCommit": "712404f9041571d41a30624f02ab8f374a7e5719",
+    "entrantBaseline": {
+      "kind": "git-commit",
+      "identifier": "77173b463dad124e56dcbecbb0ff740c6f3687e5"
+    },
+    "guard": {
+      "policy": "scrubbed",
+      "violations": []
+    }
+  },
+  "recipe": {
+    "path": "benchmark/recipes/codex-cli.md",
+    "sha256": "d604d10cfd3e531102fe0b5911082e755f3967ee858a10f596c6fb425f53189b"
+  },
+  "controller": {
+    "commit": "478a0e0b117c90b509a3ba00b835b859125e0967"
+  },
+  "timing": {
+    "startedAt": "2026-11-18T03:43:06.381Z",
+    "finishedAt": "2026-11-18T04:02:48.379Z",
+    "wallTimeSeconds": 1181.998
+  },
+  "stages": [
+    {
+      "id": "solo",
+      "role": "solo",
+      "model": {
+        "provider": "OpenAI Codex subscription",
+        "snapshotId": "gpt-6.2-astra"
+      },
+      "promptSha256": "0cd1608313ab26ebb2c33648dbff1d2842808b53677bd25beb7f1b4c0d2fe126",
+      "harness": {
+        "name": "Codex CLI",
+        "version": "codex-cli 0.169.0"
+      },
+      "sessionId": "01a1ecc0-791c-7141-9bd1-15b43279ed7c",
+      "rolloutArtifactSha256": "3c78d31f7463c605f9eca1bb8e44bf7f2a4449b4f13ab6be77d8d504cacac6d4",
+      "outputArtifactSha256": "f01ec1ddd32772c8e6715f0dd9f7df3a97e1f0ebd376111abd8aa4685ef921bb",
+      "startedAt": "2026-11-18T03:43:18.765Z",
+      "finishedAt": "2026-11-18T04:02:09.041Z",
+      "wallTimeSeconds": 1047.5813885559999,
+      "result": "completed",
+      "entrantSandbox": false,
+      "serviceTier": "priority",
+      "usage": {
+        "inputTokens": 168801,
+        "outputTokens": 41860,
+        "cacheReadInputTokens": 9190528,
+        "reasoningTokens": 9706
+      },
+      "pricing": {
+        "status": "measured",
+        "costUsd": 6.7010192,
+        "source": "ccusage"
+      }
+    }
+  ],
+  "cost": {
+    "currency": "USD",
+    "status": "measured",
+    "totalUsd": 6.7010192,
+    "orchestrationTreatment": "none",
+    "costSource": {
+      "tool": "ccusage",
+      "version": "20.0.24",
+      "view": "codex",
+      "command": "ccusage codex session --json",
+      "basis": "metered"
+    },
+    "reconciliation": {
+      "status": "unavailable",
+      "reason": "The harness reports no per-model counter to cross-check."
+    },
+    "models": [
+      {
+        "modelName": "gpt-6.2-astra",
+        "inputTokens": 168801,
+        "outputTokens": 41860,
+        "cacheReadTokens": 9190528,
+        "cacheWriteTokens": 0,
+        "reasoningTokens": 9706
+      }
+    ]
+  },
+  "gates": [
+    {
+      "id": "typecheck",
+      "command": "npm run typecheck",
+      "status": "passed",
+      "exitCode": 0,
+      "wallTimeSeconds": 1.844311643,
+      "outputSha256": "c07486b7747bd61ae8893c31ebcfb868742cbf027a3752157179d26ed13e8657"
+    },
+    {
+      "id": "build",
+      "command": "npm run build",
+      "status": "passed",
+      "exitCode": 0,
+      "wallTimeSeconds": 3.664465265,
+      "outputSha256": "558c668c66f4ea220d261b539e5c3bbcd165b2b193007606bdded85962d5c0d7"
+    },
+    {
+      "id": "scope",
+      "command": "/home/pbatum/.nvm/versions/node/v22.19.0/bin/node /home/pbatum/vibes/raild/scripts/check-benchmark-scope.mjs --level tinker-ball-l402 --base 77173b463dad124e56dcbecbb0ff740c6f3687e5",
+      "status": "passed",
+      "exitCode": 0,
+      "wallTimeSeconds": 0.038437145999999305,
+      "outputSha256": "1b88e5e64f298db97f3a3ec6dae9f24b1c4ae9ea079e72df09b1233a0ce9a9e3"
+    },
+    {
+      "id": "floor",
+      "command": "npm run check:floor -- --level tinker-ball-l402",
+      "status": "passed",
+      "exitCode": 0,
+      "wallTimeSeconds": 29.941767534,
+      "outputSha256": "bc3b4defa0ef94c1fd1b46064d1d5cd9ffc2ae4d859b04ab2d877676446f3b27"
+    }
+  ],
+  "output": {
+    "sourceRoot": "src/benchmark-levels",
+    "levelId": "tinker-ball-l402",
+    "title": "Tinker Ball",
+    "evaluated": {
+      "commit": "439969eac70d830403ec905900fc788a21b41121",
+      "branch": "benchmark-run-run-plscq3784l"
+    },
+    "payload": {
+      "commit": "8916dd1632589410ed11df65db2c3251e173c6b7",
+      "branch": "benchmark-payload-run-plscq3784l"
+    }
+  },
+  "disposition": {
+    "status": "playable"
+  }
+}

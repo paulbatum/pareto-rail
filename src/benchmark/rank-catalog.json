@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-18T02:56:24.640Z",
+  "generatedAt": "2026-11-18T04:29:17.402Z",
   "configurations": [
     {
       "id": "claude-fable-5-high",
@@ -1121,6 +1121,40 @@
       "thumbnailPath": "/level-content/skyhook-k5rw/hero.avif",
       "entrantBaseline": "65172df10ae05cb49f7e60e6faa73b646417d854",
       "materialsCommit": "d5ad9b92060a4a1be619bc4cd3d67d86a678877b"
+    },
+    {
+      "levelId": "skyhook-klhz",
+      "themeId": "skyhook",
+      "configurationId": "codex-gpt-6-2-astra-high",
+      "modelName": "GPT-6.2 Astra",
+      "workflowName": "solo",
+      "generationCost": 4.9118912,
+      "linesOfCode": 1790,
+      "run": {
+        "generationWallTimeSeconds": 896.264,
+        "totalWallTimeSeconds": 983.704,
+        "serviceTier": "priority",
+        "result": "completed",
+        "orchestrationTreatment": "none",
+        "harness": {
+          "name": "Codex CLI",
+          "version": "0.169.0"
+        },
+        "models": [
+          {
+            "modelName": "gpt-6.2-astra",
+            "role": "solo",
+            "inputTokens": 140046,
+            "outputTokens": 39190,
+            "cacheReadTokens": 5559808,
+            "cacheWriteTokens": 0,
+            "reasoningTokens": 9197
+          }
+        ]
+      },
+      "thumbnailPath": "/level-content/skyhook-klhz/hero.avif",
+      "entrantBaseline": "b8934c6691eb1a59040774e7ec0ab7c75c2011f2",
+      "materialsCommit": "8d1ffe738a2886b88c25563e454c197d0b05b119"
     },
     {
       "levelId": "skyhook-lkor",
@@ -4488,6 +4522,40 @@
       "featured": true,
       "entrantBaseline": "77173b463dad124e56dcbecbb0ff740c6f3687e5",
       "materialsCommit": "52f7c023794e74b135341e67c5640dbcd3e7b074"
+    },
+    {
+      "levelId": "tinker-ball-l402",
+      "themeId": "tinker-ball",
+      "configurationId": "codex-gpt-6-2-astra-high",
+      "modelName": "GPT-6.2 Astra",
+      "workflowName": "solo",
+      "generationCost": 6.7010192,
+      "linesOfCode": 1432,
+      "run": {
+        "generationWallTimeSeconds": 1047.581,
+        "totalWallTimeSeconds": 1181.998,
+        "serviceTier": "priority",
+        "result": "completed",
+        "orchestrationTreatment": "none",
+        "harness": {
+          "name": "Codex CLI",
+          "version": "0.169.0"
+        },
+        "models": [
+          {
+            "modelName": "gpt-6.2-astra",
+            "role": "solo",
+            "inputTokens": 168801,
+            "outputTokens": 41860,
+            "cacheReadTokens": 9190528,
+            "cacheWriteTokens": 0,
+            "reasoningTokens": 9706
+          }
+        ]
+      },
+      "thumbnailPath": "/level-content/tinker-ball-l402/hero.avif",
+      "entrantBaseline": "77173b463dad124e56dcbecbb0ff740c6f3687e5",
+      "materialsCommit": "712404f9041571d41a30624f02ab8f374a7e5719"
     },
     {
       "levelId": "tinker-ball-nirz",

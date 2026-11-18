@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "runId": "run-plscq3784l",
+  "status": "completed",
+  "currentCheckpoint": null,
+  "checkpoints": {
+    "validation": {
+      "status": "completed",
+      "finishedAt": "2026-11-18T04:19:33.673Z",
+      "data": {
+        "source": {
+          "runId": "run-plscq3784l",
+          "slotId": "l402",
+          "themeId": "tinker-ball",
+          "levelId": "tinker-ball-l402",
+          "title": "Tinker Ball",
+          "materialsCommit": "712404f9041571d41a30624f02ab8f374a7e5719",
+          "evaluatedCommit": "439969eac70d830403ec905900fc788a21b41121",
+          "payloadCommit": "8916dd1632589410ed11df65db2c3251e173c6b7",
+          "manifestSha256": "dae2673c7f5b3ef236f8e141667fa2387f0da55567e2b922946e6f5ff55c0f76",
+          "definitionSha256": "aa3f5e2d5c48cf99cec8629ae21d32d9c505dc3b4a9ba36d70d4aca73a3bd79d",
+          "evaluatedSha256": "0a50520f1a97a2cbf5b44215b856cb874ed0324d05352942732cf7d18895a770",
+          "payloadSha256": "68d8bdac66a59b0a4a6e93b74d03b6d01d091b86633ea93d5761963b7a14f556",
+          "payloadDiffSha256": "ef1e32c9ea76328bf7fd45a78949a636e393dc3cc7534467e9f6931e68454220",
+          "sourcePath": "src/benchmark-levels/tinker-ball-l402/",
+          "destinationPath": "src/benchmark-levels/tinker-ball-l402/",
+          "roots": [
+            {
+              "id": "source",
+              "path": "src/benchmark-levels/tinker-ball-l402",
+              "promotedPath": "src/benchmark-levels/tinker-ball-l402",
+              "required": true,
+              "present": true
+            },
+            {
+              "id": "content",
+              "path": "public/level-content/tinker-ball-l402",
+              "promotedPath": "public/level-content/tinker-ball-l402",
+              "required": false,
+              "present": false
+            }
+          ],
+          "baseCommit": "478a0e0b117c90b509a3ba00b835b859125e0967"
+        }
+      }
+    },
+    "extraction": {
+      "status": "completed",
+      "finishedAt": "2026-11-18T04:19:33.777Z",
+      "data": {
+        "roots": [
+          {
+            "id": "source",
+            "destination": "src/benchmark-levels/tinker-ball-l402/",
+            "files": 9,
+            "reused": false
+          }
+        ]
+      }
+    },
+    "conversion": {
+      "status": "completed",
+      "finishedAt": "2026-11-18T04:19:33.779Z",
+      "data": {
+        "images": [],
+        "descriptor": null
+      }
+    },
+    "application": {
+      "status": "completed",
+      "finishedAt": "2026-11-18T04:19:33.850Z",
+      "data": {
+        "destination": "src/benchmark-levels/tinker-ball-l402/",
+        "verifiedFiles": 9
+      }
+    },
+    "catalog": {
+      "status": "completed",
+      "finishedAt": "2026-11-18T04:20:50.417Z",
+      "data": {
+        "checks": [
+          {
+            "id": "typecheck",
+            "command": "npm run typecheck",
+            "exitCode": 0,
+            "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "wallTimeSeconds": 7.133806051,
+            "status": "passed"
+          },
+          {
+            "id": "build",
+            "command": "npm run build",
+            "exitCode": 0,
+            "stdoutSha256": "f3196f50b8dfe2e33f61fd28a123e91b3d79c6ede9c1d7e2b173b36051a8a0bf",
+            "stderrSha256": "d29b19de2fdd345aa0a4c38c21cfa2fac318c0df070cc24c4b8c8d128a6d997c",
+            "wallTimeSeconds": 64.289539921,
+            "status": "passed"
+          },
+          {
+            "id": "scope",
+            "command": "/home/pbatum/.nvm/versions/node/v22.19.0/bin/node /home/pbatum/vibes/raild/scripts/check-benchmark-scope.mjs --level tinker-ball-l402 --base 478a0e0b117c90b509a3ba00b835b859125e0967",
+            "exitCode": 0,
+            "stdoutSha256": "1b88e5e64f298db97f3a3ec6dae9f24b1c4ae9ea079e72df09b1233a0ce9a9e3",
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "wallTimeSeconds": 0.06598476199999277,
+            "status": "passed"
+          },
+          {
+            "id": "floor",
+            "command": "verify-recorded-gate gates/floor.log --evaluated 439969eac70d830403ec905900fc788a21b41121",
+            "exitCode": 0,
+            "stdoutSha256": "bc3b4defa0ef94c1fd1b46064d1d5cd9ffc2ae4d859b04ab2d877676446f3b27",
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "wallTimeSeconds": 0.0012607389999902806,
+            "status": "passed"
+          }
+        ]
+      }
+    },
+    "commit": {
+      "status": "completed",
+      "finishedAt": "2026-11-18T04:20:50.537Z",
+      "data": {
+        "promotionCommit": "20a00ccb088931ea317d83a933a725cfba39dd27",
+        "reused": false
+      }
+    }
+  },
+  "failures": [],
+  "updatedAt": "2026-11-18T04:20:50.538Z",
+  "source": {
+    "runId": "run-plscq3784l",
+    "slotId": "l402",
+    "themeId": "tinker-ball",
+    "levelId": "tinker-ball-l402",
+    "title": "Tinker Ball",
+    "materialsCommit": "712404f9041571d41a30624f02ab8f374a7e5719",
+    "evaluatedCommit": "439969eac70d830403ec905900fc788a21b41121",
+    "payloadCommit": "8916dd1632589410ed11df65db2c3251e173c6b7",
+    "manifestSha256": "dae2673c7f5b3ef236f8e141667fa2387f0da55567e2b922946e6f5ff55c0f76",
+    "definitionSha256": "aa3f5e2d5c48cf99cec8629ae21d32d9c505dc3b4a9ba36d70d4aca73a3bd79d",
+    "evaluatedSha256": "0a50520f1a97a2cbf5b44215b856cb874ed0324d05352942732cf7d18895a770",
+    "payloadSha256": "68d8bdac66a59b0a4a6e93b74d03b6d01d091b86633ea93d5761963b7a14f556",
+    "payloadDiffSha256": "ef1e32c9ea76328bf7fd45a78949a636e393dc3cc7534467e9f6931e68454220",
+    "sourcePath": "src/benchmark-levels/tinker-ball-l402/",
+    "destinationPath": "src/benchmark-levels/tinker-ball-l402/",
+    "roots": [
+      {
+        "id": "source",
+        "path": "src/benchmark-levels/tinker-ball-l402",
+        "promotedPath": "src/benchmark-levels/tinker-ball-l402",
+        "required": true,
+        "present": true
+      },
+      {
+        "id": "content",
+        "path": "public/level-content/tinker-ball-l402",
+        "promotedPath": "public/level-content/tinker-ball-l402",
+        "required": false,
+        "present": false
+      }
+    ],
+    "baseCommit": "478a0e0b117c90b509a3ba00b835b859125e0967"
+  },
+  "promotionCommit": "20a00ccb088931ea317d83a933a725cfba39dd27"
+}

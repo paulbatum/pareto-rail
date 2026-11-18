@@ -1,0 +1,14 @@
+{
+  "command": [
+    "npm",
+    "ci"
+  ],
+  "exitCode": 0,
+  "startedAt": "2026-11-18T04:02:49.212Z",
+  "finishedAt": "2026-11-18T04:02:52.806Z",
+  "wallTimeSeconds": 3.594324798,
+  "stdoutSha256": "91f0f9cf81dfd37c7f1ea5f6a864098f6f2d6044b0c75f66f739d3aa8fc7b553",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout": "\nadded 53 packages, and audited 54 packages in 3s\n\n18 packages are looking for funding\n  run `npm fund` for details\n\n11 high severity vulnerabilities\n\nTo address issues that do not require attention, run:\n  npm audit fix\n\nTo address all issues, run:\n  npm audit fix --force\n\nRun `npm audit` for details.\n",
+  "stderr": ""
+}

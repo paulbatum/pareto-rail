@@ -1,0 +1,72 @@
+
+> pareto-rail@0.0.0 prebuild
+> node scripts/generate-icons.mjs
+
+Generated 4 home-screen icons in public/icons.
+
+> pareto-rail@0.0.0 build
+> prisma generate && npm run validate:level-catalog && node scripts/check-serverless-imports.mjs && node scripts/check-no-tracked-png.mjs && vite build && node scripts/generate-social-heroes.mjs && node scripts/prerender-heads.mjs && node scripts/generate-sitemap.mjs && node scripts/check-bundle-budget.mjs
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+┌─────────────────────────────────────────────────────────┐
+│  Update available 7.8.0 -> 8.0.0-rc.34                  │
+│                                                         │
+│  This is a major update - please follow the guide at    │
+│  https://pris.ly/d/major-version-upgrade                │
+│                                                         │
+│  Run the following to update                            │
+│    npm i --save-dev prisma@latest                       │
+│    npm i @prisma/client@latest                          │
+└─────────────────────────────────────────────────────────┘
+
+✔ Generated Prisma Client (7.8.0) to ./src/generated/prisma in 53ms
+
+
+> pareto-rail@0.0.0 validate:level-catalog
+> node scripts/validate-level-catalog.mjs
+
+Validated 1 discovered benchmark level module(s).
+Serverless import check passed: 16 module(s) in the api/ runtime graph, no bad value imports.
+Tracked PNG check passed: no tracked PNG files.
+vite v8.1.3 building client environment for production...
+[2Ktransforming...✓ 184 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/version.json                              0.05 kB │ gzip:   0.07 kB
+dist/index.html                                4.25 kB │ gzip:   1.62 kB
+dist/.vite/manifest.json                       6.67 kB │ gzip:   1.06 kB
+dist/assets/AnalysisRoute-Dxf2HCl4.css        22.51 kB │ gzip:   4.77 kB
+dist/assets/index-Dy-HfJ6l.css                60.72 kB │ gzip:  12.42 kB
+dist/assets/client-tip-Dm2ve0zN.js             0.17 kB │ gzip:   0.14 kB
+dist/assets/events-C-SlUeJz.js                 0.20 kB │ gzip:   0.16 kB
+dist/assets/audio-trace-GtutyGgA.js            0.40 kB │ gzip:   0.27 kB
+dist/assets/rolldown-runtime-QTnfLwEv.js       0.69 kB │ gzip:   0.42 kB
+dist/assets/speed-profile-W-oLAii7.js          0.70 kB │ gzip:   0.43 kB
+dist/assets/hostile-shot-Q4rjqp6j.js           1.69 kB │ gzip:   0.75 kB
+dist/assets/glyphs-COS-68cO.js                 2.42 kB │ gzip:   0.53 kB
+dist/assets/audio-voices-0IDWp9s5.js           3.67 kB │ gzip:   1.57 kB
+dist/assets/BufferGeometryUtils-C9GqHI80.js    3.78 kB │ gzip:   1.10 kB
+dist/assets/environment-kit-CjeJmd4s.js        4.70 kB │ gzip:   2.22 kB
+dist/assets/music-time-D-gdNffg.js             5.94 kB │ gzip:   2.21 kB
+dist/assets/perf-overlay-GdWpIJbN.js           6.01 kB │ gzip:   2.34 kB
+dist/assets/audio-kit-Ch3IlT4_.js              9.61 kB │ gzip:   3.50 kB
+dist/assets/prism-CqY7MCkW.js                 14.54 kB │ gzip:   5.83 kB
+dist/assets/rezdle-BKnMZYr5.js                17.56 kB │ gzip:   7.03 kB
+dist/assets/GameFrame-CCMjRf-j.js             24.72 kB │ gzip:   7.98 kB
+dist/assets/rush-CMtn3Bkb.js                  26.79 kB │ gzip:   9.71 kB
+dist/assets/tinker-ball-l402-BZewqRTT.js      36.93 kB │ gzip:  15.83 kB
+dist/assets/crystal-9CWZA42D.js               52.36 kB │ gzip:  17.45 kB
+dist/assets/AnalysisRoute-B1jbQ833.js         68.83 kB │ gzip:  19.57 kB
+dist/assets/helios-_55W8kLg.js                73.29 kB │ gzip:  24.01 kB
+dist/assets/lock-on-runner-HoJPzTEn.js       245.96 kB │ gzip:  65.79 kB
+dist/assets/index-DczMmsQ3.js                342.03 kB │ gzip: 105.64 kB
+dist/assets/word-data-bEQzhfW8.js            622.40 kB │ gzip: 206.10 kB
+dist/assets/three.tsl-CsjoH9Ro.js            649.12 kB │ gzip: 182.18 kB
+
+✓ built in 453ms
+Generated 4 social hero JPEG(s) into dist/social/heroes/.
+Prerendered 7 route heads into dist/ (/, /levels, /levels/data, /rank, /leaderboard, /about, /analysis).
+Wrote dist/sitemap.xml with 11 URLs (4 play, 0 analysis).
+Bundle budget check passed: homepage eager gzip 114.7 kB (baseline 132.1 kB, -13.2%, limit 152.0 kB).

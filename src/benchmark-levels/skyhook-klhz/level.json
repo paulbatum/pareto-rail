@@ -1,4 +1,9 @@
 {
   "id": "skyhook-klhz",
-  "title": "Skyhook"
+  "title": "Skyhook",
+  "contentImages": {
+    "overview": "/level-content/skyhook-klhz/overview.avif",
+    "start": "/level-content/skyhook-klhz/start.avif",
+    "hero": "/level-content/skyhook-klhz/hero.avif"
+  }
 }

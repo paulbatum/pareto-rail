@@ -1,0 +1,25 @@
+{
+  "sessionId": "01a1ecc0-791c-7141-9bd1-15b43279ed7c",
+  "turnId": null,
+  "eventType": "turn.completed",
+  "raw": {
+    "input_tokens": 9359329,
+    "cached_input_tokens": 9190528,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 41860,
+    "reasoning_output_tokens": 9706
+  },
+  "normalized": {
+    "inputTokens": 9359329,
+    "outputTokens": 41860,
+    "cacheReadInputTokens": 9190528,
+    "reasoningTokens": 9706,
+    "vendorFields": {
+      "input_tokens": 9359329,
+      "cached_input_tokens": 9190528,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 41860,
+      "reasoning_output_tokens": 9706
+    }
+  }
+}

@@ -472,6 +472,12 @@
       "configurationId": "claude-opus-5-5-high"
     },
     {
+      "runId": "run-lwlw3i5lur",
+      "levelId": "skyhook-klhz",
+      "themeId": "skyhook",
+      "configurationId": "codex-gpt-6-2-astra-high"
+    },
+    {
       "runId": "run-mi6vupa5bn",
       "levelId": "speedsolve-bnmf",
       "themeId": "speedsolve",
@@ -501,6 +507,12 @@
       "levelId": "mass-driver-azxp",
       "themeId": "mass-driver",
       "configurationId": "claude-opus-5-5-high"
+    },
+    {
+      "runId": "run-plscq3784l",
+      "levelId": "tinker-ball-l402",
+      "themeId": "tinker-ball",
+      "configurationId": "codex-gpt-6-2-astra-high"
     },
     {
       "runId": "run-pnpwjrxhz8uu",
