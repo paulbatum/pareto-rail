@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-18T04:29:17.402Z",
+  "generatedAt": "2026-11-18T21:27:50.815Z",
   "configurations": [
     {
       "id": "claude-fable-5-high",
@@ -133,6 +133,14 @@
       "modelName": "Claude Fable 5.1",
       "workflowName": "solo",
       "primaryModel": "claude-fable-5-1",
+      "effort": "high",
+      "workflowSummary": "One fresh unattended Claude Code session. The model plans, implements, reviews, and verifies its own level without subagents or operator feedback."
+    },
+    {
+      "id": "claude-fable-5-2-high",
+      "modelName": "Claude Fable 5.2",
+      "workflowName": "solo",
+      "primaryModel": "claude-fable-5-2",
       "effort": "high",
       "workflowSummary": "One fresh unattended Claude Code session. The model plans, implements, reviews, and verifies its own level without subagents or operator feedback."
     },
@@ -2112,6 +2120,40 @@
       "materialsCommit": "5305d890067cc4fab5063e27dfb3d424e3df1982"
     },
     {
+      "levelId": "broadside-r484",
+      "themeId": "broadside",
+      "configurationId": "claude-fable-5-2-high",
+      "modelName": "Claude Fable 5.2",
+      "workflowName": "solo",
+      "generationCost": 50.0184526,
+      "linesOfCode": 6172,
+      "run": {
+        "generationWallTimeSeconds": 4693.474,
+        "totalWallTimeSeconds": 38300.122,
+        "result": "completed",
+        "orchestrationTreatment": "none",
+        "harness": {
+          "name": "Claude Code CLI",
+          "version": "2.1.326"
+        },
+        "models": [
+          {
+            "modelName": "claude-fable-5-2",
+            "role": "solo",
+            "inputTokens": 220,
+            "outputTokens": 428204,
+            "cacheReadTokens": 53291943,
+            "cacheWriteTokens": 1389384,
+            "usageSource": "agreed",
+            "costUsd": 50.0184526
+          }
+        ]
+      },
+      "thumbnailPath": "/level-content/broadside-r484/hero.avif",
+      "entrantBaseline": "bce6a97aa046c8b675661966f55da2ff218ee30d",
+      "materialsCommit": "c347fec9b4263f66e4cb58de15ac89b16d576849"
+    },
+    {
       "levelId": "broadside-tllu",
       "themeId": "broadside",
       "configurationId": "claude-sonnet-5-5-high",
@@ -3222,6 +3264,40 @@
       "thumbnailPath": "/level-content/strandline-uzwm/hero.avif",
       "entrantBaseline": "bce6a97aa046c8b675661966f55da2ff218ee30d",
       "materialsCommit": "149be2a4befac6738055b51fd1a983eb16a5e8ab"
+    },
+    {
+      "levelId": "strandline-v7t7",
+      "themeId": "strandline",
+      "configurationId": "claude-fable-5-2-high",
+      "modelName": "Claude Fable 5.2",
+      "workflowName": "solo",
+      "generationCost": 54.9912164,
+      "linesOfCode": 5698,
+      "run": {
+        "generationWallTimeSeconds": 31021.235,
+        "totalWallTimeSeconds": 34541.694,
+        "result": "completed",
+        "orchestrationTreatment": "none",
+        "harness": {
+          "name": "Claude Code CLI",
+          "version": "2.1.326"
+        },
+        "models": [
+          {
+            "modelName": "claude-fable-5-2",
+            "role": "solo",
+            "inputTokens": 274,
+            "outputTokens": 381428,
+            "cacheReadTokens": 63605762,
+            "cacheWriteTokens": 1688172,
+            "usageSource": "agreed",
+            "costUsd": 54.9912164
+          }
+        ]
+      },
+      "thumbnailPath": "/level-content/strandline-v7t7/hero.avif",
+      "entrantBaseline": "bce6a97aa046c8b675661966f55da2ff218ee30d",
+      "materialsCommit": "c347fec9b4263f66e4cb58de15ac89b16d576849"
     },
     {
       "levelId": "purse-pursuit-svok",

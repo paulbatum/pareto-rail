@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "runId": "run-mwtses16v9",
+  "status": "completed",
+  "currentCheckpoint": null,
+  "checkpoints": {
+    "validation": {
+      "status": "completed",
+      "finishedAt": "2026-11-18T21:17:23.061Z",
+      "data": {
+        "source": {
+          "runId": "run-mwtses16v9",
+          "slotId": "r484",
+          "themeId": "broadside",
+          "levelId": "broadside-r484",
+          "title": "Broadside",
+          "materialsCommit": "c347fec9b4263f66e4cb58de15ac89b16d576849",
+          "evaluatedCommit": "89cf9184875a93f8340a46fd08459c3aa5351ddc",
+          "payloadCommit": "44b4a976e168c3c76f86c91752761e2e309f92fc",
+          "manifestSha256": "9b7b8ee99d89e972a3e453fd0fa6009ba745314092edc50dc3475429cd96966f",
+          "definitionSha256": "24f6cd269eb30edb38be351e2deae189c502ba751ccd395d4f0e8a4f19132e09",
+          "evaluatedSha256": "0a0b5d840cfa340cd205631fe4eec5801eedc3cd055276876e0ee15446ef33ca",
+          "payloadSha256": "f5b7eaa7025f1c09f6f519ae17795ce3326f3780278a64e9370034761bf7e595",
+          "payloadDiffSha256": "f8c71c8ef5abed8ad7ee2e224a5700b66f64ac448c65d1ef576ab496f492b6d2",
+          "sourcePath": "src/benchmark-levels/broadside-r484/",
+          "destinationPath": "src/benchmark-levels/broadside-r484/",
+          "roots": [
+            {
+              "id": "source",
+              "path": "src/benchmark-levels/broadside-r484",
+              "promotedPath": "src/benchmark-levels/broadside-r484",
+              "required": true,
+              "present": true
+            },
+            {
+              "id": "content",
+              "path": "public/level-content/broadside-r484",
+              "promotedPath": "public/level-content/broadside-r484",
+              "required": false,
+              "present": true
+            }
+          ],
+          "baseCommit": "9f0ad580d42eea8810df985c9a6a4275378582d4"
+        }
+      }
+    },
+    "extraction": {
+      "status": "completed",
+      "finishedAt": "2026-11-18T21:17:23.311Z",
+      "data": {
+        "roots": [
+          {
+            "id": "source",
+            "destination": "src/benchmark-levels/broadside-r484/",
+            "files": 22,
+            "reused": false
+          },
+          {
+            "id": "content",
+            "destination": "public/level-content/broadside-r484/",
+            "files": 3,
+            "reused": false
+          }
+        ]
+      }
+    },
+    "conversion": {
+      "status": "completed",
+      "finishedAt": "2026-11-18T21:17:56.260Z",
+      "data": {
+        "images": [
+          {
+            "path": "hero.png",
+            "avifPath": "hero.avif",
+            "pngSha256": "7c252f38f9d061d06ad1c67e280d5421f829f9d1902c7dcd194f4337212876f9",
+            "avifSha256": "712b05f32250709f07e6e129c038fbfadcac9b24a595a768c13024a3cb2bc23b"
+          },
+          {
+            "path": "overview.png",
+            "avifPath": "overview.avif",
+            "pngSha256": "53f0d793f6f94e1764fd0b01d7f9376ed1e0c7efdab56e750937c8cf83dcc0b0",
+            "avifSha256": "ce8079d218a83e2299f9143e90a80817217cb3d5ba96f36b196ad995ca41ab3c"
+          },
+          {
+            "path": "start.png",
+            "avifPath": "start.avif",
+            "pngSha256": "1b8f33cad5cacf80bb494d5cf90cf41e410c03eef83279c9d2afd9d19dc8d462",
+            "avifSha256": "3227575fffbc5f697c58fb725f303c9c756fcb961e24bc1b536eb41659847b31"
+          }
+        ],
+        "descriptor": {
+          "path": "level.json",
+          "keys": [
+            "overview",
+            "start",
+            "hero"
+          ],
+          "sha256Before": "e405dc3b3d3c214f0ce6ae4db682c1d4ac11b9b56982baeabf5d7b5045d0465e",
+          "sha256After": "84a5d13d48fe883e346b6dd1e42656b00256dc80c2232bc8fd85f96ef33aed17"
+        }
+      }
+    },
+    "application": {
+      "status": "completed",
+      "finishedAt": "2026-11-18T21:17:56.540Z",
+      "data": {
+        "destination": "src/benchmark-levels/broadside-r484/",
+        "verifiedFiles": 25
+      }
+    },
+    "catalog": {
+      "status": "completed",
+      "finishedAt": "2026-11-18T21:19:05.051Z",
+      "data": {
+        "checks": [
+          {
+            "id": "typecheck",
+            "command": "npm run typecheck",
+            "exitCode": 0,
+            "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "wallTimeSeconds": 7.522385755000003,
+            "status": "passed"
+          },
+          {
+            "id": "build",
+            "command": "npm run build",
+            "exitCode": 0,
+            "stdoutSha256": "55705b548a54c5e510d5611eccd18391fcf455b6c6fa4e6b1ed01200f3110348",
+            "stderrSha256": "d29b19de2fdd345aa0a4c38c21cfa2fac318c0df070cc24c4b8c8d128a6d997c",
+            "wallTimeSeconds": 60.86412143199999,
+            "status": "passed"
+          },
+          {
+            "id": "scope",
+            "command": "/home/pbatum/.nvm/versions/node/v22.19.0/bin/node /home/pbatum/vibes/raild/scripts/check-benchmark-scope.mjs --level broadside-r484 --base 9f0ad580d42eea8810df985c9a6a4275378582d4",
+            "exitCode": 0,
+            "stdoutSha256": "b9bb10b95be46bb2df9614ca82dd9d940c338665949753f23be782d3dcf5b7b1",
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "wallTimeSeconds": 0.07922006800000964,
+            "status": "passed"
+          },
+          {
+            "id": "floor",
+            "command": "verify-recorded-gate gates/floor.log --evaluated 89cf9184875a93f8340a46fd08459c3aa5351ddc",
+            "exitCode": 0,
+            "stdoutSha256": "7dc7f079cf40dae7e0994d463bd4e6f8788ed986cbd25d189553d3868d743d38",
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "wallTimeSeconds": 0.001777184999999008,
+            "status": "passed"
+          }
+        ]
+      }
+    },
+    "commit": {
+      "status": "completed",
+      "finishedAt": "2026-11-18T21:19:05.248Z",
+      "data": {
+        "promotionCommit": "4ad87e8af1c96a35eafc9f58f91efb92e04618de",
+        "reused": false
+      }
+    }
+  },
+  "failures": [],
+  "updatedAt": "2026-11-18T21:19:05.249Z",
+  "source": {
+    "runId": "run-mwtses16v9",
+    "slotId": "r484",
+    "themeId": "broadside",
+    "levelId": "broadside-r484",
+    "title": "Broadside",
+    "materialsCommit": "c347fec9b4263f66e4cb58de15ac89b16d576849",
+    "evaluatedCommit": "89cf9184875a93f8340a46fd08459c3aa5351ddc",
+    "payloadCommit": "44b4a976e168c3c76f86c91752761e2e309f92fc",
+    "manifestSha256": "9b7b8ee99d89e972a3e453fd0fa6009ba745314092edc50dc3475429cd96966f",
+    "definitionSha256": "24f6cd269eb30edb38be351e2deae189c502ba751ccd395d4f0e8a4f19132e09",
+    "evaluatedSha256": "0a0b5d840cfa340cd205631fe4eec5801eedc3cd055276876e0ee15446ef33ca",
+    "payloadSha256": "f5b7eaa7025f1c09f6f519ae17795ce3326f3780278a64e9370034761bf7e595",
+    "payloadDiffSha256": "f8c71c8ef5abed8ad7ee2e224a5700b66f64ac448c65d1ef576ab496f492b6d2",
+    "sourcePath": "src/benchmark-levels/broadside-r484/",
+    "destinationPath": "src/benchmark-levels/broadside-r484/",
+    "roots": [
+      {
+        "id": "source",
+        "path": "src/benchmark-levels/broadside-r484",
+        "promotedPath": "src/benchmark-levels/broadside-r484",
+        "required": true,
+        "present": true
+      },
+      {
+        "id": "content",
+        "path": "public/level-content/broadside-r484",
+        "promotedPath": "public/level-content/broadside-r484",
+        "required": false,
+        "present": true
+      }
+    ],
+    "baseCommit": "9f0ad580d42eea8810df985c9a6a4275378582d4"
+  },
+  "promotionCommit": "4ad87e8af1c96a35eafc9f58f91efb92e04618de"
+}

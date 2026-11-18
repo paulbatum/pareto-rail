@@ -484,6 +484,12 @@
       "configurationId": "claude-opus-5-5-high"
     },
     {
+      "runId": "run-mwtses16v9",
+      "levelId": "broadside-r484",
+      "themeId": "broadside",
+      "configurationId": "claude-fable-5-2-high"
+    },
+    {
       "runId": "run-n0i508zstz",
       "levelId": "tinker-ball-72pr",
       "themeId": "tinker-ball",
@@ -507,6 +513,12 @@
       "levelId": "mass-driver-azxp",
       "themeId": "mass-driver",
       "configurationId": "claude-opus-5-5-high"
+    },
+    {
+      "runId": "run-plkblypvws",
+      "levelId": "strandline-v7t7",
+      "themeId": "strandline",
+      "configurationId": "claude-fable-5-2-high"
     },
     {
       "runId": "run-plscq3784l",

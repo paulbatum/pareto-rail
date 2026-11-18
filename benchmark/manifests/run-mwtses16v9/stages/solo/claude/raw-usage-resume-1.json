@@ -1,0 +1,158 @@
+{
+  "sessionId": "82b6037d-7333-438f-a151-690482b5e848",
+  "initResolvedModel": "claude-fable-5-2",
+  "finalMessage": "Broadside is built at `src/benchmark-levels/broadside-r484/` and passes every gate: `typecheck`, `build`, `check:benchmark-scope` (against `HEAD`), and `check:floor` (ACCEPT — zero occlusion, perf, audio-config, or spread warnings). Nothing is committed; the working tree holds the level directory, its three gallery images under `public/level-content/broadside-r484/`, and the regenerated `docs/level-gallery.md`.\n\nI could not run WebGPU here (WSL2), so everything visual was checked through the SwiftShader/WebGL snapshot fallback, and nobody has heard the score.\n\n## What the run is\n- **Length:** 38 bars at 152 BPM, exactly 60 seconds.\n- **Arc:** catapult launch on the bar-1 downbeat, the gaps with two corkscrews, the friendly flank with its batteries firing on every bar line and half bar, the carrier's belly, the eye at the 30-second mark, then the flagship in two passes with a bar-36 deadline.\n- **Boss:**\n  - Four three-hit shield generators on the first pass; each one left standing films a power core with an extra layer.\n  - Each core is a one-hit shell over a two-hit heart, so the killing blow is a full six-lock volley.\n- **Endings:** a win flash-cuts to a letterboxed pull-out over both fleets while the flagship breaks in three; a miss shows the same shot with the shield snapping back and the enemy line holding.\n- **Score:** through-composed synthesised orchestra, one chord per bar. In the eye, each kill plays the next note of the hero theme. The victory theme always cadences on the last two bars, however early the kill lands.\n\n## One design decision you should know about\nThe engine's homing shots cannot catch a target that paces the camera much above ~30 units/s. I rescaled the sortie so true airspeed stays low and hulls sit a few units off the canopy; the two fast stretches (flank, trench) are flown as overtakes. The speed is meant to read from proximity and beat-spaced ribs and lamps rather than distance covered — a human needs to judge whether it does.\n\nI also widen the camera's near/far range while the level is mounted (restored on dispose), because the final pull-out frames the battle from over a kilometre back.\n\n## What I verified\n- **Simulation:**\n  - The perfect bot kills 90 of 91, takes no hull damage, and destroys the flagship at about 53.8 s.\n  - The imperfect bot kills 66 of 91 and still ranks A with the flagship destroyed.\n  - The no-fire bot dies at 29.5 s.\n  - All 88 engagement-window contracts pass.\n- **Audio:** the trace is structurally correct. I also played the score in real time in headless Chrome with synthetic gameplay events: no console errors, peak 0.85 at half volume, and the eye measures near-silent against the sections around it.\n- **Visuals:** snapshots of every section, both endings, the start screen, and bloom-off frames; enemies, letters and reticle stayed readable without bloom.\n\n## What needs human eyes and ears first\n- The orchestral mix, especially the soloist's trumpet and bells against the written brass.\n- Whether the flank's cannon hits land with the batteries firing overhead.\n- Whether the flash cut into the pull-out reads as a cut rather than a glitch.\n- The wing cannons in the lower corners (a late addition): they anchor the banks and corkscrews but take up frame.\n\n`?debugFinale=win` in a dev build previews the victory pull-out and score without flying the fight.",
+  "eventType": "result",
+  "raw": {
+    "duration_api_ms": 4035888,
+    "stop_reason": "end_turn",
+    "session_id": "82b6037d-7333-438f-a151-690482b5e848",
+    "total_cost_usd": 50.018452599999996,
+    "usage": {
+      "input_tokens": 80,
+      "cache_creation_input_tokens": 750340,
+      "cache_read_input_tokens": 28014012,
+      "output_tokens": 57632,
+      "output_tokens_details": {
+        "thinking_tokens": 25965
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 750340,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1360,
+          "cache_read_input_tokens": 758573,
+          "cache_creation_input_tokens": 3449,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 3449
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-fable-5-2": {
+        "inputTokens": 220,
+        "outputTokens": 428204,
+        "thinkingTokens": 224460,
+        "cacheReadInputTokens": 53291943,
+        "cacheCreationInputTokens": 1389384,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1389384,
+        "webSearchRequests": 0,
+        "costUSD": 50.018452599999996,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-fable-5-2",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 45,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Broadside is built at `src/benchmark-levels/broadside-r484/` and passes every gate: `typecheck`, `build`, `check:benchmark-scope` (against `HEAD`), and `check:floor` (ACCEPT — zero occlusion, perf, audio-config, or spread warnings). Nothing is committed; the working tree holds the level directory, its three gallery images under `public/level-content/broadside-r484/`, and the regenerated `docs/level-gallery.md`.\n\nI could not run WebGPU here (WSL2), so everything visual was checked through the SwiftShader/WebGL snapshot fallback, and nobody has heard the score.\n\n## What the run is\n- **Length:** 38 bars at 152 BPM, exactly 60 seconds.\n- **Arc:** catapult launch on the bar-1 downbeat, the gaps with two corkscrews, the friendly flank with its batteries firing on every bar line and half bar, the carrier's belly, the eye at the 30-second mark, then the flagship in two passes with a bar-36 deadline.\n- **Boss:**\n  - Four three-hit shield generators on the first pass; each one left standing films a power core with an extra layer.\n  - Each core is a one-hit shell over a two-hit heart, so the killing blow is a full six-lock volley.\n- **Endings:** a win flash-cuts to a letterboxed pull-out over both fleets while the flagship breaks in three; a miss shows the same shot with the shield snapping back and the enemy line holding.\n- **Score:** through-composed synthesised orchestra, one chord per bar. In the eye, each kill plays the next note of the hero theme. The victory theme always cadences on the last two bars, however early the kill lands.\n\n## One design decision you should know about\nThe engine's homing shots cannot catch a target that paces the camera much above ~30 units/s. I rescaled the sortie so true airspeed stays low and hulls sit a few units off the canopy; the two fast stretches (flank, trench) are flown as overtakes. The speed is meant to read from proximity and beat-spaced ribs and lamps rather than distance covered — a human needs to judge whether it does.\n\nI also widen the camera's near/far range while the level is mounted (restored on dispose), because the final pull-out frames the battle from over a kilometre back.\n\n## What I verified\n- **Simulation:**\n  - The perfect bot kills 90 of 91, takes no hull damage, and destroys the flagship at about 53.8 s.\n  - The imperfect bot kills 66 of 91 and still ranks A with the flagship destroyed.\n  - The no-fire bot dies at 29.5 s.\n  - All 88 engagement-window contracts pass.\n- **Audio:** the trace is structurally correct. I also played the score in real time in headless Chrome with synthetic gameplay events: no console errors, peak 0.85 at half volume, and the eye measures near-silent against the sections around it.\n- **Visuals:** snapshots of every section, both endings, the start screen, and bloom-off frames; enemies, letters and reticle stayed readable without bloom.\n\n## What needs human eyes and ears first\n- The orchestral mix, especially the soloist's trumpet and bells against the written brass.\n- Whether the flank's cannon hits land with the batteries firing overhead.\n- Whether the flash cut into the pull-out reads as a cut rather than a glitch.\n- The wing cannons in the lower corners (a late addition): they anchor the banks and corkscrews but take up frame.\n\n`?debugFinale=win` in a dev build previews the victory pull-out and score without flying the fight.",
+    "ttft_ms": 5485,
+    "type": "result",
+    "duration_ms": 1105526,
+    "uuid": "d74a93ff-6235-4549-862e-4408c4ffbf07",
+    "ttft_stream_ms": 5483,
+    "time_to_request_ms": 576,
+    "first_content_frame_ms": 5483,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "model_usage_since_last_result": {
+      "claude-fable-5-2": {
+        "inputTokens": 80,
+        "outputTokens": 57632,
+        "cacheReadInputTokens": 28014012,
+        "cacheCreationInputTokens": 750340,
+        "webSearchRequests": 0,
+        "costUSD": 19.914162400000006,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 25965,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 750340,
+        "canonicalModel": "claude-fable-5-2",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "credential_expires_at": "2026-12-08T15:51:39.806Z"
+  },
+  "normalized": {
+    "inputTokens": 28014092,
+    "outputTokens": 57632,
+    "cacheReadInputTokens": 28014012,
+    "cacheWriteInputTokens": 750340,
+    "vendorFields": {
+      "totalCostUsd": 50.018452599999996,
+      "durationMs": 1105526,
+      "durationApiMs": 4035888,
+      "numTurns": 45,
+      "stopReason": "end_turn",
+      "subtype": "success",
+      "modelUsage": {
+        "claude-fable-5-2": {
+          "inputTokens": 220,
+          "outputTokens": 428204,
+          "thinkingTokens": 224460,
+          "cacheReadInputTokens": 53291943,
+          "cacheCreationInputTokens": 1389384,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 1389384,
+          "webSearchRequests": 0,
+          "costUSD": 50.018452599999996,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "canonicalModel": "claude-fable-5-2",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      }
+    }
+  }
+}

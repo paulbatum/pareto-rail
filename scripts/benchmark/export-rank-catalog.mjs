@@ -134,6 +134,13 @@ export const configurationLabels = {
     effort: 'high',
     workflowSummary: 'One fresh unattended Claude Code session. The model plans, implements, reviews, and verifies its own level without subagents or operator feedback.',
   },
+  'claude-fable-5-2-high': {
+    modelName: 'Claude Fable 5.2',
+    workflowName: 'solo',
+    primaryModel: 'claude-fable-5-2',
+    effort: 'high',
+    workflowSummary: 'One fresh unattended Claude Code session. The model plans, implements, reviews, and verifies its own level without subagents or operator feedback.',
+  },
   'claude-fable-5-high-b20': {
     modelName: 'Claude Fable 5',
     workflowName: 'solo, $20 budget',
@@ -236,6 +243,7 @@ export const PUBLISHED_CONFIGURATIONS = new Set([
   'claude-opus-5-5-high',
   'claude-sonnet-5-5-high',
   'claude-fable-5-1-high',
+  'claude-fable-5-2-high',
   'codex-sol-high-b20',
   'codex-sol-max',
   'codex-luna-max',

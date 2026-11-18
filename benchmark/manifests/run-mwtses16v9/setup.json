@@ -1,0 +1,14 @@
+{
+  "command": [
+    "npm",
+    "ci"
+  ],
+  "exitCode": 0,
+  "startedAt": "2026-11-18T10:36:21.271Z",
+  "finishedAt": "2026-11-18T10:36:30.481Z",
+  "wallTimeSeconds": 9.210050314,
+  "stdoutSha256": "1ded09bd8da9fa9e1bcd9f04d7d5878ff0234ccd5639b1577e5ce1a39a186eff",
+  "stderrSha256": "e40df379b3ca806791529144da53b048cf1a232201fdfc817692665ba9ad0093",
+  "stdout": "\n> pareto-rail@0.0.0 postinstall\n> prisma generate\n\n\n✔ Generated Prisma Client (7.8.0) to ./src/generated/prisma in 35ms\n\n\nadded 172 packages, and audited 173 packages in 9s\n\n32 packages are looking for funding\n  run `npm fund` for details\n\n20 vulnerabilities (4 moderate, 16 high)\n\nTo address issues that do not require attention, run:\n  npm audit fix\n\nTo address all issues, run:\n  npm audit fix --force\n\nRun `npm audit` for details.\n",
+  "stderr": "Loaded Prisma config from prisma.config.ts.\n\nPrisma schema loaded from prisma/schema.prisma.\n"
+}

@@ -1,0 +1,8 @@
+{
+  "exitCode": 0,
+  "stdoutSha256": "fb61f458f454f12ca145c923785c1cb96ff8a889ad2966172a98500796893e18",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "wallTimeSeconds": 0.0008281439999991562,
+  "stdout": "\n> pareto-rail@0.0.0 check:floor\n> node scripts/check-floor.mjs --level strandline-v7t7\n\nStrandline floor check\nduration 60.0s; spawned kinds 7: brood, crown, leech, mite, parent, sac, spore\nevent coverage missing: none\n\nEngine defaults:\n  shot rhythm:\n    pattern=grid-ramp [default]\n    gapThirtyseconds=2 [default]\n    releaseShare=0.75 [default]\n    gridRampGapGrowthThirtyseconds=1\n    maxGridSeconds=1.1\n  action SFX snap: overridden grid (enabled, 32nd grid)\n  lock radius: 0.09 NDC (engine default 0.085)\n  identity hooks declared: scoreForHit, scoreForKill, scoreForVolley, rankForRun, easeRunProgress, playerHealth, detailsForRun\n  identity hooks [default]: validateRelease, updateCameraEffects, updateAttractCamera, allowLockUndo\n\ntarget occlusion warnings: 0\nperformance gate failures: 0\naudio configuration failures: 0\nspawn centerness/distance warnings: 0\nAll floor checks passed.\nFLOOR VERDICT: ACCEPT — if submitted in its current state, this level will be accepted.\n",
+  "stderr": ""
+}
