@@ -74,6 +74,7 @@ export const configurationLabels = {
     primaryModel: 'gpt-6.2-sol',
     effort: 'high',
     workflowSummary: 'One fresh unattended Codex session. The model plans, implements, reviews, and verifies its own level without subagents or operator feedback.',
+    featured: true,
   },
   'codex-gpt-6-2-astra-high': {
     modelName: 'GPT-6.2 Astra',
@@ -81,6 +82,7 @@ export const configurationLabels = {
     primaryModel: 'gpt-6.2-astra',
     effort: 'high',
     workflowSummary: 'One fresh unattended Codex session. The model plans, implements, reviews, and verifies its own level without subagents or operator feedback.',
+    featured: true,
   },
   'codex-gpt-6-astra-max': {
     modelName: 'GPT-6 Astra',
@@ -140,6 +142,7 @@ export const configurationLabels = {
     primaryModel: 'claude-fable-5-2',
     effort: 'high',
     workflowSummary: 'One fresh unattended Claude Code session. The model plans, implements, reviews, and verifies its own level without subagents or operator feedback.',
+    featured: true,
   },
   'claude-fable-5-high-b20': {
     modelName: 'Claude Fable 5',

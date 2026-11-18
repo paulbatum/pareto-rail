@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-18T21:27:50.815Z",
+  "generatedAt": "2026-11-18T22:23:50.319Z",
   "configurations": [
     {
       "id": "claude-fable-5-high",
@@ -66,7 +66,8 @@
       "workflowName": "solo",
       "primaryModel": "gpt-6.2-sol",
       "effort": "high",
-      "workflowSummary": "One fresh unattended Codex session. The model plans, implements, reviews, and verifies its own level without subagents or operator feedback."
+      "workflowSummary": "One fresh unattended Codex session. The model plans, implements, reviews, and verifies its own level without subagents or operator feedback.",
+      "featured": true
     },
     {
       "id": "codex-gpt-6-2-astra-high",
@@ -74,7 +75,8 @@
       "workflowName": "solo",
       "primaryModel": "gpt-6.2-astra",
       "effort": "high",
-      "workflowSummary": "One fresh unattended Codex session. The model plans, implements, reviews, and verifies its own level without subagents or operator feedback."
+      "workflowSummary": "One fresh unattended Codex session. The model plans, implements, reviews, and verifies its own level without subagents or operator feedback.",
+      "featured": true
     },
     {
       "id": "codex-gpt-6-astra-max",
@@ -142,7 +144,8 @@
       "workflowName": "solo",
       "primaryModel": "claude-fable-5-2",
       "effort": "high",
-      "workflowSummary": "One fresh unattended Claude Code session. The model plans, implements, reviews, and verifies its own level without subagents or operator feedback."
+      "workflowSummary": "One fresh unattended Claude Code session. The model plans, implements, reviews, and verifies its own level without subagents or operator feedback.",
+      "featured": true
     },
     {
       "id": "claude-fable-5-high-b20",
@@ -1161,6 +1164,7 @@
         ]
       },
       "thumbnailPath": "/level-content/skyhook-klhz/hero.avif",
+      "featured": true,
       "entrantBaseline": "b8934c6691eb1a59040774e7ec0ab7c75c2011f2",
       "materialsCommit": "8d1ffe738a2886b88c25563e454c197d0b05b119"
     },
@@ -1676,6 +1680,7 @@
         ]
       },
       "thumbnailPath": "/level-content/broadside-9zvq/hero.avif",
+      "featured": true,
       "entrantBaseline": "bce6a97aa046c8b675661966f55da2ff218ee30d",
       "materialsCommit": "0cb8da5703e2969a72f02cdbf3d4a98a9a065ed0"
     },
@@ -2048,6 +2053,7 @@
         ]
       },
       "thumbnailPath": "/level-content/broadside-mtiu/hero.avif",
+      "featured": true,
       "entrantBaseline": "bce6a97aa046c8b675661966f55da2ff218ee30d",
       "materialsCommit": "0cb8da5703e2969a72f02cdbf3d4a98a9a065ed0"
     },
@@ -2150,6 +2156,7 @@
         ]
       },
       "thumbnailPath": "/level-content/broadside-r484/hero.avif",
+      "featured": true,
       "entrantBaseline": "bce6a97aa046c8b675661966f55da2ff218ee30d",
       "materialsCommit": "c347fec9b4263f66e4cb58de15ac89b16d576849"
     },
@@ -2650,6 +2657,7 @@
         ]
       },
       "thumbnailPath": "/level-content/strandline-a44g/hero.avif",
+      "featured": true,
       "entrantBaseline": "bce6a97aa046c8b675661966f55da2ff218ee30d",
       "materialsCommit": "0cb8da5703e2969a72f02cdbf3d4a98a9a065ed0"
     },
@@ -2751,6 +2759,7 @@
         ]
       },
       "thumbnailPath": "/level-content/strandline-c3jl/hero.avif",
+      "featured": true,
       "entrantBaseline": "bce6a97aa046c8b675661966f55da2ff218ee30d",
       "materialsCommit": "0cb8da5703e2969a72f02cdbf3d4a98a9a065ed0"
     },
@@ -3296,6 +3305,7 @@
         ]
       },
       "thumbnailPath": "/level-content/strandline-v7t7/hero.avif",
+      "featured": true,
       "entrantBaseline": "bce6a97aa046c8b675661966f55da2ff218ee30d",
       "materialsCommit": "c347fec9b4263f66e4cb58de15ac89b16d576849"
     },
@@ -4630,6 +4640,7 @@
         ]
       },
       "thumbnailPath": "/level-content/tinker-ball-l402/hero.avif",
+      "featured": true,
       "entrantBaseline": "77173b463dad124e56dcbecbb0ff740c6f3687e5",
       "materialsCommit": "712404f9041571d41a30624f02ab8f374a7e5719"
     },
