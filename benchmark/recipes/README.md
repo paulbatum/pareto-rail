@@ -52,6 +52,7 @@ Every configuration id, what it composes, and what it is for. Model and effort a
 | `claude-opus-5-high` | `claude-opus-5` @ high | — | Opus 5 on the same harness. |
 | `claude-opus-5-5-high` | `claude-opus-5-5` @ high | — | Opus 5.5 on the same harness, against `claude-opus-5-high`. |
 | `claude-sonnet-5-5-high` | `claude-sonnet-5-5` @ high | — | Sonnet 5.5 on the same harness, against `claude-opus-5-5-high`. |
+| `claude-fable-5-2-high` | `claude-fable-5-2` @ high | — | Fable 5.2 on the same harness, against `claude-fable-5-1-high`. |
 | `codex-sol-high` | `gpt-5.6-sol` @ high | — | Codex solo baseline. |
 | `codex-sol-high-b20` | `gpt-5.6-sol` @ high | budget $20 | Budget variant of the above. |
 | `codex-sol-max` | `gpt-5.6-sol` @ max | — | Reasoning effort against `codex-sol-high`, nothing else varied. |
