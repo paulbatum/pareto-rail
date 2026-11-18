@@ -1,0 +1,18 @@
+export const palette = {
+  abyss: 0x061e36,
+  water: 0x12495b,
+  shallows: 0x4d9f96,
+  sun: 0xe8ebbb,
+  kelp: 0x167164,
+  membrane: 0x36a47b,
+  rib: 0x71dba4,
+  mint: 0x9dedbd,
+  pollen: 0xffdd88,
+  lamp: 0xfff2bd,
+  ink: 0x160c2e,
+  shell: 0x472158,
+  bruise: 0x7b3694,
+  violet: 0xbc65e5,
+  eye: 0xf6a6ff,
+  reject: 0xff86c5,
+} as const;
