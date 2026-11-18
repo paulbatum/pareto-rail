@@ -1,0 +1,17 @@
+{
+  "slug": "gpt-6.2-astra",
+  "displayName": "GPT-6.2-Astra",
+  "supportedReasoningEfforts": [
+    "low",
+    "medium",
+    "high",
+    "xhigh",
+    "max",
+    "ultra"
+  ],
+  "selectedReasoningEffort": "high",
+  "advertisedServiceTiers": [
+    "priority"
+  ],
+  "selectedServiceTier": "priority"
+}

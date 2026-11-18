@@ -1,0 +1,26 @@
+
+> pareto-rail@0.0.0 check:floor
+> node scripts/check-floor.mjs --level broadside-9zvq
+
+Broadside floor check
+duration 60.0s; spawned kinds 7: flak, generator, manta, rapier, reactor, spindle, turret
+event coverage missing: none
+
+Engine defaults:
+  shot rhythm:
+    pattern=linear
+    gapThirtyseconds=1
+    releaseShare=0.58
+    gridRampGapGrowthThirtyseconds=2 [default]
+    maxGridSeconds=0.24
+  action SFX snap: overridden grid (enabled, 32nd grid)
+  lock radius: 0.145 NDC (engine default 0.085)
+  identity hooks declared: scoreForHit, scoreForKill, scoreForVolley, validateRelease, rankForRun, easeRunProgress, updateCameraEffects, updateAttractCamera, playerHealth, detailsForRun
+  identity hooks [default]: allowLockUndo
+
+target occlusion warnings: 0
+performance gate failures: 0
+audio configuration failures: 0
+spawn centerness/distance warnings: 0
+All floor checks passed.
+FLOOR VERDICT: ACCEPT — if submitted in its current state, this level will be accepted.

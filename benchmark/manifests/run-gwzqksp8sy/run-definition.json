@@ -1,0 +1,22 @@
+{
+  "runId": "run-gwzqksp8sy",
+  "slotId": "c3jl",
+  "levelId": "strandline-c3jl",
+  "themeId": "strandline",
+  "themePath": "benchmark/themes/strandline.md",
+  "configurationId": "codex-gpt-6-2-sol-high",
+  "recipePath": "benchmark/recipes/codex-cli.md",
+  "kind": "benchmark",
+  "stage": {
+    "adapter": "codex-cli",
+    "model": "gpt-6.2-sol",
+    "effort": "high",
+    "serviceTier": "priority",
+    "timeoutSeconds": 43200
+  },
+  "benchmarkVersion": "v2",
+  "baselinePolicy": "open",
+  "materialsCommit": "0cb8da5703e2969a72f02cdbf3d4a98a9a065ed0",
+  "entrantBaseline": "bce6a97aa046c8b675661966f55da2ff218ee30d",
+  "levelTitle": "Strandline"
+}

@@ -1,0 +1,5 @@
+Built **Strandline** (`strandline-c3jl`), a 60-second rail shooter that winds through a giant jellyfish’s glowing tentacles, swings wide for the green-moon reveal, and returns to the crown. Clearing each brood collapses a layer of webbing. Defeating the exposed parent sends a gold pulse down the strands as the camera pulls back to frame the whole jellyfish and the score settles into a quiet E-major coda.
+
+Added the [gallery card](/tmp/pareto-rail-run-gwzqksp8sy/src/benchmark-levels/strandline-c3jl/level.md), [hero](/tmp/pareto-rail-run-gwzqksp8sy/public/level-content/strandline-c3jl/hero.png), [overview](/tmp/pareto-rail-run-gwzqksp8sy/public/level-content/strandline-c3jl/overview.png), and [START capture](/tmp/pareto-rail-run-gwzqksp8sy/public/level-content/strandline-c3jl/start.png).
+
+Typecheck, production build, benchmark scope, and floor checks passed. The perfect simulation cleared all 53 targets. Headless WebGPU failed during buffer allocation, so I reviewed the visuals with the snapshot renderer, including the crown at zero bloom and the successful pullback. A hardware playtest remains for camera feel and the final audio mix.

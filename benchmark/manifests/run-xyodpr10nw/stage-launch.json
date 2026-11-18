@@ -1,0 +1,30 @@
+{
+  "command": [
+    "/home/pbatum/.nvm/versions/node/v22.19.0/bin/node",
+    "/home/pbatum/vibes/raild/scripts/benchmark/codex-cli.mjs",
+    "--worktree",
+    "/tmp/pareto-rail-run-xyodpr10nw",
+    "--prompt",
+    "/home/pbatum/vibes/raild/benchmark/private/runs/run-xyodpr10nw/rendered-assignment.md",
+    "--out",
+    "/home/pbatum/vibes/raild/benchmark/private/runs/run-xyodpr10nw/stages/solo/codex",
+    "--model",
+    "gpt-6.2-astra",
+    "--effort",
+    "high",
+    "--timeout-seconds",
+    "43200",
+    "--network-access",
+    "true",
+    "--service-tier",
+    "priority"
+  ],
+  "exitCode": 0,
+  "startedAt": "2026-11-18T01:41:27.948Z",
+  "finishedAt": "2026-11-18T02:02:12.426Z",
+  "wallTimeSeconds": 1166.355800621,
+  "stdoutSha256": "3cb5546f980508e488dcfe94ecfb8359f8a66aefde5d111ea4ec403d4ec07941",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout": "{\"sessionId\":\"01a1ec50-edfc-7a40-bc89-c28e1e0ee11c\",\"usage\":{\"inputTokens\":8593632,\"outputTokens\":47103,\"cacheReadInputTokens\":8408960,\"reasoningTokens\":10648,\"vendorFields\":{\"input_tokens\":8593632,\"cached_input_tokens\":8408960,\"cache_write_input_tokens\":0,\"output_tokens\":47103,\"reasoning_output_tokens\":10648}},\"wallTimeSeconds\":1165.499081772}\n",
+  "stderr": ""
+}

@@ -288,6 +288,12 @@
       "retired": true
     },
     {
+      "runId": "run-84nzvrv7n5",
+      "levelId": "strandline-a44g",
+      "themeId": "strandline",
+      "configurationId": "codex-gpt-6-2-astra-high"
+    },
+    {
       "runId": "run-8rcdmaxdyy",
       "levelId": "skyhook-u9lg",
       "themeId": "skyhook",
@@ -415,6 +421,12 @@
       "levelId": "mass-driver-esvz",
       "themeId": "mass-driver",
       "configurationId": "claude-fable-5-high-b20"
+    },
+    {
+      "runId": "run-gwzqksp8sy",
+      "levelId": "strandline-c3jl",
+      "themeId": "strandline",
+      "configurationId": "codex-gpt-6-2-sol-high"
     },
     {
       "runId": "run-hruluqkhla",
@@ -683,6 +695,12 @@
       "levelId": "strandline-tmbx",
       "themeId": "strandline",
       "configurationId": "claude-opus-5-5-high"
+    },
+    {
+      "runId": "run-xyodpr10nw",
+      "levelId": "broadside-9zvq",
+      "themeId": "broadside",
+      "configurationId": "codex-gpt-6-2-astra-high"
     },
     {
       "runId": "run-y5zd577spu",

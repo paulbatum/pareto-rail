@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "runId": "run-84nzvrv7n5",
+  "status": "completed",
+  "currentCheckpoint": null,
+  "checkpoints": {
+    "validation": {
+      "status": "completed",
+      "finishedAt": "2026-11-18T02:41:47.978Z",
+      "data": {
+        "source": {
+          "runId": "run-84nzvrv7n5",
+          "slotId": "a44g",
+          "themeId": "strandline",
+          "levelId": "strandline-a44g",
+          "title": "Strandline",
+          "materialsCommit": "0cb8da5703e2969a72f02cdbf3d4a98a9a065ed0",
+          "evaluatedCommit": "f44548e6101442b5f71b747b80d14e19861b4138",
+          "payloadCommit": "c0c183421331d5ddb19c09a43ff63293dc0a9788",
+          "manifestSha256": "acda1f5d0aaa1b7d17cf7abc032b9db9c0eacb5ba0d67c144fafbe2ee2b599c6",
+          "definitionSha256": "1d370570821b9a5af22b25ea038e8994a73da03db12099a689de3d70af59239c",
+          "evaluatedSha256": "0ec925f6c7e8094f4cca78394e94a61aa3aa4126d18fa91609e0ba5596422142",
+          "payloadSha256": "7a41c5a164e36ab9f76ced52ff4d84389c245d8f98cb2d953c20505456505b3b",
+          "payloadDiffSha256": "f3e508114a144f21cf5e27ced0a98e9a7cd5b3df801b490a4753af0ce5c2453b",
+          "sourcePath": "src/benchmark-levels/strandline-a44g/",
+          "destinationPath": "src/benchmark-levels/strandline-a44g/",
+          "roots": [
+            {
+              "id": "source",
+              "path": "src/benchmark-levels/strandline-a44g",
+              "promotedPath": "src/benchmark-levels/strandline-a44g",
+              "required": true,
+              "present": true
+            },
+            {
+              "id": "content",
+              "path": "public/level-content/strandline-a44g",
+              "promotedPath": "public/level-content/strandline-a44g",
+              "required": false,
+              "present": true
+            }
+          ],
+          "baseCommit": "926f7da59956e981fe9482eb536a2e484766dcd5"
+        }
+      }
+    },
+    "extraction": {
+      "status": "completed",
+      "finishedAt": "2026-11-18T02:41:48.153Z",
+      "data": {
+        "roots": [
+          {
+            "id": "source",
+            "destination": "src/benchmark-levels/strandline-a44g/",
+            "files": 10,
+            "reused": false
+          },
+          {
+            "id": "content",
+            "destination": "public/level-content/strandline-a44g/",
+            "files": 3,
+            "reused": false
+          }
+        ]
+      }
+    },
+    "conversion": {
+      "status": "completed",
+      "finishedAt": "2026-11-18T02:42:38.530Z",
+      "data": {
+        "images": [
+          {
+            "path": "hero.png",
+            "avifPath": "hero.avif",
+            "pngSha256": "75e437cdccdab6746381b267b95e70cffb95ca8d7e3e3e8375af5f2e609571ca",
+            "avifSha256": "3055369ff862b443a910958514e944c314438be88ed3e30beaad612302841855"
+          },
+          {
+            "path": "overview.png",
+            "avifPath": "overview.avif",
+            "pngSha256": "275e5f2819ca90a3651050610b0d05cf47495e742afd68aa48e822e15afda60d",
+            "avifSha256": "b0b312c2096594c244753659e14802c18b28ded7f557c64418e1d5013d08e583"
+          },
+          {
+            "path": "start.png",
+            "avifPath": "start.avif",
+            "pngSha256": "ac501dadc6ed8e229f64f3becc7e9d00d92c97e4258c5121d409c50b6db8e040",
+            "avifSha256": "6dc5c37f676e65ce89275633da2be5ff387ca9b71e48d571e8792901ac44bb20"
+          }
+        ],
+        "descriptor": {
+          "path": "level.json",
+          "keys": [
+            "hero",
+            "overview",
+            "start"
+          ],
+          "sha256Before": "e85db67cb4ed7b89bf0e9c688482e9041ad6493019a7f2834ea91f3362cdbfd2",
+          "sha256After": "077d91a63c4f2e7c77ae67123d01b90f9b11ed36d1e4646089c4d1b9d02a40f8"
+        }
+      }
+    },
+    "application": {
+      "status": "completed",
+      "finishedAt": "2026-11-18T02:42:38.660Z",
+      "data": {
+        "destination": "src/benchmark-levels/strandline-a44g/",
+        "verifiedFiles": 13
+      }
+    },
+    "catalog": {
+      "status": "completed",
+      "finishedAt": "2026-11-18T02:44:04.041Z",
+      "data": {
+        "checks": [
+          {
+            "id": "typecheck",
+            "command": "npm run typecheck",
+            "exitCode": 0,
+            "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "wallTimeSeconds": 6.725703876,
+            "status": "passed"
+          },
+          {
+            "id": "build",
+            "command": "npm run build",
+            "exitCode": 0,
+            "stdoutSha256": "3170dd5a420c0f60ecb6f726c5fefa9341b4cfb0513c54ad715e46fbd20de7cd",
+            "stderrSha256": "d29b19de2fdd345aa0a4c38c21cfa2fac318c0df070cc24c4b8c8d128a6d997c",
+            "wallTimeSeconds": 71.600327292,
+            "status": "passed"
+          },
+          {
+            "id": "scope",
+            "command": "/home/pbatum/.nvm/versions/node/v22.19.0/bin/node /home/pbatum/vibes/raild/scripts/check-benchmark-scope.mjs --level strandline-a44g --base 926f7da59956e981fe9482eb536a2e484766dcd5",
+            "exitCode": 0,
+            "stdoutSha256": "109ac033528a29e635a5e8ab91e3c822a6c53f6dcfb01eb194ccddf788f9809f",
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "wallTimeSeconds": 0.07506029500000296,
+            "status": "passed"
+          },
+          {
+            "id": "floor",
+            "command": "verify-recorded-gate gates/floor.log --evaluated f44548e6101442b5f71b747b80d14e19861b4138",
+            "exitCode": 0,
+            "stdoutSha256": "52fd9986ecc0426cfb879c6835be104a3c915741e0dcec09958486f1454757b5",
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "wallTimeSeconds": 0.0012125649999943562,
+            "status": "passed"
+          }
+        ]
+      }
+    },
+    "commit": {
+      "status": "completed",
+      "finishedAt": "2026-11-18T02:44:04.219Z",
+      "data": {
+        "promotionCommit": "cf4b56754c7072d3f7e56834986b8f802a15cd50",
+        "reused": false
+      }
+    }
+  },
+  "failures": [],
+  "updatedAt": "2026-11-18T02:44:04.220Z",
+  "source": {
+    "runId": "run-84nzvrv7n5",
+    "slotId": "a44g",
+    "themeId": "strandline",
+    "levelId": "strandline-a44g",
+    "title": "Strandline",
+    "materialsCommit": "0cb8da5703e2969a72f02cdbf3d4a98a9a065ed0",
+    "evaluatedCommit": "f44548e6101442b5f71b747b80d14e19861b4138",
+    "payloadCommit": "c0c183421331d5ddb19c09a43ff63293dc0a9788",
+    "manifestSha256": "acda1f5d0aaa1b7d17cf7abc032b9db9c0eacb5ba0d67c144fafbe2ee2b599c6",
+    "definitionSha256": "1d370570821b9a5af22b25ea038e8994a73da03db12099a689de3d70af59239c",
+    "evaluatedSha256": "0ec925f6c7e8094f4cca78394e94a61aa3aa4126d18fa91609e0ba5596422142",
+    "payloadSha256": "7a41c5a164e36ab9f76ced52ff4d84389c245d8f98cb2d953c20505456505b3b",
+    "payloadDiffSha256": "f3e508114a144f21cf5e27ced0a98e9a7cd5b3df801b490a4753af0ce5c2453b",
+    "sourcePath": "src/benchmark-levels/strandline-a44g/",
+    "destinationPath": "src/benchmark-levels/strandline-a44g/",
+    "roots": [
+      {
+        "id": "source",
+        "path": "src/benchmark-levels/strandline-a44g",
+        "promotedPath": "src/benchmark-levels/strandline-a44g",
+        "required": true,
+        "present": true
+      },
+      {
+        "id": "content",
+        "path": "public/level-content/strandline-a44g",
+        "promotedPath": "public/level-content/strandline-a44g",
+        "required": false,
+        "present": true
+      }
+    ],
+    "baseCommit": "926f7da59956e981fe9482eb536a2e484766dcd5"
+  },
+  "promotionCommit": "cf4b56754c7072d3f7e56834986b8f802a15cd50"
+}

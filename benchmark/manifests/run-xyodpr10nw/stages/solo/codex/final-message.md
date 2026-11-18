@@ -1,0 +1,5 @@
+Built **Broadside** as a 60-second benchmark level. The run launches from Ark Royal, corkscrews through fleet crossfire, and follows a friendly broadside into a two-pass flagship attack. Destroying all three reactors triggers the flagship’s breakup and resolves the orchestral score in D major. [Gallery card](/tmp/pareto-rail-run-xyodpr10nw/docs/level-gallery.md:157) · [Victory capture](/tmp/pareto-rail-run-xyodpr10nw/snapshots/broadside-run-57.4.png)
+
+Typecheck, production build, benchmark scope, and floor checks passed. An automated browser run cleared **56/56 scored targets**, destroyed the flagship at 55 seconds, and reached the summary at 60 seconds. The floor check reported zero target-occlusion warnings and zero performance failures.
+
+Visual review used the software renderer. Corkscrew comfort and the orchestral mix still need a human WebGPU playthrough.
