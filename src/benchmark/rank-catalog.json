@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-18T22:23:50.319Z",
+  "generatedAt": "2026-11-19T11:45:40.983Z",
   "configurations": [
     {
       "id": "claude-fable-5-high",
@@ -192,6 +192,14 @@
       "modelName": "Gemini 3.8 Flash",
       "workflowName": "solo",
       "primaryModel": "gemini-3.8-flash",
+      "effort": "high",
+      "workflowSummary": "One fresh unattended Antigravity CLI session driving Gemini on a Google subscription. The model plans, implements, reviews, and verifies its own level without subagents or operator feedback."
+    },
+    {
+      "id": "agy-gemini-4-neon-high",
+      "modelName": "Gemini 4 Neon",
+      "workflowName": "solo",
+      "primaryModel": "gemini-4-neon",
       "effort": "high",
       "workflowSummary": "One fresh unattended Antigravity CLI session driving Gemini on a Google subscription. The model plans, implements, reviews, and verifies its own level without subagents or operator feedback."
     },
@@ -1379,6 +1387,40 @@
       "thumbnailPath": "/level-content/skyhook-v01u/hero.avif",
       "entrantBaseline": "b8934c6691eb1a59040774e7ec0ab7c75c2011f2",
       "materialsCommit": "cef1a51f26b14a9e5b5b382fbc2db1ee07e23a04"
+    },
+    {
+      "levelId": "broadside-1ofh",
+      "themeId": "broadside",
+      "configurationId": "agy-gemini-4-neon-high",
+      "modelName": "Gemini 4 Neon",
+      "workflowName": "solo",
+      "generationCost": 6.71472075,
+      "linesOfCode": 4651,
+      "run": {
+        "generationWallTimeSeconds": 1819.669,
+        "totalWallTimeSeconds": 1946.086,
+        "result": "completed",
+        "orchestrationTreatment": "none",
+        "harness": {
+          "name": "Antigravity CLI",
+          "version": "1.5.12"
+        },
+        "models": [
+          {
+            "modelName": "gemini-4-neon",
+            "role": "solo",
+            "inputTokens": 512087,
+            "outputTokens": 48687,
+            "cacheReadTokens": 16637065,
+            "cacheWriteTokens": 0,
+            "reasoningTokens": 130173,
+            "costUsd": 6.71472075
+          }
+        ]
+      },
+      "thumbnailPath": "/level-content/broadside-1ofh/hero.avif",
+      "entrantBaseline": "bce6a97aa046c8b675661966f55da2ff218ee30d",
+      "materialsCommit": "0cb8da5703e2969a72f02cdbf3d4a98a9a065ed0"
     },
     {
       "levelId": "broadside-5qec",

@@ -1,0 +1,8 @@
+{
+  "exitCode": 0,
+  "stdoutSha256": "19927c0e570a807c993183e1e7832da52fb2e59ac8063a46a08cb53c95c6ee50",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "wallTimeSeconds": 0.0008069380000088131,
+  "stdout": "\n> pareto-rail@0.0.0 check:floor\n> node scripts/check-floor.mjs --level broadside-1ofh\n\nBroadside floor check\nduration 60.0s; spawned kinds 7: bomber, dart, pdBolt, powerCore, shieldGen, turret, weaver\nevent coverage missing: none\n\nEngine defaults:\n  shot rhythm:\n    pattern=grid-ramp [default]\n    gapThirtyseconds=2 [default]\n    releaseShare=0.75 [default]\n    gridRampGapGrowthThirtyseconds=2 [default]\n    maxGridSeconds=0.14\n  action SFX snap: [default] (enabled, 32nd grid)\n  lock radius: 0.14 NDC (engine default 0.085)\n  identity hooks declared: scoreForHit, scoreForKill, scoreForVolley, rankForRun, easeRunProgress, playerHealth, detailsForRun\n  identity hooks [default]: validateRelease, updateCameraEffects, updateAttractCamera, allowLockUndo\n\ntarget occlusion warnings: 0\nperformance gate failures: 0\naudio configuration failures: 0\nspawn centerness/distance warnings: 0\nAll floor checks passed.\nFLOOR VERDICT: ACCEPT — if submitted in its current state, this level will be accepted.\n",
+  "stderr": ""
+}

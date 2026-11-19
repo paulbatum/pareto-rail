@@ -1,0 +1,23 @@
+{
+  "executable": "agy",
+  "arguments": [
+    "--model",
+    "gemini-4-neon-high",
+    "--dangerously-skip-permissions",
+    "--add-dir",
+    "/tmp/pareto-rail-run-83clt58vai",
+    "--print-timeout",
+    "43200s",
+    "--print",
+    "<rendered-assignment sha256:b58e9b9f0ba39acb5d3d5e59561975f225456039422a8ec5eafc35a4cf77c8c4>"
+  ],
+  "cliVersion": "1.5.12",
+  "cliVersionStderr": "",
+  "workingDirectory": "/tmp/pareto-rail-run-83clt58vai",
+  "startedAt": "2026-11-19T11:05:49.621Z",
+  "finishedAt": "2026-11-19T11:37:47.334Z",
+  "wallTimeSeconds": 1819.669372043,
+  "timeoutSeconds": 43200,
+  "exitCode": 0,
+  "timedOut": false
+}
