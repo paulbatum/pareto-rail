@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-19T12:08:58.436Z",
+  "generatedAt": "2026-11-19T12:34:31.956Z",
   "configurations": [
     {
       "id": "claude-fable-5-high",
@@ -4717,6 +4717,40 @@
       },
       "thumbnailPath": "/level-content/tinker-ball-l402/hero.avif",
       "featured": true,
+      "entrantBaseline": "77173b463dad124e56dcbecbb0ff740c6f3687e5",
+      "materialsCommit": "712404f9041571d41a30624f02ab8f374a7e5719"
+    },
+    {
+      "levelId": "tinker-ball-m8c8",
+      "themeId": "tinker-ball",
+      "configurationId": "agy-gemini-4-neon-high",
+      "modelName": "Gemini 4 Neon",
+      "workflowName": "solo",
+      "generationCost": 4.9462773,
+      "linesOfCode": 4564,
+      "run": {
+        "generationWallTimeSeconds": 1354.305,
+        "totalWallTimeSeconds": 1455.352,
+        "result": "completed",
+        "orchestrationTreatment": "none",
+        "harness": {
+          "name": "Antigravity CLI",
+          "version": "1.5.12"
+        },
+        "models": [
+          {
+            "modelName": "gemini-4-neon",
+            "role": "solo",
+            "inputTokens": 430850,
+            "outputTokens": 33597,
+            "cacheReadTokens": 12029582,
+            "cacheWriteTokens": 0,
+            "reasoningTokens": 89689,
+            "costUsd": 4.9462773
+          }
+        ]
+      },
+      "thumbnailPath": "/level-content/tinker-ball-m8c8/hero.avif",
       "entrantBaseline": "77173b463dad124e56dcbecbb0ff740c6f3687e5",
       "materialsCommit": "712404f9041571d41a30624f02ab8f374a7e5719"
     },

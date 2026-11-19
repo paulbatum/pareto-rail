@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 2,
+  "benchmarkVersion": "v3",
+  "runId": "run-9pt7i25zlv",
+  "slotId": "m8c8",
+  "configuration": {
+    "id": "agy-gemini-4-neon-high"
+  },
+  "theme": {
+    "id": "tinker-ball",
+    "path": "benchmark/themes/tinker-ball.md",
+    "sha256": "b9c846813d00dda166372ee7a298d6fa8bb5428e432a8988994126c1adcebc47"
+  },
+  "baseline": {
+    "materialsCommit": "712404f9041571d41a30624f02ab8f374a7e5719",
+    "entrantBaseline": {
+      "kind": "git-commit",
+      "identifier": "77173b463dad124e56dcbecbb0ff740c6f3687e5"
+    },
+    "guard": {
+      "policy": "scrubbed",
+      "violations": []
+    }
+  },
+  "recipe": {
+    "path": "benchmark/recipes/agy-cli.md",
+    "sha256": "45e5844e6de4ac07558dac566a76baff376ab24700b11a2842e7c1e016cac366"
+  },
+  "controller": {
+    "commit": "f42192b9bafd5c19c7be78c14d699b57e543af3f"
+  },
+  "timing": {
+    "startedAt": "2026-11-19T12:03:22.908Z",
+    "finishedAt": "2026-11-19T12:27:38.260Z",
+    "wallTimeSeconds": 1455.352
+  },
+  "stages": [
+    {
+      "id": "gemini-4-neon",
+      "role": "solo",
+      "model": {
+        "provider": "Google Antigravity subscription",
+        "snapshotId": "gemini-4-neon"
+      },
+      "promptSha256": "dc8cfb05259412ee9dfea47583feb212dc81e837eaf925c62bcdf13a2cd62f12",
+      "harness": {
+        "name": "Antigravity CLI",
+        "version": "1.5.12"
+      },
+      "sessionId": "2b8b0943-cfb7-42f7-ad6d-31f1ccb6e59c",
+      "rolloutArtifactSha256": "e7d093dab9bdb989f5e86f2344e3853467b13b5ca6aeb33ce9d39c6b05319ce8",
+      "outputArtifactSha256": "17e5a8b18a1dbb311045d8e33b158a2916a7c4423905f9599f5f6f9fd1aeba61",
+      "startedAt": "2026-11-19T12:03:35.667Z",
+      "finishedAt": "2026-11-19T12:27:25.624Z",
+      "wallTimeSeconds": 1354.305099696,
+      "result": "completed",
+      "entrantSandbox": false,
+      "sandboxUnavailable": true,
+      "usage": {
+        "inputTokens": 430850,
+        "outputTokens": 33597,
+        "cacheReadInputTokens": 12029582,
+        "reasoningTokens": 89689
+      },
+      "pricing": {
+        "status": "measured",
+        "costUsd": 4.946277300000001,
+        "source": "rate-card"
+      }
+    }
+  ],
+  "cost": {
+    "currency": "USD",
+    "status": "measured",
+    "totalUsd": 4.946277300000001,
+    "orchestrationTreatment": "none",
+    "costSource": {
+      "tool": "tokscale",
+      "version": "4.7.0",
+      "view": "antigravity-cli",
+      "command": "tokscale models --home <run harness home> --json",
+      "basis": "rate-card"
+    },
+    "reconciliation": {
+      "status": "unavailable",
+      "reason": "The harness reports no per-model counter to cross-check."
+    },
+    "models": [
+      {
+        "modelName": "gemini-4-neon",
+        "costUsd": 4.946277300000001,
+        "inputTokens": 430850,
+        "outputTokens": 33597,
+        "cacheReadTokens": 12029582,
+        "cacheWriteTokens": 0,
+        "reasoningTokens": 89689
+      }
+    ]
+  },
+  "gates": [
+    {
+      "id": "typecheck",
+      "command": "npm run typecheck",
+      "status": "passed",
+      "exitCode": 0,
+      "wallTimeSeconds": 1.596777591,
+      "outputSha256": "c07486b7747bd61ae8893c31ebcfb868742cbf027a3752157179d26ed13e8657"
+    },
+    {
+      "id": "build",
+      "command": "npm run build",
+      "status": "passed",
+      "exitCode": 0,
+      "wallTimeSeconds": 3.3880943610000003,
+      "outputSha256": "e459bdccc7a809adc9c8bee57bc3aa9c3b25dbb34bd3a1b64ff99a381a3080c8"
+    },
+    {
+      "id": "scope",
+      "command": "/home/pbatum/.nvm/versions/node/v22.19.0/bin/node /home/pbatum/vibes/raild/scripts/check-benchmark-scope.mjs --level tinker-ball-m8c8 --base 77173b463dad124e56dcbecbb0ff740c6f3687e5",
+      "status": "passed",
+      "exitCode": 0,
+      "wallTimeSeconds": 0.03595783800000026,
+      "outputSha256": "20aa044c95ac3d702fd37180f09d755a4cf68496b068f6d8bac5c6acba73ff38"
+    },
+    {
+      "id": "floor",
+      "command": "npm run check:floor -- --level tinker-ball-m8c8",
+      "status": "passed",
+      "exitCode": 0,
+      "wallTimeSeconds": 6.311721019,
+      "outputSha256": "fdde689bc84431ba3456bfc95989ca6786c694cf51da476e17c34ebf69b8d57a"
+    }
+  ],
+  "output": {
+    "sourceRoot": "src/benchmark-levels",
+    "levelId": "tinker-ball-m8c8",
+    "title": "Tinker Ball",
+    "evaluated": {
+      "commit": "178af046ed91d5979363ac17c221e9ec1c4188d3",
+      "branch": "benchmark-run-run-9pt7i25zlv"
+    },
+    "payload": {
+      "commit": "df69016a170b251b01968d5e9debe901c7208784",
+      "branch": "benchmark-payload-run-9pt7i25zlv"
+    }
+  },
+  "disposition": {
+    "status": "playable"
+  }
+}

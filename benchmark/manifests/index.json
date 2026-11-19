@@ -330,6 +330,12 @@
       "configurationId": "pi-openrouter-muse-spark-1-3-high"
     },
     {
+      "runId": "run-9pt7i25zlv",
+      "levelId": "tinker-ball-m8c8",
+      "themeId": "tinker-ball",
+      "configurationId": "agy-gemini-4-neon-high"
+    },
+    {
       "runId": "run-a7pqr4gm2o",
       "levelId": "speedsolve-nfof",
       "themeId": "speedsolve",
