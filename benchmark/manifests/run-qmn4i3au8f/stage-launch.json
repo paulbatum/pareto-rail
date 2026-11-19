@@ -1,0 +1,28 @@
+{
+  "command": [
+    "/home/pbatum/.nvm/versions/node/v22.19.0/bin/node",
+    "/home/pbatum/vibes/raild/scripts/benchmark/agy-cli.mjs",
+    "--worktree",
+    "/tmp/pareto-rail-run-qmn4i3au8f",
+    "--prompt",
+    "/home/pbatum/vibes/raild/benchmark/private/runs/run-qmn4i3au8f/rendered-assignment.md",
+    "--out",
+    "/home/pbatum/vibes/raild/benchmark/private/runs/run-qmn4i3au8f/stages/solo/agy",
+    "--model",
+    "gemini-4-neon",
+    "--effort",
+    "high",
+    "--timeout-seconds",
+    "43200",
+    "--sandbox",
+    "false"
+  ],
+  "exitCode": 0,
+  "startedAt": "2026-11-19T12:29:12.276Z",
+  "finishedAt": "2026-11-19T12:54:07.012Z",
+  "wallTimeSeconds": 1412.607264051,
+  "stdoutSha256": "30201e455d580a8129e149ebfa3a4d8bd38a66ca14a34428006ca10365b2cad1",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout": "{\"sessionId\":\"220e7044-b3e0-4b6d-882a-c21823f7d676\",\"usage\":null,\"wallTimeSeconds\":1411.205154688}\n",
+  "stderr": ""
+}

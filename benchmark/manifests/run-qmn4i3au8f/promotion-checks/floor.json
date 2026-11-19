@@ -1,0 +1,8 @@
+{
+  "exitCode": 0,
+  "stdoutSha256": "5bdf8d639ba22a20126c855383cc1c2da833d4892e8dfb4399c51049e392c9eb",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "wallTimeSeconds": 0.0009388230000040494,
+  "stdout": "\n> raild@0.0.0 check:floor\n> node scripts/check-floor.mjs --level skyhook-7aem\n\nSkyhook floor check\nduration 60.0s; spawned kinds 9: bolt, clamp, derrick, kite, leech, sentinel, siphon, squall, vane\nevent coverage missing: none\n\nEngine defaults:\n  shot rhythm:\n    pattern=grid-ramp [default]\n    gapThirtyseconds=2 [default]\n    releaseShare=0.75 [default]\n    gridRampGapGrowthThirtyseconds=2 [default]\n    maxGridSeconds=0.24\n  action SFX snap: overridden grid (enabled, 32nd grid)\n  lock radius: [default] 0.085 NDC\n  identity hooks declared: scoreForHit, scoreForKill, scoreForVolley, rankForRun, easeRunProgress, playerHealth, detailsForRun\n  identity hooks [default]: validateRelease, updateCameraEffects, updateAttractCamera, allowLockUndo\n\ntarget occlusion warnings: 0\nperformance gate failures: 0\naudio configuration failures: 0\nspawn centerness/distance warnings: 0\nAll floor checks passed.\n",
+  "stderr": ""
+}

@@ -563,6 +563,12 @@
       "configurationId": "claude-fable-5-1-high"
     },
     {
+      "runId": "run-qmn4i3au8f",
+      "levelId": "skyhook-7aem",
+      "themeId": "skyhook",
+      "configurationId": "agy-gemini-4-neon-high"
+    },
+    {
       "runId": "run-qsgvgteqxgn0",
       "levelId": "mass-driver-7rkv",
       "themeId": "mass-driver",

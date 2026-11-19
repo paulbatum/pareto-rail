@@ -1,0 +1,6 @@
+{
+  "sessionId": "220e7044-b3e0-4b6d-882a-c21823f7d676",
+  "initResolvedModel": "gemini-4-neon-high",
+  "usageAvailable": false,
+  "usageUnavailableReason": "agy reports no token usage through any documented interface."
+}

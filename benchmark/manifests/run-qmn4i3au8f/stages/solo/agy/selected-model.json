@@ -1,0 +1,6 @@
+{
+  "requestedModel": "gemini-4-neon",
+  "selectedReasoningEffort": "high",
+  "resolvedModelId": "gemini-4-neon-high",
+  "modelInCatalog": true
+}

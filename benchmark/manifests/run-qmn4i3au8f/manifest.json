@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 2,
+  "benchmarkVersion": "v1",
+  "runId": "run-qmn4i3au8f",
+  "slotId": "7aem",
+  "configuration": {
+    "id": "agy-gemini-4-neon-high"
+  },
+  "theme": {
+    "id": "skyhook",
+    "path": "benchmark/themes/skyhook.md",
+    "sha256": "13c81750545f54ff014f2ba56938a39efce81717ca7a78c42908712320071fa8"
+  },
+  "baseline": {
+    "materialsCommit": "8d1ffe738a2886b88c25563e454c197d0b05b119",
+    "entrantBaseline": {
+      "kind": "git-commit",
+      "identifier": "b8934c6691eb1a59040774e7ec0ab7c75c2011f2"
+    },
+    "guard": {
+      "policy": "open",
+      "violations": [
+        {
+          "path": "benchmark/",
+          "reason": "the tracked benchmark tree is present"
+        },
+        {
+          "path": "scripts/benchmark",
+          "reason": "controller harness or corpus-enumerating suite is present, which names other entrants and the contamination audit"
+        },
+        {
+          "path": "src/benchmark/domain.test.ts",
+          "reason": "controller harness or corpus-enumerating suite is present, which names other entrants and the contamination audit"
+        }
+      ]
+    }
+  },
+  "recipe": {
+    "path": "benchmark/recipes/agy-cli.md",
+    "sha256": "50f39a2708d06d3e98935a1fc7799dbcdab64581f8a5e624307126044e906f07"
+  },
+  "controller": {
+    "commit": "f255479e0888010e9a3b3851871cf38a8a7dcef3"
+  },
+  "timing": {
+    "startedAt": "2026-11-19T12:29:09.293Z",
+    "finishedAt": "2026-11-19T12:54:20.614Z",
+    "wallTimeSeconds": 1511.321
+  },
+  "stages": [
+    {
+      "id": "gemini-4-neon",
+      "role": "solo",
+      "model": {
+        "provider": "Google Antigravity subscription",
+        "snapshotId": "gemini-4-neon"
+      },
+      "promptSha256": "1ac9910cfc2e79aa3a1bdd4bd352110ad423a6fc13614442332e08055fe4f736",
+      "harness": {
+        "name": "Antigravity CLI",
+        "version": "1.5.12"
+      },
+      "sessionId": "220e7044-b3e0-4b6d-882a-c21823f7d676",
+      "rolloutArtifactSha256": "a68cb5ee23aeb62ef5e59866885941c86ea0d5145b16b1a51e6e15a33410937a",
+      "outputArtifactSha256": "06024d9f1afc915c995cfe7cb66da45075130876e14eeb03ce209f44b66fba03",
+      "startedAt": "2026-11-19T12:29:13.645Z",
+      "finishedAt": "2026-11-19T12:54:06.978Z",
+      "wallTimeSeconds": 1411.205154688,
+      "result": "completed",
+      "entrantSandbox": false,
+      "sandboxUnavailable": true,
+      "usage": {
+        "inputTokens": 419067,
+        "outputTokens": 37821,
+        "cacheReadInputTokens": 10771109,
+        "reasoningTokens": 106461
+      },
+      "pricing": {
+        "status": "measured",
+        "costUsd": 5.037097349999998,
+        "source": "rate-card"
+      }
+    }
+  ],
+  "cost": {
+    "currency": "USD",
+    "status": "measured",
+    "totalUsd": 5.037097349999998,
+    "orchestrationTreatment": "none",
+    "costSource": {
+      "tool": "tokscale",
+      "version": "4.7.0",
+      "view": "antigravity-cli",
+      "command": "tokscale models --home <run harness home> --json",
+      "basis": "rate-card"
+    },
+    "reconciliation": {
+      "status": "unavailable",
+      "reason": "The harness reports no per-model counter to cross-check."
+    },
+    "models": [
+      {
+        "modelName": "gemini-4-neon",
+        "costUsd": 5.037097349999998,
+        "inputTokens": 419067,
+        "outputTokens": 37821,
+        "cacheReadTokens": 10771109,
+        "cacheWriteTokens": 0,
+        "reasoningTokens": 106461
+      }
+    ]
+  },
+  "gates": [
+    {
+      "id": "typecheck",
+      "command": "npm run typecheck",
+      "status": "passed",
+      "exitCode": 0,
+      "wallTimeSeconds": 3.128360613,
+      "outputSha256": "6103a9e20d87ab7e45b50fc7c8f33e2faa92fc732d9eba8e5276ebdcc24608f0"
+    },
+    {
+      "id": "build",
+      "command": "npm run build",
+      "status": "passed",
+      "exitCode": 0,
+      "wallTimeSeconds": 0.6586026860000002,
+      "outputSha256": "7da9f4f2df669b285eb27d104a0ff0cdcabb7ddb4af8665d1bd6b10dc5b95a60"
+    },
+    {
+      "id": "scope",
+      "command": "/home/pbatum/.nvm/versions/node/v22.19.0/bin/node /home/pbatum/vibes/raild/scripts/check-benchmark-scope.mjs --level skyhook-7aem --base b8934c6691eb1a59040774e7ec0ab7c75c2011f2",
+      "status": "passed",
+      "exitCode": 0,
+      "wallTimeSeconds": 0.035184260999999876,
+      "outputSha256": "aea47b33aaaeb9e4c238a4513a0774788d4463ca3f26b5fe0f829678b8dfdb67"
+    },
+    {
+      "id": "floor",
+      "command": "npm run check:floor -- --level skyhook-7aem",
+      "status": "passed",
+      "exitCode": 0,
+      "wallTimeSeconds": 6.6708884820000005,
+      "outputSha256": "5bdf8d639ba22a20126c855383cc1c2da833d4892e8dfb4399c51049e392c9eb"
+    }
+  ],
+  "output": {
+    "sourceRoot": "src/benchmark-levels",
+    "levelId": "skyhook-7aem",
+    "title": "Skyhook",
+    "evaluated": {
+      "commit": "e7cfacec571e58ef2ec3d195ccf6baca3efea153",
+      "branch": "benchmark-run-run-qmn4i3au8f"
+    },
+    "payload": {
+      "commit": "5244eac385a14525e7f31908b44967bf44787421",
+      "branch": "benchmark-payload-run-qmn4i3au8f"
+    }
+  },
+  "disposition": {
+    "status": "playable"
+  }
+}
