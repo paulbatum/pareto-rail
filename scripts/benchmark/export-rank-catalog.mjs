@@ -186,6 +186,13 @@ export const configurationLabels = {
     effort: 'high',
     workflowSummary: 'One fresh unattended Antigravity CLI session driving Gemini on a Google subscription. The model plans, implements, reviews, and verifies its own level without subagents or operator feedback.',
   },
+  'agy-gemini-4-neon-high': {
+    modelName: 'Gemini 4 Neon',
+    workflowName: 'solo',
+    primaryModel: 'gemini-4-neon',
+    effort: 'high',
+    workflowSummary: 'One fresh unattended Antigravity CLI session driving Gemini on a Google subscription. The model plans, implements, reviews, and verifies its own level without subagents or operator feedback.',
+  },
   'pi-openrouter-ox-alpha-high': {
     modelName: 'GLM 5.3 Flash',
     workflowName: 'solo',
@@ -258,6 +265,7 @@ export const PUBLISHED_CONFIGURATIONS = new Set([
   'agy-gemini-3-6-flash-high',
   'agy-gemini-3-7-flash-high',
   'agy-gemini-3-8-flash-high',
+  'agy-gemini-4-neon-high',
   'pi-openrouter-ox-alpha-high',
   'pi-openrouter-inkling-high',
   'pi-kimi-k3-max',
