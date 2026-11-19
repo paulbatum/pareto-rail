@@ -1,0 +1,25 @@
+{
+  "result": "completed",
+  "exitCode": 0,
+  "timedOut": false,
+  "sessionId": "4d9d7993-23ca-4c95-b232-fba2dfb759b0",
+  "eventLogSha256": "c3c3bfe91549952e895395c6ad3b16b3aa9833e6efe55e7b52879954d7f9fe30",
+  "finalMessageSha256": "efffdd4232a335afaf2abfb3402eec72909760c37f36dbfa149facad0f1052be",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "rollout": {
+    "transcript": {
+      "captured": true,
+      "format": "jsonl",
+      "sourcePath": "/home/pbatum/vibes/raild/benchmark/private/runs/run-1kj2cdrxlm/harness-home/.gemini/antigravity-cli/brain/4d9d7993-23ca-4c95-b232-fba2dfb759b0/.system_generated/logs/transcript_full.jsonl",
+      "sha256": "16bab8ec2f01f87e586e0e117c360943bcb68d790c003a5ed1f79756cae3f9dc",
+      "steps": 171
+    },
+    "conversation": {
+      "captured": true,
+      "format": "sqlite",
+      "sourcePath": "/home/pbatum/vibes/raild/benchmark/private/runs/run-1kj2cdrxlm/harness-home/.gemini/antigravity-cli/conversations/4d9d7993-23ca-4c95-b232-fba2dfb759b0.db",
+      "sha256": "f072bf794f4c10f504f4497470e0765102efda3702e876c73c96d56f082df830",
+      "replayable": false
+    }
+  }
+}

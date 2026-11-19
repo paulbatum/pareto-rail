@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-19T11:45:40.983Z",
+  "generatedAt": "2026-11-19T12:08:58.436Z",
   "configurations": [
     {
       "id": "claude-fable-5-high",
@@ -2873,6 +2873,40 @@
       "retired": true,
       "entrantBaseline": "bce6a97aa046c8b675661966f55da2ff218ee30d",
       "materialsCommit": "3b1e16f56a93ac8251813adc4f83cf8b4b47ae70"
+    },
+    {
+      "levelId": "strandline-gcb3",
+      "themeId": "strandline",
+      "configurationId": "agy-gemini-4-neon-high",
+      "modelName": "Gemini 4 Neon",
+      "workflowName": "solo",
+      "generationCost": 4.9793187,
+      "linesOfCode": 4164,
+      "run": {
+        "generationWallTimeSeconds": 1175.204,
+        "totalWallTimeSeconds": 1265.16,
+        "result": "completed",
+        "orchestrationTreatment": "none",
+        "harness": {
+          "name": "Antigravity CLI",
+          "version": "1.5.12"
+        },
+        "models": [
+          {
+            "modelName": "gemini-4-neon",
+            "role": "solo",
+            "inputTokens": 430112,
+            "outputTokens": 38992,
+            "cacheReadTokens": 11796918,
+            "cacheWriteTokens": 0,
+            "reasoningTokens": 88971,
+            "costUsd": 4.9793187
+          }
+        ]
+      },
+      "thumbnailPath": "/level-content/strandline-gcb3/hero.avif",
+      "entrantBaseline": "bce6a97aa046c8b675661966f55da2ff218ee30d",
+      "materialsCommit": "0cb8da5703e2969a72f02cdbf3d4a98a9a065ed0"
     },
     {
       "levelId": "strandline-o848",

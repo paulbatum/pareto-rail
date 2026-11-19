@@ -177,6 +177,12 @@
       "configurationId": "claude-sonnet-5-5-high"
     },
     {
+      "runId": "run-1kj2cdrxlm",
+      "levelId": "strandline-gcb3",
+      "themeId": "strandline",
+      "configurationId": "agy-gemini-4-neon-high"
+    },
+    {
       "runId": "run-2dzleoxfhatr",
       "levelId": "mass-driver-rqki",
       "themeId": "mass-driver",
