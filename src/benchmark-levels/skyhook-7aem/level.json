@@ -1,4 +1,9 @@
 {
   "id": "skyhook-7aem",
-  "title": "Skyhook"
+  "title": "Skyhook",
+  "contentImages": {
+    "overview": "/level-content/skyhook-7aem/overview.avif",
+    "start": "/level-content/skyhook-7aem/start.avif",
+    "hero": "/level-content/skyhook-7aem/hero.avif"
+  }
 }
