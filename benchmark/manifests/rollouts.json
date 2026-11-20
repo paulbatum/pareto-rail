@@ -486,6 +486,24 @@
       ]
     },
     {
+      "runId": "run-0x19wiwjn8",
+      "levelId": "skyhook-1ip4",
+      "themeId": "skyhook",
+      "configurationId": "codex-gpt-6-2-sol-high",
+      "files": [
+        {
+          "path": "runs/run-0x19wiwjn8/stages/solo/codex/rollout.jsonl",
+          "rawBytes": 6518670,
+          "sha256": "d026162fd4c20d88826d7dedd420c93ba668f9e5145ebba25da4d9f54abebe13"
+        },
+        {
+          "path": "runs/run-0x19wiwjn8/stages/solo/codex/events.jsonl.gz",
+          "rawBytes": 682509,
+          "sha256": "23befbbb56e4da270049b80e47f8a71f33d30e0844c9d41ad5a152feba40a7ba"
+        }
+      ]
+    },
+    {
       "runId": "run-13d8958740",
       "levelId": "broadside-e230",
       "themeId": "broadside",
@@ -518,6 +536,24 @@
           "path": "runs/run-1f3lwt4qo2/stages/solo/claude/events.jsonl.gz",
           "rawBytes": 39326069,
           "sha256": "4e21761da5bac703fdffff9d59138dbf766ecc3811d1cbbebdabc8241d5241ff"
+        }
+      ]
+    },
+    {
+      "runId": "run-1kj2cdrxlm",
+      "levelId": "strandline-gcb3",
+      "themeId": "strandline",
+      "configurationId": "agy-gemini-4-neon-high",
+      "files": [
+        {
+          "path": "runs/run-1kj2cdrxlm/stages/solo/agy/rollout.jsonl",
+          "rawBytes": 735557,
+          "sha256": "16bab8ec2f01f87e586e0e117c360943bcb68d790c003a5ed1f79756cae3f9dc"
+        },
+        {
+          "path": "runs/run-1kj2cdrxlm/stages/solo/agy/events.jsonl.gz",
+          "rawBytes": 395,
+          "sha256": "c3c3bfe91549952e895395c6ad3b16b3aa9833e6efe55e7b52879954d7f9fe30"
         }
       ]
     },
@@ -849,6 +885,42 @@
       ]
     },
     {
+      "runId": "run-83clt58vai",
+      "levelId": "broadside-1ofh",
+      "themeId": "broadside",
+      "configurationId": "agy-gemini-4-neon-high",
+      "files": [
+        {
+          "path": "runs/run-83clt58vai/stages/solo/agy/rollout.jsonl",
+          "rawBytes": 866279,
+          "sha256": "d04639917fa190a3c81b0e54217e9967c1cbfcdb67b3a7b1b2169ee1c2c55123"
+        },
+        {
+          "path": "runs/run-83clt58vai/stages/solo/agy/events.jsonl.gz",
+          "rawBytes": 396,
+          "sha256": "e1d5e5c9053cfd2d39bec5bb01312a2ae82da01e48fb2cb8942a0f9f37067201"
+        }
+      ]
+    },
+    {
+      "runId": "run-84nzvrv7n5",
+      "levelId": "strandline-a44g",
+      "themeId": "strandline",
+      "configurationId": "codex-gpt-6-2-astra-high",
+      "files": [
+        {
+          "path": "runs/run-84nzvrv7n5/stages/solo/codex/rollout.jsonl",
+          "rawBytes": 15339959,
+          "sha256": "31f9d7ad22687c2a1f2f5485d49d930e8776434972cee8686d6eb4d7f2a61b75"
+        },
+        {
+          "path": "runs/run-84nzvrv7n5/stages/solo/codex/events.jsonl.gz",
+          "rawBytes": 624999,
+          "sha256": "55a1eaf15b339aa458ffd2320688a5a2943df7a02808a7ebecd9990ea10a6b60"
+        }
+      ]
+    },
+    {
       "runId": "run-8rcdmaxdyy",
       "levelId": "skyhook-u9lg",
       "themeId": "skyhook",
@@ -917,6 +989,24 @@
           "path": "runs/run-9lv57gw08h/stages/solo/pi/events.jsonl.gz",
           "rawBytes": 41005209,
           "sha256": "cf211639ffb73be0a2419df79a7e5efd5507e68b1ac6ea77bf06f7d0e60d36f7"
+        }
+      ]
+    },
+    {
+      "runId": "run-9pt7i25zlv",
+      "levelId": "tinker-ball-m8c8",
+      "themeId": "tinker-ball",
+      "configurationId": "agy-gemini-4-neon-high",
+      "files": [
+        {
+          "path": "runs/run-9pt7i25zlv/stages/solo/agy/rollout.jsonl",
+          "rawBytes": 640504,
+          "sha256": "e7d093dab9bdb989f5e86f2344e3853467b13b5ca6aeb33ce9d39c6b05319ce8"
+        },
+        {
+          "path": "runs/run-9pt7i25zlv/stages/solo/agy/events.jsonl.gz",
+          "rawBytes": 396,
+          "sha256": "17e5a8b18a1dbb311045d8e33b158a2916a7c4423905f9599f5f6f9fd1aeba61"
         }
       ]
     },
@@ -1225,6 +1315,24 @@
       ]
     },
     {
+      "runId": "run-gwzqksp8sy",
+      "levelId": "strandline-c3jl",
+      "themeId": "strandline",
+      "configurationId": "codex-gpt-6-2-sol-high",
+      "files": [
+        {
+          "path": "runs/run-gwzqksp8sy/stages/solo/codex/rollout.jsonl",
+          "rawBytes": 15452495,
+          "sha256": "fe43ae1a5b0f765bcf902ac0690ba4c18ddc19953a9011932de949af0a90d340"
+        },
+        {
+          "path": "runs/run-gwzqksp8sy/stages/solo/codex/events.jsonl.gz",
+          "rawBytes": 1285686,
+          "sha256": "201bc04a779d8c204f9068fad1f1e89e4da445b0e471af574d74340ffdc8cd09"
+        }
+      ]
+    },
+    {
       "runId": "run-hruluqkhla",
       "levelId": "vespers-9qbs",
       "themeId": "vespers",
@@ -1352,6 +1460,24 @@
       ]
     },
     {
+      "runId": "run-lwlw3i5lur",
+      "levelId": "skyhook-klhz",
+      "themeId": "skyhook",
+      "configurationId": "codex-gpt-6-2-astra-high",
+      "files": [
+        {
+          "path": "runs/run-lwlw3i5lur/stages/solo/codex/rollout.jsonl",
+          "rawBytes": 10960367,
+          "sha256": "34fc2f0ea62fd05a03f81043806a607e56b9125d9d63fdf2024ab8dea943ea94"
+        },
+        {
+          "path": "runs/run-lwlw3i5lur/stages/solo/codex/events.jsonl.gz",
+          "rawBytes": 620037,
+          "sha256": "c98547b6bd467355e28aacc41d52bb0249fa34778dbc9d2a5db3bfd874a13145"
+        }
+      ]
+    },
+    {
       "runId": "run-mi6vupa5bn",
       "levelId": "speedsolve-bnmf",
       "themeId": "speedsolve",
@@ -1366,6 +1492,24 @@
           "path": "runs/run-mi6vupa5bn/stages/solo/claude/events.jsonl.gz",
           "rawBytes": 20012694,
           "sha256": "23d310fc3388c5235ec52e6ea496ff4beb41cd3d52c68143be8daf361b92603f"
+        }
+      ]
+    },
+    {
+      "runId": "run-mwtses16v9",
+      "levelId": "broadside-r484",
+      "themeId": "broadside",
+      "configurationId": "claude-fable-5-2-high",
+      "files": [
+        {
+          "path": "runs/run-mwtses16v9/stages/solo/claude/rollout.jsonl",
+          "rawBytes": 18259783,
+          "sha256": "1545c648ca642d76210e43340e6838e14516857e02214a8fd31d27fb9b540698"
+        },
+        {
+          "path": "runs/run-mwtses16v9/stages/solo/claude/events.jsonl.gz",
+          "rawBytes": 6894757,
+          "sha256": "590f2e299ceea3069d6e0676e060b92e51afa580859ccd882891a8f43e1ac878"
         }
       ]
     },
@@ -1443,6 +1587,42 @@
       ]
     },
     {
+      "runId": "run-plkblypvws",
+      "levelId": "strandline-v7t7",
+      "themeId": "strandline",
+      "configurationId": "claude-fable-5-2-high",
+      "files": [
+        {
+          "path": "runs/run-plkblypvws/stages/solo/claude/rollout.jsonl",
+          "rawBytes": 17289583,
+          "sha256": "e413ee2110068127a49b32f264fca78d31758bd654eed35248e8b7634bad83db"
+        },
+        {
+          "path": "runs/run-plkblypvws/stages/solo/claude/events.jsonl.gz",
+          "rawBytes": 15073394,
+          "sha256": "39c471cef41057ff42a7eb5d443d8b70115385b918971d04bbc324a82050fe64"
+        }
+      ]
+    },
+    {
+      "runId": "run-plscq3784l",
+      "levelId": "tinker-ball-l402",
+      "themeId": "tinker-ball",
+      "configurationId": "codex-gpt-6-2-astra-high",
+      "files": [
+        {
+          "path": "runs/run-plscq3784l/stages/solo/codex/rollout.jsonl",
+          "rawBytes": 4914982,
+          "sha256": "3c78d31f7463c605f9eca1bb8e44bf7f2a4449b4f13ab6be77d8d504cacac6d4"
+        },
+        {
+          "path": "runs/run-plscq3784l/stages/solo/codex/events.jsonl.gz",
+          "rawBytes": 560126,
+          "sha256": "f01ec1ddd32772c8e6715f0dd9f7df3a97e1f0ebd376111abd8aa4685ef921bb"
+        }
+      ]
+    },
+    {
       "runId": "run-pnpwjrxhz8uu",
       "levelId": "skyhook-loyy",
       "themeId": "skyhook",
@@ -1497,6 +1677,24 @@
       ]
     },
     {
+      "runId": "run-qmn4i3au8f",
+      "levelId": "skyhook-7aem",
+      "themeId": "skyhook",
+      "configurationId": "agy-gemini-4-neon-high",
+      "files": [
+        {
+          "path": "runs/run-qmn4i3au8f/stages/solo/agy/rollout.jsonl",
+          "rawBytes": 691239,
+          "sha256": "a68cb5ee23aeb62ef5e59866885941c86ea0d5145b16b1a51e6e15a33410937a"
+        },
+        {
+          "path": "runs/run-qmn4i3au8f/stages/solo/agy/events.jsonl.gz",
+          "rawBytes": 396,
+          "sha256": "06024d9f1afc915c995cfe7cb66da45075130876e14eeb03ce209f44b66fba03"
+        }
+      ]
+    },
+    {
       "runId": "run-qsgvgteqxgn0",
       "levelId": "mass-driver-7rkv",
       "themeId": "mass-driver",
@@ -1511,6 +1709,24 @@
           "path": "runs/run-qsgvgteqxgn0/stages/solo/codex/events.jsonl.gz",
           "rawBytes": 266454,
           "sha256": "85e20bafcb79b30c45fe3369808c06b8ddc3f041cef1bb6c684e79e2e5d52663"
+        }
+      ]
+    },
+    {
+      "runId": "run-qv0xnwp1cz",
+      "levelId": "broadside-mtiu",
+      "themeId": "broadside",
+      "configurationId": "codex-gpt-6-2-sol-high",
+      "files": [
+        {
+          "path": "runs/run-qv0xnwp1cz/stages/solo/codex/rollout.jsonl",
+          "rawBytes": 13213208,
+          "sha256": "5e306a140d09246026f3dbf6aeed96adbc8db30b3a5d7c5c41e2365b0f757b25"
+        },
+        {
+          "path": "runs/run-qv0xnwp1cz/stages/solo/codex/events.jsonl.gz",
+          "rawBytes": 752796,
+          "sha256": "fc0bfc9c05573590b08dd3df5ae95ebde55327388332bae4265e846e43a1ccfc"
         }
       ]
     },
@@ -2003,6 +2219,24 @@
       ]
     },
     {
+      "runId": "run-xyodpr10nw",
+      "levelId": "broadside-9zvq",
+      "themeId": "broadside",
+      "configurationId": "codex-gpt-6-2-astra-high",
+      "files": [
+        {
+          "path": "runs/run-xyodpr10nw/stages/solo/codex/rollout.jsonl",
+          "rawBytes": 12347424,
+          "sha256": "74dfa9f7945a0a6061c96aaf42e9c50784c70f5113774b13b30bac43da432db0"
+        },
+        {
+          "path": "runs/run-xyodpr10nw/stages/solo/codex/events.jsonl.gz",
+          "rawBytes": 671568,
+          "sha256": "937b454939cd8b7c5cf3145694349ffd1be1fa44b48d38cfbb63466d03bf3e7d"
+        }
+      ]
+    },
+    {
       "runId": "run-y5zd577spu",
       "levelId": "broadside-7hin",
       "themeId": "broadside",
@@ -2017,6 +2251,24 @@
           "path": "runs/run-y5zd577spu/stages/solo/pi/events.jsonl.gz",
           "rawBytes": 3438779,
           "sha256": "bcbbb0856df2ef00661f8745e2ba67bd99f502cd4aec52718ec2b24d993a0740"
+        }
+      ]
+    },
+    {
+      "runId": "run-zn7rxxyi3u",
+      "levelId": "skyhook-wsic",
+      "themeId": "skyhook",
+      "configurationId": "claude-fable-5-2-high",
+      "files": [
+        {
+          "path": "runs/run-zn7rxxyi3u/stages/solo/claude/rollout.jsonl",
+          "rawBytes": 10702018,
+          "sha256": "4cf09845ff4ab42b91e5c6b2b2716ecf46e10a8146c66e5ad907a40692e2a6f7"
+        },
+        {
+          "path": "runs/run-zn7rxxyi3u/stages/solo/claude/events.jsonl.gz",
+          "rawBytes": 9965054,
+          "sha256": "ecb0782735979529e2241b59e29d2dcec5a359a123f739368a3913a9226ae583"
         }
       ]
     },

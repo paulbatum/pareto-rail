@@ -179,12 +179,19 @@ function leakScan(scanner, buffer, rel) {
   }
 }
 
+// Codex stores reasoning as provider-encrypted ciphertext in base64url, which
+// carries no readable plaintext but is long enough to contain credential-shaped
+// substrings by chance. Only a value made entirely of base64url characters is
+// blanked, so any other content under that key is still scanned.
+const ENCRYPTED_CONTENT = /"encrypted_content":"[A-Za-z0-9+/=_-]*"/g;
+
 function scanLines(text, rel) {
   const hits = [];
   const lines = text.split('\n');
   lines.forEach((line, i) => {
+    const scannable = line.replace(ENCRYPTED_CONTENT, '"encrypted_content":""');
     for (const pattern of SECRET_PATTERNS) {
-      if (pattern.re.test(line)) hits.push(`${rel}:${i + 1} matched ${pattern.name}`);
+      if (pattern.re.test(scannable)) hits.push(`${rel}:${i + 1} matched ${pattern.name}`);
     }
   });
   return hits;
@@ -213,6 +220,7 @@ function rulesetFingerprint(scanner) {
     leakConfig: crypto.createHash('sha256').update(fs.readFileSync(leakConfigPath)).digest('hex'),
     patterns: SECRET_PATTERNS.map((p) => [p.name, p.re.source, p.re.flags]),
     scanLines: scanLines.toString(),
+    encryptedContent: [ENCRYPTED_CONTENT.source, ENCRYPTED_CONTENT.flags],
     leakScan: leakScan.toString(),
     leakScanHelpers: [BASE64_CONTEXT, isBase64Code, hasBase64Run, embeddedInBase64, readLeakReport]
       .map((part) => part.toString()),
