@@ -763,6 +763,12 @@
       "configurationId": "pi-openrouter-ox-alpha-high"
     },
     {
+      "runId": "run-zn7rxxyi3u",
+      "levelId": "skyhook-wsic",
+      "themeId": "skyhook",
+      "configurationId": "claude-fable-5-2-high"
+    },
+    {
       "runId": "sol-b20-broadside-b3fk",
       "levelId": "broadside-b3fk",
       "themeId": "broadside",

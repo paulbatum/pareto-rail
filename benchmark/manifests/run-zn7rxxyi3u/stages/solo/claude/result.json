@@ -1,0 +1,14 @@
+{
+  "result": "completed",
+  "exitCode": 0,
+  "timedOut": false,
+  "sessionId": "ae1ef7d6-fdd7-4eeb-9e50-0544421f5c16",
+  "usageSha256": "61e908872617febbd127036b3af9c1ea2a531d9e52987cf26b525f162a193ffe",
+  "eventLogSha256": "ecb0782735979529e2241b59e29d2dcec5a359a123f739368a3913a9226ae583",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "rollout": {
+    "captured": true,
+    "sourcePath": "/home/pbatum/vibes/raild/benchmark/private/runs/run-zn7rxxyi3u/harness-home/projects/-tmp-pareto-rail-run-zn7rxxyi3u/ae1ef7d6-fdd7-4eeb-9e50-0544421f5c16.jsonl",
+    "sha256": "4cf09845ff4ab42b91e5c6b2b2716ecf46e10a8146c66e5ad907a40692e2a6f7"
+  }
+}

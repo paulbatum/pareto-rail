@@ -1,0 +1,21 @@
+{
+  "runId": "run-zn7rxxyi3u",
+  "slotId": "wsic",
+  "levelId": "skyhook-wsic",
+  "themeId": "skyhook",
+  "themePath": "benchmark/themes/skyhook.md",
+  "configurationId": "claude-fable-5-2-high",
+  "recipePath": "benchmark/recipes/claude-cli.md",
+  "kind": "benchmark",
+  "stage": {
+    "adapter": "claude-cli",
+    "model": "claude-fable-5-2",
+    "effort": "high",
+    "timeoutSeconds": 43200
+  },
+  "benchmarkVersion": "v1",
+  "baselinePolicy": "open",
+  "materialsCommit": "8d1ffe738a2886b88c25563e454c197d0b05b119",
+  "entrantBaseline": "b8934c6691eb1a59040774e7ec0ab7c75c2011f2",
+  "levelTitle": "Skyhook"
+}

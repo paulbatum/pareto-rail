@@ -1,0 +1,29 @@
+{
+  "executable": "claude",
+  "arguments": [
+    "--print",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--model",
+    "claude-fable-5-2",
+    "--effort",
+    "high",
+    "--permission-mode",
+    "bypassPermissions",
+    "--setting-sources",
+    "project",
+    "--strict-mcp-config",
+    "--session-id",
+    "ae1ef7d6-fdd7-4eeb-9e50-0544421f5c16"
+  ],
+  "cliVersion": "2.1.327 (Claude Code)",
+  "cliVersionStderr": "",
+  "workingDirectory": "/tmp/pareto-rail-run-zn7rxxyi3u",
+  "startedAt": "2026-11-20T07:51:10.041Z",
+  "finishedAt": "2026-11-20T08:53:23.508Z",
+  "wallTimeSeconds": 3554.267472188,
+  "timeoutSeconds": 43200,
+  "exitCode": 0,
+  "timedOut": false
+}

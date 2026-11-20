@@ -1,0 +1,21 @@
+{
+  "template": {
+    "path": "benchmark/prompts/level-assignment.md",
+    "sha256": "6972ad1b2a49900d50a04395d58b92df34cccf06dfe3c4ab1f849e32062a4169"
+  },
+  "theme": {
+    "path": "benchmark/themes/skyhook.md",
+    "sha256": "13c81750545f54ff014f2ba56938a39efce81717ca7a78c42908712320071fa8"
+  },
+  "recipe": {
+    "path": "benchmark/recipes/claude-cli.md",
+    "sha256": "2c0fb25bd878961cbd97776ca0a93fffd816fe452147e0811cc1cb7899c76667"
+  },
+  "rendering": {
+    "path": "/home/pbatum/vibes/raild/benchmark/private/runs/run-zn7rxxyi3u/rendered-assignment.md",
+    "sha256": "4f2d9669fab433d8c5c0f0c08a81ca4a455d632934cad18c5506e2e70ddeeee0"
+  },
+  "baseRendering": {
+    "sha256": "4f2d9669fab433d8c5c0f0c08a81ca4a455d632934cad18c5506e2e70ddeeee0"
+  }
+}

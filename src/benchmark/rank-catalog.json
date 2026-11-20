@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-20T07:56:32.125Z",
+  "generatedAt": "2026-11-20T09:00:38.729Z",
   "configurations": [
     {
       "id": "claude-fable-5-high",
@@ -1456,6 +1456,41 @@
       "thumbnailPath": "/level-content/skyhook-v01u/hero.avif",
       "entrantBaseline": "b8934c6691eb1a59040774e7ec0ab7c75c2011f2",
       "materialsCommit": "cef1a51f26b14a9e5b5b382fbc2db1ee07e23a04"
+    },
+    {
+      "levelId": "skyhook-wsic",
+      "themeId": "skyhook",
+      "configurationId": "claude-fable-5-2-high",
+      "modelName": "Claude Fable 5.2",
+      "workflowName": "solo",
+      "generationCost": 29.5547038,
+      "linesOfCode": 5386,
+      "run": {
+        "generationWallTimeSeconds": 3554.267,
+        "totalWallTimeSeconds": 3753.315,
+        "result": "completed",
+        "orchestrationTreatment": "none",
+        "harness": {
+          "name": "Claude Code CLI",
+          "version": "2.1.327"
+        },
+        "models": [
+          {
+            "modelName": "claude-fable-5-2",
+            "role": "solo",
+            "inputTokens": 186,
+            "outputTokens": 325408,
+            "cacheReadTokens": 35411279,
+            "cacheWriteTokens": 590915,
+            "usageSource": "agreed",
+            "costUsd": 29.5547038
+          }
+        ]
+      },
+      "thumbnailPath": "/level-content/skyhook-wsic/hero.avif",
+      "featured": true,
+      "entrantBaseline": "b8934c6691eb1a59040774e7ec0ab7c75c2011f2",
+      "materialsCommit": "8d1ffe738a2886b88c25563e454c197d0b05b119"
     },
     {
       "levelId": "broadside-1ofh",

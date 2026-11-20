@@ -1,0 +1,28 @@
+{
+  "command": [
+    "/home/pbatum/.nvm/versions/node/v22.19.0/bin/node",
+    "/home/pbatum/vibes/raild/scripts/benchmark/claude-cli.mjs",
+    "--worktree",
+    "/tmp/pareto-rail-run-zn7rxxyi3u",
+    "--prompt",
+    "/home/pbatum/vibes/raild/benchmark/private/runs/run-zn7rxxyi3u/rendered-assignment.md",
+    "--out",
+    "/home/pbatum/vibes/raild/benchmark/private/runs/run-zn7rxxyi3u/stages/solo/claude",
+    "--model",
+    "claude-fable-5-2",
+    "--effort",
+    "high",
+    "--timeout-seconds",
+    "43200",
+    "--sandbox",
+    "false"
+  ],
+  "exitCode": 0,
+  "startedAt": "2026-11-20T07:51:09.747Z",
+  "finishedAt": "2026-11-20T08:53:23.667Z",
+  "wallTimeSeconds": 3554.721026386,
+  "stdoutSha256": "1ad610af8a6ff758fe519f8991bc42b75616ecd20a1b2557a488936b38a7ef40",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout": "{\"sessionId\":\"ae1ef7d6-fdd7-4eeb-9e50-0544421f5c16\",\"usage\":{\"inputTokens\":35411465,\"outputTokens\":325408,\"cacheReadInputTokens\":35411279,\"cacheWriteInputTokens\":590915,\"vendorFields\":{\"totalCostUsd\":29.55470380000001,\"durationMs\":3553283,\"durationApiMs\":3162224,\"numTurns\":98,\"stopReason\":\"end_turn\",\"subtype\":\"success\",\"modelUsage\":{\"claude-fable-5-2\":{\"inputTokens\":186,\"outputTokens\":325408,\"cacheReadInputTokens\":35411279,\"cacheCreationInputTokens\":590915,\"webSearchRequests\":0,\"costUSD\":29.55470380000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":163620,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":590915,\"canonicalModel\":\"claude-fable-5-2\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}}}},\"wallTimeSeconds\":3554.267472188}\n",
+  "stderr": ""
+}

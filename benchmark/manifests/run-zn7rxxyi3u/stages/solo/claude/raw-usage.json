@@ -1,0 +1,158 @@
+{
+  "sessionId": "ae1ef7d6-fdd7-4eeb-9e50-0544421f5c16",
+  "initResolvedModel": "claude-fable-5-2",
+  "finalMessage": "Skyhook is built as a complete 60-second level in `src/benchmark-levels/skyhook-wsic/`. `typecheck`, `build` and `check:floor` pass. `check:scope` cannot pass here, and nothing has been seen or heard on real WebGPU hardware.\n\n## What was checked\n- **Floor gate:** 8 enemy kinds spawned, full event coverage, 0 occlusion warnings, 0 perf failures, 0 audio config failures, no centre/distance warnings.\n- **Scope check:** the script only accepts `src/levels/<id>/` and has no `main` ref to diff against. Run against `HEAD`, the only changes are the level directory and the regenerated `docs/level-gallery.md`.\n- **Simulator:** the perfect policy docks with hull 6/6, rank A, 73/74 kills. Its only dead-air gaps are the cloud-deck breakout (about 4.5 s) and the dock. The imperfect policy reaches the boss on all three seeds tried and wins one; the other two lose the car at the deadline.\n- **Stills:** SwiftShader snapshots across the whole run, including bloom off, death mid-run, the boss reaching the car, the boss dying, and the docked REPLAY screen. All read clearly.\n- **Audio:** a 60-second run in headless Chrome with a real AudioContext and synthetic player events threw no errors. Measured loudness falls from the storm through vacuum, as intended.\n\n## What needs a human\n- **Motion and feel:** I only saw stills. Check kite banking, the two camera crane moves (after the breakout at 15 s, and the tilt up to the boss at 38–41 s), lock snap and volley recoil.\n- **The mix:** nothing has been listened to. Listen for whether the boss's footsteps are too loud for \"barely there\", and whether the start screen is too quiet.\n- **Boss difficulty:** a player who only fires two- or three-lock volleys will probably lose the car at bar 29. That is the intended fail state, but whether it is fair on a first run is a playtest call.\n- **Camera snap on death:** the view jumps to straight up the tether, covered by a white flash. The runner owns the camera after a run ends, so I could not ease it.\n\n## Things you might not expect\n- **The camera rides a 1:30 scale rail.** The engine's homing shots fly in world space and cannot catch targets on a rig really moving at 150 m/s, so the rig creeps and the scenery scrolls past at full climb speed. The cost is that the engine's motion blur does not streak the scenery; rain, collars and debris are stretched by speed instead.\n- **The tether is flagged as a non-occluder.** Targets orbit and crawl on a sub-metre ribbon, which tripped the occlusion check on momentary crossings. The car itself still counts, and spawn lanes were moved off it.\n- **The start word is `ASCEND`**, not `START`; replay is the default `REPLAY`.\n- **Two dev aids ship in the level folder.** `autopilot.ts` is an auto-gunner (`?debugPilot=auto` in dev, `--debug-value auto` in the snapshot tools) so the boss kill and dock can be inspected without playing. `visuals/preview.ts` feeds the model snapshot tool.\n\nNothing is committed.",
+  "eventType": "result",
+  "raw": {
+    "duration_api_ms": 3162224,
+    "stop_reason": "end_turn",
+    "session_id": "ae1ef7d6-fdd7-4eeb-9e50-0544421f5c16",
+    "total_cost_usd": 29.55470380000001,
+    "usage": {
+      "input_tokens": 186,
+      "cache_creation_input_tokens": 590915,
+      "cache_read_input_tokens": 35411279,
+      "output_tokens": 325408,
+      "output_tokens_details": {
+        "thinking_tokens": 163620
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 590915,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1887,
+          "cache_read_input_tokens": 602135,
+          "cache_creation_input_tokens": 620,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 620
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-fable-5-2": {
+        "inputTokens": 186,
+        "outputTokens": 325408,
+        "cacheReadInputTokens": 35411279,
+        "cacheCreationInputTokens": 590915,
+        "webSearchRequests": 0,
+        "costUSD": 29.55470380000001,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 163620,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 590915,
+        "canonicalModel": "claude-fable-5-2",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 98,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Skyhook is built as a complete 60-second level in `src/benchmark-levels/skyhook-wsic/`. `typecheck`, `build` and `check:floor` pass. `check:scope` cannot pass here, and nothing has been seen or heard on real WebGPU hardware.\n\n## What was checked\n- **Floor gate:** 8 enemy kinds spawned, full event coverage, 0 occlusion warnings, 0 perf failures, 0 audio config failures, no centre/distance warnings.\n- **Scope check:** the script only accepts `src/levels/<id>/` and has no `main` ref to diff against. Run against `HEAD`, the only changes are the level directory and the regenerated `docs/level-gallery.md`.\n- **Simulator:** the perfect policy docks with hull 6/6, rank A, 73/74 kills. Its only dead-air gaps are the cloud-deck breakout (about 4.5 s) and the dock. The imperfect policy reaches the boss on all three seeds tried and wins one; the other two lose the car at the deadline.\n- **Stills:** SwiftShader snapshots across the whole run, including bloom off, death mid-run, the boss reaching the car, the boss dying, and the docked REPLAY screen. All read clearly.\n- **Audio:** a 60-second run in headless Chrome with a real AudioContext and synthetic player events threw no errors. Measured loudness falls from the storm through vacuum, as intended.\n\n## What needs a human\n- **Motion and feel:** I only saw stills. Check kite banking, the two camera crane moves (after the breakout at 15 s, and the tilt up to the boss at 38–41 s), lock snap and volley recoil.\n- **The mix:** nothing has been listened to. Listen for whether the boss's footsteps are too loud for \"barely there\", and whether the start screen is too quiet.\n- **Boss difficulty:** a player who only fires two- or three-lock volleys will probably lose the car at bar 29. That is the intended fail state, but whether it is fair on a first run is a playtest call.\n- **Camera snap on death:** the view jumps to straight up the tether, covered by a white flash. The runner owns the camera after a run ends, so I could not ease it.\n\n## Things you might not expect\n- **The camera rides a 1:30 scale rail.** The engine's homing shots fly in world space and cannot catch targets on a rig really moving at 150 m/s, so the rig creeps and the scenery scrolls past at full climb speed. The cost is that the engine's motion blur does not streak the scenery; rain, collars and debris are stretched by speed instead.\n- **The tether is flagged as a non-occluder.** Targets orbit and crawl on a sub-metre ribbon, which tripped the occlusion check on momentary crossings. The car itself still counts, and spawn lanes were moved off it.\n- **The start word is `ASCEND`**, not `START`; replay is the default `REPLAY`.\n- **Two dev aids ship in the level folder.** `autopilot.ts` is an auto-gunner (`?debugPilot=auto` in dev, `--debug-value auto` in the snapshot tools) so the boss kill and dock can be inspected without playing. `visuals/preview.ts` feeds the model snapshot tool.\n\nNothing is committed.",
+    "ttft_ms": 1415,
+    "type": "result",
+    "duration_ms": 3553283,
+    "uuid": "fc855432-e9f5-4b29-9600-baf02690fcaa",
+    "ttft_stream_ms": 977,
+    "time_to_request_ms": 509,
+    "first_content_frame_ms": 977,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "model_usage_since_last_result": {
+      "claude-fable-5-2": {
+        "inputTokens": 186,
+        "outputTokens": 325408,
+        "cacheReadInputTokens": 35411279,
+        "cacheCreationInputTokens": 590915,
+        "webSearchRequests": 0,
+        "costUSD": 29.55470380000001,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 163620,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 590915,
+        "canonicalModel": "claude-fable-5-2",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "credential_expires_at": "2026-12-08T15:51:39.806Z"
+  },
+  "normalized": {
+    "inputTokens": 35411465,
+    "outputTokens": 325408,
+    "cacheReadInputTokens": 35411279,
+    "cacheWriteInputTokens": 590915,
+    "vendorFields": {
+      "totalCostUsd": 29.55470380000001,
+      "durationMs": 3553283,
+      "durationApiMs": 3162224,
+      "numTurns": 98,
+      "stopReason": "end_turn",
+      "subtype": "success",
+      "modelUsage": {
+        "claude-fable-5-2": {
+          "inputTokens": 186,
+          "outputTokens": 325408,
+          "cacheReadInputTokens": 35411279,
+          "cacheCreationInputTokens": 590915,
+          "webSearchRequests": 0,
+          "costUSD": 29.55470380000001,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 163620,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 590915,
+          "canonicalModel": "claude-fable-5-2",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      }
+    }
+  }
+}

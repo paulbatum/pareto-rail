@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 2,
+  "benchmarkVersion": "v1",
+  "runId": "run-zn7rxxyi3u",
+  "slotId": "wsic",
+  "configuration": {
+    "id": "claude-fable-5-2-high"
+  },
+  "theme": {
+    "id": "skyhook",
+    "path": "benchmark/themes/skyhook.md",
+    "sha256": "13c81750545f54ff014f2ba56938a39efce81717ca7a78c42908712320071fa8"
+  },
+  "baseline": {
+    "materialsCommit": "8d1ffe738a2886b88c25563e454c197d0b05b119",
+    "entrantBaseline": {
+      "kind": "git-commit",
+      "identifier": "b8934c6691eb1a59040774e7ec0ab7c75c2011f2"
+    },
+    "guard": {
+      "policy": "open",
+      "violations": [
+        {
+          "path": "benchmark/",
+          "reason": "the tracked benchmark tree is present"
+        },
+        {
+          "path": "scripts/benchmark",
+          "reason": "controller harness or corpus-enumerating suite is present, which names other entrants and the contamination audit"
+        },
+        {
+          "path": "src/benchmark/domain.test.ts",
+          "reason": "controller harness or corpus-enumerating suite is present, which names other entrants and the contamination audit"
+        }
+      ]
+    }
+  },
+  "recipe": {
+    "path": "benchmark/recipes/claude-cli.md",
+    "sha256": "2c0fb25bd878961cbd97776ca0a93fffd816fe452147e0811cc1cb7899c76667"
+  },
+  "controller": {
+    "commit": "db12dbdf0a1e19c0bfa294fcaf76b8a769e1ee2f"
+  },
+  "timing": {
+    "startedAt": "2026-11-20T07:51:06.645Z",
+    "finishedAt": "2026-11-20T08:53:39.960Z",
+    "wallTimeSeconds": 3753.315
+  },
+  "stages": [
+    {
+      "id": "claude-fable-5-2",
+      "role": "solo",
+      "model": {
+        "provider": "Anthropic Claude Code subscription",
+        "snapshotId": "claude-fable-5-2"
+      },
+      "promptSha256": "4f2d9669fab433d8c5c0f0c08a81ca4a455d632934cad18c5506e2e70ddeeee0",
+      "harness": {
+        "name": "Claude Code CLI",
+        "version": "2.1.327 (Claude Code)"
+      },
+      "sessionId": "ae1ef7d6-fdd7-4eeb-9e50-0544421f5c16",
+      "rolloutArtifactSha256": "4cf09845ff4ab42b91e5c6b2b2716ecf46e10a8146c66e5ad907a40692e2a6f7",
+      "outputArtifactSha256": "ecb0782735979529e2241b59e29d2dcec5a359a123f739368a3913a9226ae583",
+      "startedAt": "2026-11-20T07:51:10.041Z",
+      "finishedAt": "2026-11-20T08:53:23.508Z",
+      "wallTimeSeconds": 3554.267472188,
+      "result": "completed",
+      "entrantSandbox": false,
+      "usage": {
+        "inputTokens": 186,
+        "outputTokens": 325408,
+        "cacheReadInputTokens": 35411279,
+        "cacheWriteInputTokens": 590915
+      },
+      "pricing": {
+        "status": "measured",
+        "costUsd": 29.55470380000001,
+        "source": "ccusage"
+      }
+    }
+  ],
+  "cost": {
+    "currency": "USD",
+    "status": "measured",
+    "totalUsd": 29.55470380000001,
+    "orchestrationTreatment": "none",
+    "costSource": {
+      "tool": "ccusage",
+      "version": "20.0.24",
+      "view": "claude",
+      "command": "ccusage claude session --json",
+      "basis": "metered"
+    },
+    "reconciliation": {
+      "status": "agreed",
+      "source": "harness result event modelUsage"
+    },
+    "models": [
+      {
+        "modelName": "claude-fable-5-2",
+        "usageSource": "agreed",
+        "costUsd": 29.55470380000001,
+        "inputTokens": 186,
+        "outputTokens": 325408,
+        "cacheReadTokens": 35411279,
+        "cacheWriteTokens": 590915
+      }
+    ]
+  },
+  "gates": [
+    {
+      "id": "typecheck",
+      "command": "npm run typecheck",
+      "status": "passed",
+      "exitCode": 0,
+      "wallTimeSeconds": 3.483719248,
+      "outputSha256": "6103a9e20d87ab7e45b50fc7c8f33e2faa92fc732d9eba8e5276ebdcc24608f0"
+    },
+    {
+      "id": "build",
+      "command": "npm run build",
+      "status": "passed",
+      "exitCode": 0,
+      "wallTimeSeconds": 0.6378492220000003,
+      "outputSha256": "0af50af69da3520906d7c2ff63ab12e914a373de69535d84ed1d34f7bc029148"
+    },
+    {
+      "id": "scope",
+      "command": "/home/pbatum/.nvm/versions/node/v22.19.0/bin/node /home/pbatum/vibes/raild/scripts/check-benchmark-scope.mjs --level skyhook-wsic --base b8934c6691eb1a59040774e7ec0ab7c75c2011f2",
+      "status": "passed",
+      "exitCode": 0,
+      "wallTimeSeconds": 0.03268065099999967,
+      "outputSha256": "e30c7370c3bc887837bdf116995dabff7c505773a6b53ab9dd5a47219076f026"
+    },
+    {
+      "id": "floor",
+      "command": "npm run check:floor -- --level skyhook-wsic",
+      "status": "passed",
+      "exitCode": 0,
+      "wallTimeSeconds": 11.110748681999999,
+      "outputSha256": "83cc47ab49ebcf5a54975818fba0568403bfd9620744563ca1625afbd392d61f"
+    }
+  ],
+  "output": {
+    "sourceRoot": "src/benchmark-levels",
+    "levelId": "skyhook-wsic",
+    "title": "Skyhook",
+    "evaluated": {
+      "commit": "818e0d3b011fb1066911853889e0d42c4384557f",
+      "branch": "benchmark-run-run-zn7rxxyi3u"
+    },
+    "payload": {
+      "commit": "5f8d83695fa4460e3c79eebe42a07043566dd620",
+      "branch": "benchmark-payload-run-zn7rxxyi3u"
+    }
+  },
+  "disposition": {
+    "status": "playable"
+  }
+}

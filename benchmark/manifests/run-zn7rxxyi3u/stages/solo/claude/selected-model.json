@@ -1,0 +1,8 @@
+{
+  "requestedModel": "claude-fable-5-2",
+  "initResolvedModel": "claude-fable-5-2",
+  "modelUsageKeys": [
+    "claude-fable-5-2"
+  ],
+  "selectedReasoningEffort": "high"
+}

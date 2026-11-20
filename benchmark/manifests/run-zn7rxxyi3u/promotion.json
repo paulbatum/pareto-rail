@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "runId": "run-zn7rxxyi3u",
+  "status": "completed",
+  "currentCheckpoint": null,
+  "checkpoints": {
+    "validation": {
+      "status": "completed",
+      "finishedAt": "2026-11-20T08:53:59.937Z",
+      "data": {
+        "source": {
+          "runId": "run-zn7rxxyi3u",
+          "slotId": "wsic",
+          "themeId": "skyhook",
+          "levelId": "skyhook-wsic",
+          "title": "Skyhook",
+          "materialsCommit": "8d1ffe738a2886b88c25563e454c197d0b05b119",
+          "evaluatedCommit": "818e0d3b011fb1066911853889e0d42c4384557f",
+          "payloadCommit": "5f8d83695fa4460e3c79eebe42a07043566dd620",
+          "manifestSha256": "63c715117a3119b34900f74f2a1434cb9b04e70092e780113d5baa19c04b3528",
+          "definitionSha256": "54aa6f5de46153d26a827a16a6502f2a233b227da0f854a0e04e603377c94252",
+          "evaluatedSha256": "ae68fc42e3d8429d218560c345165ce9df0dc3904308d135e78bc3ea3ff2730d",
+          "payloadSha256": "161870ea06f73d15f10d52b7b451a1efb3d8a46b8ca03a62be406487e658dd53",
+          "payloadDiffSha256": "82837b24fd2d51e0cc0ef5826d8ba95ddf0001ab46cf3f95a28d68c8004ea188",
+          "sourcePath": "src/benchmark-levels/skyhook-wsic/",
+          "destinationPath": "src/benchmark-levels/skyhook-wsic/",
+          "roots": [
+            {
+              "id": "source",
+              "path": "src/benchmark-levels/skyhook-wsic",
+              "promotedPath": "src/benchmark-levels/skyhook-wsic",
+              "required": true,
+              "present": true
+            },
+            {
+              "id": "content",
+              "path": "public/level-content/skyhook-wsic",
+              "promotedPath": "public/level-content/skyhook-wsic",
+              "required": false,
+              "present": false
+            }
+          ],
+          "baseCommit": "db12dbdf0a1e19c0bfa294fcaf76b8a769e1ee2f"
+        }
+      }
+    },
+    "extraction": {
+      "status": "completed",
+      "finishedAt": "2026-11-20T08:54:00.086Z",
+      "data": {
+        "roots": [
+          {
+            "id": "source",
+            "destination": "src/benchmark-levels/skyhook-wsic/",
+            "files": 21,
+            "reused": false
+          }
+        ]
+      }
+    },
+    "conversion": {
+      "status": "completed",
+      "finishedAt": "2026-11-20T08:54:00.088Z",
+      "data": {
+        "images": [],
+        "descriptor": null
+      }
+    },
+    "application": {
+      "status": "completed",
+      "finishedAt": "2026-11-20T08:54:00.190Z",
+      "data": {
+        "destination": "src/benchmark-levels/skyhook-wsic/",
+        "verifiedFiles": 21
+      }
+    },
+    "catalog": {
+      "status": "completed",
+      "finishedAt": "2026-11-20T08:55:09.942Z",
+      "data": {
+        "checks": [
+          {
+            "id": "typecheck",
+            "command": "npm run typecheck",
+            "exitCode": 0,
+            "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "wallTimeSeconds": 7.0909318290000005,
+            "status": "passed"
+          },
+          {
+            "id": "build",
+            "command": "npm run build",
+            "exitCode": 0,
+            "stdoutSha256": "639aacf2dee5c165e460a8308ec49f77a493065956d74b9ef3950eb9fd3d8605",
+            "stderrSha256": "d29b19de2fdd345aa0a4c38c21cfa2fac318c0df070cc24c4b8c8d128a6d997c",
+            "wallTimeSeconds": 59.22354305100001,
+            "status": "passed"
+          },
+          {
+            "id": "scope",
+            "command": "/home/pbatum/.nvm/versions/node/v22.19.0/bin/node /home/pbatum/vibes/raild/scripts/check-benchmark-scope.mjs --level skyhook-wsic --base db12dbdf0a1e19c0bfa294fcaf76b8a769e1ee2f",
+            "exitCode": 0,
+            "stdoutSha256": "da0a88bce178c8c645baa06f739f20f57436bcfd912a409156f93bb72265a33c",
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "wallTimeSeconds": 0.05795675199999823,
+            "status": "passed"
+          },
+          {
+            "id": "floor",
+            "command": "verify-recorded-gate gates/floor.log --evaluated 818e0d3b011fb1066911853889e0d42c4384557f",
+            "exitCode": 0,
+            "stdoutSha256": "83cc47ab49ebcf5a54975818fba0568403bfd9620744563ca1625afbd392d61f",
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "wallTimeSeconds": 0.0007418789999937872,
+            "status": "passed"
+          }
+        ]
+      }
+    },
+    "commit": {
+      "status": "completed",
+      "finishedAt": "2026-11-20T08:55:10.058Z",
+      "data": {
+        "promotionCommit": "8abfcedad351315faeaf6e73e8436a64bfdb3824",
+        "reused": false
+      }
+    }
+  },
+  "failures": [],
+  "updatedAt": "2026-11-20T08:55:10.059Z",
+  "source": {
+    "runId": "run-zn7rxxyi3u",
+    "slotId": "wsic",
+    "themeId": "skyhook",
+    "levelId": "skyhook-wsic",
+    "title": "Skyhook",
+    "materialsCommit": "8d1ffe738a2886b88c25563e454c197d0b05b119",
+    "evaluatedCommit": "818e0d3b011fb1066911853889e0d42c4384557f",
+    "payloadCommit": "5f8d83695fa4460e3c79eebe42a07043566dd620",
+    "manifestSha256": "63c715117a3119b34900f74f2a1434cb9b04e70092e780113d5baa19c04b3528",
+    "definitionSha256": "54aa6f5de46153d26a827a16a6502f2a233b227da0f854a0e04e603377c94252",
+    "evaluatedSha256": "ae68fc42e3d8429d218560c345165ce9df0dc3904308d135e78bc3ea3ff2730d",
+    "payloadSha256": "161870ea06f73d15f10d52b7b451a1efb3d8a46b8ca03a62be406487e658dd53",
+    "payloadDiffSha256": "82837b24fd2d51e0cc0ef5826d8ba95ddf0001ab46cf3f95a28d68c8004ea188",
+    "sourcePath": "src/benchmark-levels/skyhook-wsic/",
+    "destinationPath": "src/benchmark-levels/skyhook-wsic/",
+    "roots": [
+      {
+        "id": "source",
+        "path": "src/benchmark-levels/skyhook-wsic",
+        "promotedPath": "src/benchmark-levels/skyhook-wsic",
+        "required": true,
+        "present": true
+      },
+      {
+        "id": "content",
+        "path": "public/level-content/skyhook-wsic",
+        "promotedPath": "public/level-content/skyhook-wsic",
+        "required": false,
+        "present": false
+      }
+    ],
+    "baseCommit": "db12dbdf0a1e19c0bfa294fcaf76b8a769e1ee2f"
+  },
+  "promotionCommit": "8abfcedad351315faeaf6e73e8436a64bfdb3824"
+}
