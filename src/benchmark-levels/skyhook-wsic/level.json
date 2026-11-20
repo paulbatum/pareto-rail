@@ -1,4 +1,9 @@
 {
   "id": "skyhook-wsic",
-  "title": "Skyhook"
+  "title": "Skyhook",
+  "contentImages": {
+    "overview": "/level-content/skyhook-wsic/overview.avif",
+    "start": "/level-content/skyhook-wsic/start.avif",
+    "hero": "/level-content/skyhook-wsic/hero.avif"
+  }
 }
