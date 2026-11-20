@@ -1,0 +1,41 @@
+{
+  "evaluatedCommit": "01d09e73bf102cde0eb99b147d98ffdf3687b9be",
+  "gates": [
+    {
+      "id": "typecheck",
+      "command": "npm run typecheck",
+      "status": "passed",
+      "exitCode": 0,
+      "wallTimeSeconds": 3.307373729,
+      "logPath": "/home/pbatum/vibes/raild/benchmark/private/runs/run-0x19wiwjn8/gates/typecheck.log",
+      "outputSha256": "6103a9e20d87ab7e45b50fc7c8f33e2faa92fc732d9eba8e5276ebdcc24608f0"
+    },
+    {
+      "id": "build",
+      "command": "npm run build",
+      "status": "passed",
+      "exitCode": 0,
+      "wallTimeSeconds": 0.724965463,
+      "logPath": "/home/pbatum/vibes/raild/benchmark/private/runs/run-0x19wiwjn8/gates/build.log",
+      "outputSha256": "e9a8ddea0bafa36fffe4b429b8e392a2cd0bb0bbde784104f5cbc31cc34960e3"
+    },
+    {
+      "id": "scope",
+      "command": "/home/pbatum/.nvm/versions/node/v22.19.0/bin/node /home/pbatum/vibes/raild/scripts/check-benchmark-scope.mjs --level skyhook-1ip4 --base b8934c6691eb1a59040774e7ec0ab7c75c2011f2",
+      "status": "passed",
+      "exitCode": 0,
+      "wallTimeSeconds": 0.03419295699999975,
+      "logPath": "/home/pbatum/vibes/raild/benchmark/private/runs/run-0x19wiwjn8/gates/scope.log",
+      "outputSha256": "8dc23b0603dc9efec55cbcf849ed1dac6e61fe65fbad6be4c9f2d80c63437168"
+    },
+    {
+      "id": "floor",
+      "command": "npm run check:floor -- --level skyhook-1ip4",
+      "status": "passed",
+      "exitCode": 0,
+      "wallTimeSeconds": 8.508664521999998,
+      "logPath": "/home/pbatum/vibes/raild/benchmark/private/runs/run-0x19wiwjn8/gates/floor.log",
+      "outputSha256": "4d2d08f18f9fabe65e8bf1fe882939d0f1b7b7927ebb807f8c0d28f538f0d8bd"
+    }
+  ]
+}

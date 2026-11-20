@@ -1,0 +1,5 @@
+Built **Skyhook** (`skyhook-1ip4`), a 60-second space-elevator defense run. Cutters dive for the climber’s hull, the Grapnel closes along the tether, and defeating it opens the station iris for a quiet docking sequence. [Level card](/tmp/pareto-rail-run-0x19wiwjn8/src/benchmark-levels/skyhook-1ip4/level.md)
+
+Typecheck, build, and the floor check passed with zero occlusion warnings. The perfect simulation cleared all 44 targets. A bloom-zero browser run verified START, docking, and REPLAY.
+
+All 15 changed files are in `src/benchmark-levels/skyhook-1ip4/`. The legacy scope checker only recognizes `src/levels/`, so I verified the directory boundary directly and kept the regenerated gallery in scratch. Native WebGPU failed in headless Chrome. Cloud-break readability and the final audio mix still need a hardware playtest.

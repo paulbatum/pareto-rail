@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-20T07:31:21.434Z",
+  "generatedAt": "2026-11-20T07:56:32.125Z",
   "configurations": [
     {
       "id": "claude-fable-5-high",
@@ -793,6 +793,41 @@
       "retired": true,
       "entrantBaseline": "a7acfa7f253926dab38f6620167dda9644cfa0be",
       "materialsCommit": "c832526d96c433744c1caf443293f1ee7ecdabe0"
+    },
+    {
+      "levelId": "skyhook-1ip4",
+      "themeId": "skyhook",
+      "configurationId": "codex-gpt-6-2-sol-high",
+      "modelName": "GPT-6.2 Sol",
+      "workflowName": "solo",
+      "generationCost": 1.6869892,
+      "linesOfCode": 1861,
+      "run": {
+        "generationWallTimeSeconds": 949.849,
+        "totalWallTimeSeconds": 1012.125,
+        "serviceTier": "priority",
+        "result": "completed",
+        "orchestrationTreatment": "none",
+        "harness": {
+          "name": "Codex CLI",
+          "version": "0.169.0"
+        },
+        "models": [
+          {
+            "modelName": "gpt-6.2-sol",
+            "role": "solo",
+            "inputTokens": 188083,
+            "outputTokens": 62610,
+            "cacheReadTokens": 6847232,
+            "cacheWriteTokens": 0,
+            "reasoningTokens": 17548
+          }
+        ]
+      },
+      "thumbnailPath": "/level-content/skyhook-1ip4/hero.avif",
+      "featured": true,
+      "entrantBaseline": "b8934c6691eb1a59040774e7ec0ab7c75c2011f2",
+      "materialsCommit": "8d1ffe738a2886b88c25563e454c197d0b05b119"
     },
     {
       "levelId": "skyhook-2j6o",

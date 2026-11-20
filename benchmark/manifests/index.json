@@ -165,6 +165,12 @@
       "configurationId": "codex-luna-max"
     },
     {
+      "runId": "run-0x19wiwjn8",
+      "levelId": "skyhook-1ip4",
+      "themeId": "skyhook",
+      "configurationId": "codex-gpt-6-2-sol-high"
+    },
+    {
       "runId": "run-13d8958740",
       "levelId": "broadside-e230",
       "themeId": "broadside",

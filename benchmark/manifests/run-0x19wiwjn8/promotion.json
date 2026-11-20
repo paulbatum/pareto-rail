@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "runId": "run-0x19wiwjn8",
+  "status": "completed",
+  "currentCheckpoint": null,
+  "checkpoints": {
+    "validation": {
+      "status": "completed",
+      "finishedAt": "2026-11-20T07:49:49.748Z",
+      "data": {
+        "source": {
+          "runId": "run-0x19wiwjn8",
+          "slotId": "1ip4",
+          "themeId": "skyhook",
+          "levelId": "skyhook-1ip4",
+          "title": "Skyhook",
+          "materialsCommit": "8d1ffe738a2886b88c25563e454c197d0b05b119",
+          "evaluatedCommit": "01d09e73bf102cde0eb99b147d98ffdf3687b9be",
+          "payloadCommit": "0278d0e2ecf569fc8730f8c1ca303f76da4f656a",
+          "manifestSha256": "b7256fad1815a2da76f20cfb11304542c68e161c3d43fc462f24273719da2e6d",
+          "definitionSha256": "a26ee079e2c1497c202b3b48b102700bbe17d2fea610a17d44580272103330e9",
+          "evaluatedSha256": "b4cdcddc507f6b16855f9637cfa2f7b5c41bd4905b894c398be787d53ae6eed4",
+          "payloadSha256": "6c985232f5e261614a08a41a723cd889ba92d48ffc94acffa3c72285cbabc832",
+          "payloadDiffSha256": "97a3568b072e9253d0a512a399a154afbad062f86fe01d24303675500362afa8",
+          "sourcePath": "src/benchmark-levels/skyhook-1ip4/",
+          "destinationPath": "src/benchmark-levels/skyhook-1ip4/",
+          "roots": [
+            {
+              "id": "source",
+              "path": "src/benchmark-levels/skyhook-1ip4",
+              "promotedPath": "src/benchmark-levels/skyhook-1ip4",
+              "required": true,
+              "present": true
+            },
+            {
+              "id": "content",
+              "path": "public/level-content/skyhook-1ip4",
+              "promotedPath": "public/level-content/skyhook-1ip4",
+              "required": false,
+              "present": false
+            }
+          ],
+          "baseCommit": "d163fdb7c4f63620de0fafd65d744da399cec5c3"
+        }
+      }
+    },
+    "extraction": {
+      "status": "completed",
+      "finishedAt": "2026-11-20T07:49:49.864Z",
+      "data": {
+        "roots": [
+          {
+            "id": "source",
+            "destination": "src/benchmark-levels/skyhook-1ip4/",
+            "files": 15,
+            "reused": false
+          }
+        ]
+      }
+    },
+    "conversion": {
+      "status": "completed",
+      "finishedAt": "2026-11-20T07:49:49.867Z",
+      "data": {
+        "images": [],
+        "descriptor": null
+      }
+    },
+    "application": {
+      "status": "completed",
+      "finishedAt": "2026-11-20T07:49:49.948Z",
+      "data": {
+        "destination": "src/benchmark-levels/skyhook-1ip4/",
+        "verifiedFiles": 15
+      }
+    },
+    "catalog": {
+      "status": "completed",
+      "finishedAt": "2026-11-20T07:50:58.863Z",
+      "data": {
+        "checks": [
+          {
+            "id": "typecheck",
+            "command": "npm run typecheck",
+            "exitCode": 0,
+            "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "wallTimeSeconds": 7.135551583000001,
+            "status": "passed"
+          },
+          {
+            "id": "build",
+            "command": "npm run build",
+            "exitCode": 0,
+            "stdoutSha256": "d186c0c1766388b06904cc4c8b2e2b31dfb04e1916dead6c31b6e3db5e4423db",
+            "stderrSha256": "655db2ce74ebbed0e781e6f01c323542dac98064ee30bb96bcc2624a023c1ca1",
+            "wallTimeSeconds": 58.772738995000005,
+            "status": "passed"
+          },
+          {
+            "id": "scope",
+            "command": "/home/pbatum/.nvm/versions/node/v22.19.0/bin/node /home/pbatum/vibes/raild/scripts/check-benchmark-scope.mjs --level skyhook-1ip4 --base d163fdb7c4f63620de0fafd65d744da399cec5c3",
+            "exitCode": 0,
+            "stdoutSha256": "8dc23b0603dc9efec55cbcf849ed1dac6e61fe65fbad6be4c9f2d80c63437168",
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "wallTimeSeconds": 0.05840951199999836,
+            "status": "passed"
+          },
+          {
+            "id": "floor",
+            "command": "verify-recorded-gate gates/floor.log --evaluated 01d09e73bf102cde0eb99b147d98ffdf3687b9be",
+            "exitCode": 0,
+            "stdoutSha256": "4d2d08f18f9fabe65e8bf1fe882939d0f1b7b7927ebb807f8c0d28f538f0d8bd",
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "wallTimeSeconds": 0.0008920019999932265,
+            "status": "passed"
+          }
+        ]
+      }
+    },
+    "commit": {
+      "status": "completed",
+      "finishedAt": "2026-11-20T07:50:58.979Z",
+      "data": {
+        "promotionCommit": "60177fed4ec321f001c9351c984be5a3b1a32b6e",
+        "reused": false
+      }
+    }
+  },
+  "failures": [],
+  "updatedAt": "2026-11-20T07:50:58.980Z",
+  "source": {
+    "runId": "run-0x19wiwjn8",
+    "slotId": "1ip4",
+    "themeId": "skyhook",
+    "levelId": "skyhook-1ip4",
+    "title": "Skyhook",
+    "materialsCommit": "8d1ffe738a2886b88c25563e454c197d0b05b119",
+    "evaluatedCommit": "01d09e73bf102cde0eb99b147d98ffdf3687b9be",
+    "payloadCommit": "0278d0e2ecf569fc8730f8c1ca303f76da4f656a",
+    "manifestSha256": "b7256fad1815a2da76f20cfb11304542c68e161c3d43fc462f24273719da2e6d",
+    "definitionSha256": "a26ee079e2c1497c202b3b48b102700bbe17d2fea610a17d44580272103330e9",
+    "evaluatedSha256": "b4cdcddc507f6b16855f9637cfa2f7b5c41bd4905b894c398be787d53ae6eed4",
+    "payloadSha256": "6c985232f5e261614a08a41a723cd889ba92d48ffc94acffa3c72285cbabc832",
+    "payloadDiffSha256": "97a3568b072e9253d0a512a399a154afbad062f86fe01d24303675500362afa8",
+    "sourcePath": "src/benchmark-levels/skyhook-1ip4/",
+    "destinationPath": "src/benchmark-levels/skyhook-1ip4/",
+    "roots": [
+      {
+        "id": "source",
+        "path": "src/benchmark-levels/skyhook-1ip4",
+        "promotedPath": "src/benchmark-levels/skyhook-1ip4",
+        "required": true,
+        "present": true
+      },
+      {
+        "id": "content",
+        "path": "public/level-content/skyhook-1ip4",
+        "promotedPath": "public/level-content/skyhook-1ip4",
+        "required": false,
+        "present": false
+      }
+    ],
+    "baseCommit": "d163fdb7c4f63620de0fafd65d744da399cec5c3"
+  },
+  "promotionCommit": "60177fed4ec321f001c9351c984be5a3b1a32b6e"
+}
