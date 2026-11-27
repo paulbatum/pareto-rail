@@ -392,6 +392,8 @@ The cache is gitignored, holds only hashes, and is never part of the staged uplo
 
 The publication manifest can also list rehearsal transcripts and explicitly selected diagnostic sessions. These affect only the rollout export; they do not publish an entrant or provenance record.
 
+Once a run's transcripts have been uploaded and recorded in `benchmark/manifests/rollouts.json`, its local `stages/**/*.jsonl` files may be pruned to save disk space. Subsequent exports carry forward the recorded file hashes from `benchmark/manifests/rollouts.json` for pruned runs while staging and uploading any locally present runs (since `hf upload` is additive). A run with neither local transcripts nor an existing `rollouts.json` entry still fails the export.
+
 Commit the catalog, public provenance, rollout index, promoted content images, and any public copy changes together.
 
 ### Keep transcript uploads incremental

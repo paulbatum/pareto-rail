@@ -392,12 +392,33 @@ ${sections.join('\n\n')}
 `;
 }
 
+function loadExistingIndex() {
+  if (!fs.existsSync(indexPath)) return { runs: new Map(), diagnostics: new Map() };
+  try {
+    const parsed = JSON.parse(fs.readFileSync(indexPath, 'utf8'));
+    const runs = new Map(
+      (Array.isArray(parsed.runs) ? parsed.runs : [])
+        .filter((r) => r && typeof r.runId === 'string' && Array.isArray(r.files) && r.files.length > 0)
+        .map((r) => [r.runId, r]),
+    );
+    const diagnostics = new Map(
+      (Array.isArray(parsed.diagnostics) ? parsed.diagnostics : [])
+        .filter((d) => d && typeof d.id === 'string' && Array.isArray(d.files) && d.files.length > 0)
+        .map((d) => [d.id, d]),
+    );
+    return { runs, diagnostics };
+  } catch {
+    return { runs: new Map(), diagnostics: new Map() };
+  }
+}
+
 function main() {
   const upload = process.argv.includes('--upload');
   const rescan = process.argv.includes('--rescan');
   const scanner = findLeakScanner();
   const cache = loadScanCache(rulesetFingerprint(scanner), rescan);
   activeScanCache = cache;
+  const existing = loadExistingIndex();
   const publication = JSON.parse(fs.readFileSync(publicationPath, 'utf8'));
   if (!Array.isArray(publication.entrants)) throw new Error('Publication has no entrants array.');
   const entrants = [...publication.entrants].sort((a, b) => a.runId.localeCompare(b.runId));
@@ -410,22 +431,44 @@ function main() {
 
   const index = { dataset: DATASET, baseUrl: `https://huggingface.co/datasets/${DATASET}/resolve/main`, runs: [], diagnostics: [] };
   const allHits = [];
+  let stagedRunCount = 0;
+  let carriedForwardRunCount = 0;
+  let carriedForwardDiagnosticCount = 0;
   fs.rmSync(stagingRoot, { recursive: true, force: true });
 
-  for (const entrant of entrants) {
-    const runDir = path.join(runsRoot, entrant.runId);
-    if (!fs.existsSync(runDir)) throw new Error(`Entrant ${entrant.levelId} references missing run directory ${entrant.runId}.`);
-    const transcripts = collectTranscripts(runDir);
-    if (transcripts.length === 0) throw new Error(`Run ${entrant.runId} has no transcripts.`);
+  function stageOrCarryRun(entry, kindLabel, extraIndexFields = {}) {
+    const runDir = path.join(runsRoot, entry.runId);
+    const transcripts = fs.existsSync(runDir) ? collectTranscripts(runDir) : [];
+    if (transcripts.length === 0) {
+      const prior = existing.runs.get(entry.runId);
+      if (prior) {
+        carriedForwardRunCount += 1;
+        index.runs.push({
+          runId: entry.runId,
+          levelId: entry.levelId,
+          themeId: entry.themeId,
+          configurationId: entry.configurationId,
+          ...extraIndexFields,
+          files: prior.files,
+        });
+        return;
+      }
+      if (!fs.existsSync(runDir)) {
+        throw new Error(`${kindLabel} ${entry.levelId} references missing run directory ${entry.runId}.`);
+      }
+      throw new Error(`Run ${entry.runId} has no transcripts.`);
+    }
+
+    stagedRunCount += 1;
     const files = [];
     for (const { rel, abs } of transcripts) {
       const buffer = fs.readFileSync(abs);
-      const sha256 = scanBuffer(scanner, buffer, path.join(entrant.runId, rel), cache, allHits);
+      const sha256 = scanBuffer(scanner, buffer, path.join(entry.runId, rel), cache, allHits);
       // rollout.jsonl is the harness-native session file, which the Hub's
       // agent-trace viewer renders as long as it stays a raw .jsonl; the
       // supplementary event stream ships gzipped.
       const isRollout = path.basename(rel) === 'rollout.jsonl';
-      const datasetPath = path.join('runs', entrant.runId, isRollout ? rel : `${rel}.gz`);
+      const datasetPath = path.join('runs', entry.runId, isRollout ? rel : `${rel}.gz`);
       if (isRollout) {
         const dest = path.join(stagingRoot, datasetPath);
         fs.mkdirSync(path.dirname(dest), { recursive: true });
@@ -444,68 +487,52 @@ function main() {
     // the rendered assignment (the prompt) and each stage's final message.
     for (const { rel, abs } of collectPreviews(runDir)) {
       const buffer = fs.readFileSync(abs);
-      scanBuffer(scanner, buffer, path.join(entrant.runId, rel), cache, allHits);
-      const dest = path.join(stagingRoot, 'runs', entrant.runId, rel);
+      scanBuffer(scanner, buffer, path.join(entry.runId, rel), cache, allHits);
+      const dest = path.join(stagingRoot, 'runs', entry.runId, rel);
       fs.mkdirSync(path.dirname(dest), { recursive: true });
       fs.writeFileSync(dest, buffer);
     }
     index.runs.push({
-      runId: entrant.runId,
-      levelId: entrant.levelId,
-      themeId: entrant.themeId,
-      configurationId: entrant.configurationId,
-      ...(entrant.retired ? { retired: true } : {}),
+      runId: entry.runId,
+      levelId: entry.levelId,
+      themeId: entry.themeId,
+      configurationId: entry.configurationId,
+      ...extraIndexFields,
       files,
     });
   }
 
+  for (const entrant of entrants) {
+    stageOrCarryRun(entrant, 'Entrant', entrant.retired ? { retired: true } : {});
+  }
+
   for (const rehearsal of rehearsals) {
-    const runDir = path.join(runsRoot, rehearsal.runId);
-    if (!fs.existsSync(runDir)) throw new Error(`Rehearsal ${rehearsal.levelId} references missing run directory ${rehearsal.runId}.`);
-    const transcripts = collectTranscripts(runDir);
-    if (transcripts.length === 0) throw new Error(`Run ${rehearsal.runId} has no transcripts.`);
-    const files = [];
-    for (const { rel, abs } of transcripts) {
-      const buffer = fs.readFileSync(abs);
-      const sha256 = scanBuffer(scanner, buffer, path.join(rehearsal.runId, rel), cache, allHits);
-      const isRollout = path.basename(rel) === 'rollout.jsonl';
-      const datasetPath = path.join('runs', rehearsal.runId, isRollout ? rel : `${rel}.gz`);
-      if (isRollout) {
-        const dest = path.join(stagingRoot, datasetPath);
-        fs.mkdirSync(path.dirname(dest), { recursive: true });
-        fs.writeFileSync(dest, buffer);
-      } else {
-        gzipTo(path.join(stagingRoot, datasetPath), buffer);
-      }
-      files.push({
-        path: datasetPath,
-        rawBytes: buffer.length,
-        sha256,
-      });
-    }
-    for (const { rel, abs } of collectPreviews(runDir)) {
-      const buffer = fs.readFileSync(abs);
-      scanBuffer(scanner, buffer, path.join(rehearsal.runId, rel), cache, allHits);
-      const dest = path.join(stagingRoot, 'runs', rehearsal.runId, rel);
-      fs.mkdirSync(path.dirname(dest), { recursive: true });
-      fs.writeFileSync(dest, buffer);
-    }
-    index.runs.push({
-      runId: rehearsal.runId,
-      levelId: rehearsal.levelId,
-      themeId: rehearsal.themeId,
-      configurationId: rehearsal.configurationId,
-      disposition: 'rehearsal',
-      files,
-    });
+    stageOrCarryRun(rehearsal, 'Rehearsal', { disposition: 'rehearsal' });
   }
 
   for (const diagnostic of diagnostics) {
     if (!diagnostic.runId || !diagnostic.sourcePath) throw new Error(`Diagnostic ${diagnostic.id} needs runId and sourcePath.`);
     const runDir = path.join(runsRoot, diagnostic.runId);
     const source = path.resolve(runDir, diagnostic.sourcePath);
-    if (!source.startsWith(`${path.resolve(runDir)}${path.sep}`) || !fs.existsSync(source)) {
-      throw new Error(`Diagnostic ${diagnostic.id} references missing or unsafe sourcePath ${diagnostic.sourcePath}.`);
+    if (!source.startsWith(`${path.resolve(runDir)}${path.sep}`)) {
+      throw new Error(`Diagnostic ${diagnostic.id} references unsafe sourcePath ${diagnostic.sourcePath}.`);
+    }
+    if (!fs.existsSync(source)) {
+      const prior = existing.diagnostics.get(diagnostic.id);
+      if (prior) {
+        carriedForwardDiagnosticCount += 1;
+        index.diagnostics.push({
+          id: diagnostic.id,
+          runId: diagnostic.runId,
+          status: diagnostic.status,
+          reason: diagnostic.reason,
+          model: diagnostic.model,
+          provider: diagnostic.provider,
+          files: prior.files,
+        });
+        continue;
+      }
+      throw new Error(`Diagnostic ${diagnostic.id} references missing sourcePath ${diagnostic.sourcePath}.`);
     }
     const buffer = fs.readFileSync(source);
     const datasetPath = path.join('diagnostics', diagnostic.id, path.basename(diagnostic.sourcePath));
@@ -529,6 +556,7 @@ function main() {
       }],
     };
     const metadataPath = path.join('diagnostics', diagnostic.id, 'metadata.json');
+    fs.mkdirSync(path.dirname(path.join(stagingRoot, metadataPath)), { recursive: true });
     fs.writeFileSync(path.join(stagingRoot, metadataPath), `${JSON.stringify(metadata, null, 2)}\n`);
     index.diagnostics.push(metadata);
   }
@@ -537,6 +565,7 @@ function main() {
     throw new Error(`Secrets scan found credential-shaped content in transcripts:\n${allHits.map((h) => `  ${h}`).join('\n')}`);
   }
 
+  fs.mkdirSync(stagingRoot, { recursive: true });
   const indexText = `${JSON.stringify(index, null, 2)}\n`;
   fs.writeFileSync(indexPath, indexText);
   fs.writeFileSync(path.join(stagingRoot, 'rollouts.json'), indexText);
@@ -544,7 +573,10 @@ function main() {
 
   const rawTotal = index.runs.reduce((s, r) => s + r.files.reduce((t, f) => t + f.rawBytes, 0), 0)
     + index.diagnostics.reduce((s, d) => s + d.files.reduce((t, f) => t + f.rawBytes, 0), 0);
-  console.log(`Staged ${index.runs.length} runs and ${index.diagnostics.length} diagnostics into ${path.relative(root, stagingRoot)} (${(rawTotal / 1048576).toFixed(0)} MB raw, both secret scans clean).`);
+  const carrySummary = carriedForwardRunCount > 0 || carriedForwardDiagnosticCount > 0
+    ? ` (${stagedRunCount} staged locally, ${carriedForwardRunCount} run(s) and ${carriedForwardDiagnosticCount} diagnostic(s) carried forward from ${path.relative(root, indexPath)})`
+    : '';
+  console.log(`Indexed ${index.runs.length} runs and ${index.diagnostics.length} diagnostics into ${path.relative(root, stagingRoot)}${carrySummary} (${(rawTotal / 1048576).toFixed(0)} MB raw, both secret scans clean).`);
   console.log(`Scanned ${cache.scans} files; reused ${cache.reused} cached clean verdicts${rescan ? ' (--rescan: cache ignored)' : ''}.`);
   console.log(`Wrote ${path.relative(root, indexPath)}.`);
 
