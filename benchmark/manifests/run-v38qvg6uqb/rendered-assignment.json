@@ -1,0 +1,21 @@
+{
+  "template": {
+    "path": "benchmark/prompts/level-assignment.md",
+    "sha256": "6972ad1b2a49900d50a04395d58b92df34cccf06dfe3c4ab1f849e32062a4169"
+  },
+  "theme": {
+    "path": "benchmark/themes/vespers.md",
+    "sha256": "c0866c43804268b700a568a31382462e4e50b2500b99bd2148d88924e0adc83f"
+  },
+  "recipe": {
+    "path": "benchmark/recipes/pi-cli.md",
+    "sha256": "477e689df69cc495259e7a2be185d950cbd94ff7df8107c5842bf3b549d06d8c"
+  },
+  "rendering": {
+    "path": "/home/pbatum/vibes/raild/benchmark/private/runs/run-v38qvg6uqb/rendered-assignment.md",
+    "sha256": "f526dc81443edd11a7d3bd37bab0b97337f5278a603cd82f8565f89eeb98aa70"
+  },
+  "baseRendering": {
+    "sha256": "f526dc81443edd11a7d3bd37bab0b97337f5278a603cd82f8565f89eeb98aa70"
+  }
+}

@@ -635,6 +635,13 @@
       "configurationId": "agy-gemini-3-7-flash-high"
     },
     {
+      "runId": "run-v38qvg6uqb",
+      "levelId": "vespers-8qvg",
+      "themeId": "vespers",
+      "configurationId": "pi-openrouter-deepseek-v4-flash-max",
+      "retired": true
+    },
+    {
       "runId": "run-v3c8vrhdys",
       "levelId": "vespers-c8vr",
       "themeId": "vespers",

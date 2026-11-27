@@ -1,0 +1,24 @@
+{
+  "result": "completed",
+  "exitCode": 0,
+  "timedOut": false,
+  "sessionId": "019fbeca-8eb5-7806-a53c-7f7282559529",
+  "usageSha256": "791eefe2285d9bd7c7159f0a6c2704a3555a4efb57d003bc0c433a48c00913d6",
+  "eventLogSha256": "56dcd478962699f49d277aa2d4772cc2a5b8056f3da898780501b7d302e3f807",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "eventLog": {
+    "retained": "all events except message_update",
+    "droppedLines": 253699,
+    "files": [
+      {
+        "path": "events.jsonl",
+        "droppedLines": 253699
+      }
+    ]
+  },
+  "rollout": {
+    "captured": true,
+    "sourcePath": "/home/pbatum/vibes/raild/benchmark/private/runs/run-v38qvg6uqb/harness-home/sessions/--tmp-pareto-rail-run-v38qvg6uqb--/2026-08-01T19-26-13-685Z_019fbeca-8eb5-7806-a53c-7f7282559529.jsonl",
+    "sha256": "0faa15dc9e70da7f663a9ebaf5a6be0f9b09525db329a4c4ea26c31ddfffa9f8"
+  }
+}

@@ -1875,6 +1875,25 @@
       ]
     },
     {
+      "runId": "run-v38qvg6uqb",
+      "levelId": "vespers-8qvg",
+      "themeId": "vespers",
+      "configurationId": "pi-openrouter-deepseek-v4-flash-max",
+      "retired": true,
+      "files": [
+        {
+          "path": "runs/run-v38qvg6uqb/stages/solo/pi/rollout.jsonl",
+          "rawBytes": 2561195,
+          "sha256": "0faa15dc9e70da7f663a9ebaf5a6be0f9b09525db329a4c4ea26c31ddfffa9f8"
+        },
+        {
+          "path": "runs/run-v38qvg6uqb/stages/solo/pi/events.jsonl.gz",
+          "rawBytes": 11506413,
+          "sha256": "56dcd478962699f49d277aa2d4772cc2a5b8056f3da898780501b7d302e3f807"
+        }
+      ]
+    },
+    {
       "runId": "run-v3c8vrhdys",
       "levelId": "vespers-c8vr",
       "themeId": "vespers",

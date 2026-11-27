@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 2,
+  "benchmarkVersion": "v3",
+  "runId": "run-v38qvg6uqb",
+  "slotId": "8qvg",
+  "configuration": {
+    "id": "pi-openrouter-deepseek-v4-flash-max"
+  },
+  "theme": {
+    "id": "vespers",
+    "path": "benchmark/themes/vespers.md",
+    "sha256": "c0866c43804268b700a568a31382462e4e50b2500b99bd2148d88924e0adc83f"
+  },
+  "baseline": {
+    "materialsCommit": "712404f9041571d41a30624f02ab8f374a7e5719",
+    "entrantBaseline": {
+      "kind": "git-commit",
+      "identifier": "77173b463dad124e56dcbecbb0ff740c6f3687e5"
+    },
+    "guard": {
+      "policy": "scrubbed",
+      "violations": []
+    }
+  },
+  "recipe": {
+    "path": "benchmark/recipes/pi-cli.md",
+    "sha256": "477e689df69cc495259e7a2be185d950cbd94ff7df8107c5842bf3b549d06d8c"
+  },
+  "controller": {
+    "commit": "f579e205e5c0f97d85a21880317bd16f66188da7"
+  },
+  "timing": {
+    "startedAt": "2026-08-01T19:25:56.037Z",
+    "finishedAt": "2026-08-01T20:27:26.195Z",
+    "wallTimeSeconds": 3690.158
+  },
+  "stages": [
+    {
+      "id": "deepseek/deepseek-v4-flash-0731",
+      "role": "solo",
+      "model": {
+        "provider": "pi provider openrouter",
+        "snapshotId": "deepseek/deepseek-v4-flash-0731"
+      },
+      "promptSha256": "f526dc81443edd11a7d3bd37bab0b97337f5278a603cd82f8565f89eeb98aa70",
+      "harness": {
+        "name": "pi",
+        "version": "0.80.10"
+      },
+      "sessionId": "019fbeca-8eb5-7806-a53c-7f7282559529",
+      "rolloutArtifactSha256": "0faa15dc9e70da7f663a9ebaf5a6be0f9b09525db329a4c4ea26c31ddfffa9f8",
+      "outputArtifactSha256": "56dcd478962699f49d277aa2d4772cc2a5b8056f3da898780501b7d302e3f807",
+      "startedAt": "2026-08-01T19:26:12.997Z",
+      "finishedAt": "2026-08-01T20:27:08.786Z",
+      "wallTimeSeconds": 3349.3697266910003,
+      "result": "completed",
+      "entrantSandbox": true,
+      "usage": {
+        "inputTokens": 225937,
+        "outputTokens": 261147,
+        "cacheReadInputTokens": 66312320
+      },
+      "pricing": {
+        "status": "measured",
+        "costUsd": 0.2904268359999999,
+        "source": "ccusage"
+      }
+    }
+  ],
+  "cost": {
+    "currency": "USD",
+    "status": "measured",
+    "totalUsd": 0.2904268359999999,
+    "orchestrationTreatment": "none",
+    "costSource": {
+      "tool": "ccusage",
+      "version": "20.0.17",
+      "view": "pi",
+      "command": "ccusage pi session --json",
+      "basis": "metered"
+    },
+    "reconciliation": {
+      "status": "agreed",
+      "source": "harness result event modelUsage"
+    },
+    "models": [
+      {
+        "modelName": "deepseek/deepseek-v4-flash-0731",
+        "usageSource": "agreed",
+        "costUsd": 0.2904268359999999,
+        "inputTokens": 225937,
+        "outputTokens": 261147,
+        "cacheReadTokens": 66312320,
+        "cacheWriteTokens": 0
+      }
+    ]
+  },
+  "gates": [
+    {
+      "id": "typecheck",
+      "command": "npm run typecheck",
+      "status": "passed",
+      "exitCode": 0,
+      "wallTimeSeconds": 1.818872412,
+      "outputSha256": "c07486b7747bd61ae8893c31ebcfb868742cbf027a3752157179d26ed13e8657"
+    },
+    {
+      "id": "build",
+      "command": "npm run build",
+      "status": "passed",
+      "exitCode": 0,
+      "wallTimeSeconds": 3.585385134,
+      "outputSha256": "0ed4fa4a066fa0c150b85763ab227eb5cbc6989ef0cc526155531eb072cd95e5"
+    },
+    {
+      "id": "scope",
+      "command": "/home/pbatum/.nvm/versions/node/v22.19.0/bin/node /home/pbatum/vibes/raild/scripts/check-benchmark-scope.mjs --level vespers-8qvg --base 77173b463dad124e56dcbecbb0ff740c6f3687e5",
+      "status": "passed",
+      "exitCode": 0,
+      "wallTimeSeconds": 0.03753562099999999,
+      "outputSha256": "8dc23b0603dc9efec55cbcf849ed1dac6e61fe65fbad6be4c9f2d80c63437168"
+    },
+    {
+      "id": "floor",
+      "command": "npm run check:floor -- --level vespers-8qvg",
+      "status": "passed",
+      "exitCode": 0,
+      "wallTimeSeconds": 7.076041700999999,
+      "outputSha256": "0d96f52aad2f6416a7496fb2ac7c3a1f56ea0bb87ea447a3aa9f273001160783"
+    }
+  ],
+  "output": {
+    "sourceRoot": "src/benchmark-levels",
+    "levelId": "vespers-8qvg",
+    "title": "Vespers",
+    "evaluated": {
+      "commit": "c19571d2d2130b0c1ad13c4111acca878ab3cbaf",
+      "branch": "benchmark-run-run-v38qvg6uqb"
+    },
+    "payload": {
+      "commit": "df55a191717d71a1b9780da4ae5c24793ac8d780",
+      "branch": "benchmark-payload-run-v38qvg6uqb"
+    }
+  },
+  "disposition": {
+    "status": "playable"
+  }
+}

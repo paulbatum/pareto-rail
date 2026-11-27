@@ -1,0 +1,28 @@
+{
+  "executable": "pi",
+  "arguments": [
+    "--print",
+    "--mode",
+    "json",
+    "--approve",
+    "--offline",
+    "--no-extensions",
+    "--thinking",
+    "max",
+    "--model",
+    "deepseek/deepseek-v4-flash-0731",
+    "--provider",
+    "openrouter",
+    "--extension",
+    "/home/pbatum/vibes/raild/scripts/benchmark/pi-sandbox-extension.js"
+  ],
+  "cliVersion": "0.80.10",
+  "cliVersionStderr": "",
+  "workingDirectory": "/tmp/pareto-rail-run-v38qvg6uqb",
+  "startedAt": "2026-08-01T19:26:12.997Z",
+  "finishedAt": "2026-08-01T20:27:08.786Z",
+  "wallTimeSeconds": 3349.3697266910003,
+  "timeoutSeconds": 43200,
+  "exitCode": 0,
+  "timedOut": false
+}

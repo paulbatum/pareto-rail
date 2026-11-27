@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "runId": "run-v38qvg6uqb",
+  "status": "completed",
+  "currentCheckpoint": null,
+  "checkpoints": {
+    "validation": {
+      "status": "completed",
+      "finishedAt": "2026-08-01T20:31:06.251Z",
+      "data": {
+        "source": {
+          "runId": "run-v38qvg6uqb",
+          "slotId": "8qvg",
+          "themeId": "vespers",
+          "levelId": "vespers-8qvg",
+          "title": "Vespers",
+          "materialsCommit": "712404f9041571d41a30624f02ab8f374a7e5719",
+          "evaluatedCommit": "c19571d2d2130b0c1ad13c4111acca878ab3cbaf",
+          "payloadCommit": "df55a191717d71a1b9780da4ae5c24793ac8d780",
+          "manifestSha256": "e3ac019c7c3eefbce3316e888afe80b25c97498a412d8210639da5836d99ff8f",
+          "definitionSha256": "8cf98013eaee80b281dbd571f351162c7f49db69da1a4b8ef643947b05dada89",
+          "evaluatedSha256": "c3f1722c63978fba73703923fcaf40bcbde7e9c6e855abee81750e3909440041",
+          "payloadSha256": "afefe4871c7ff6f9fac465c5e9e9e08a6c009ff2b9580118689562c204eb1a1a",
+          "payloadDiffSha256": "5d6c18de6ef3151f09fe608b7556e9274115fdaefd629ed646e490f9a45cb047",
+          "sourcePath": "src/benchmark-levels/vespers-8qvg/",
+          "destinationPath": "src/benchmark-levels/vespers-8qvg/",
+          "roots": [
+            {
+              "id": "source",
+              "path": "src/benchmark-levels/vespers-8qvg",
+              "promotedPath": "src/benchmark-levels/vespers-8qvg",
+              "required": true,
+              "present": true
+            },
+            {
+              "id": "content",
+              "path": "public/level-content/vespers-8qvg",
+              "promotedPath": "public/level-content/vespers-8qvg",
+              "required": false,
+              "present": false
+            }
+          ],
+          "baseCommit": "563c1ab8c0b8ff1286bcbb8ab7dcab41a85196c3"
+        }
+      }
+    },
+    "extraction": {
+      "status": "completed",
+      "finishedAt": "2026-08-01T20:31:06.414Z",
+      "data": {
+        "roots": [
+          {
+            "id": "source",
+            "destination": "src/benchmark-levels/vespers-8qvg/",
+            "files": 15,
+            "reused": false
+          }
+        ]
+      }
+    },
+    "conversion": {
+      "status": "completed",
+      "finishedAt": "2026-08-01T20:31:06.416Z",
+      "data": {
+        "images": [],
+        "descriptor": null
+      }
+    },
+    "application": {
+      "status": "completed",
+      "finishedAt": "2026-08-01T20:31:06.561Z",
+      "data": {
+        "destination": "src/benchmark-levels/vespers-8qvg/",
+        "verifiedFiles": 15
+      }
+    },
+    "catalog": {
+      "status": "completed",
+      "finishedAt": "2026-08-01T20:32:03.799Z",
+      "data": {
+        "checks": [
+          {
+            "id": "typecheck",
+            "command": "npm run typecheck",
+            "exitCode": 0,
+            "stdoutSha256": "c07486b7747bd61ae8893c31ebcfb868742cbf027a3752157179d26ed13e8657",
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "wallTimeSeconds": 3.5851097389999995,
+            "status": "passed"
+          },
+          {
+            "id": "build",
+            "command": "npm run build",
+            "exitCode": 0,
+            "stdoutSha256": "2ce978eee0c616185179d7cec293c5bce95bd6c82dd53dc87748c468aa097a12",
+            "stderrSha256": "e40df379b3ca806791529144da53b048cf1a232201fdfc817692665ba9ad0093",
+            "wallTimeSeconds": 23.196685142000003,
+            "status": "passed"
+          },
+          {
+            "id": "scope",
+            "command": "/home/pbatum/.nvm/versions/node/v22.19.0/bin/node /home/pbatum/vibes/raild/scripts/check-benchmark-scope.mjs --level vespers-8qvg --base 563c1ab8c0b8ff1286bcbb8ab7dcab41a85196c3",
+            "exitCode": 0,
+            "stdoutSha256": "8dc23b0603dc9efec55cbcf849ed1dac6e61fe65fbad6be4c9f2d80c63437168",
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "wallTimeSeconds": 0.055985634000000575,
+            "status": "passed"
+          },
+          {
+            "id": "floor",
+            "command": "npm run check:floor -- --level vespers-8qvg",
+            "exitCode": 0,
+            "stdoutSha256": "af7b1d5d67bbd2527d76671fb562335e3cd067d37858372c57cebd7339371a0f",
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "wallTimeSeconds": 27.48411234,
+            "status": "passed"
+          }
+        ]
+      }
+    },
+    "commit": {
+      "status": "completed",
+      "finishedAt": "2026-08-01T20:32:03.879Z",
+      "data": {
+        "promotionCommit": "be4c59c150181364955fac2b1b1d2c8d9f2e649b",
+        "reused": false
+      }
+    }
+  },
+  "failures": [],
+  "updatedAt": "2026-08-01T20:32:03.880Z",
+  "source": {
+    "runId": "run-v38qvg6uqb",
+    "slotId": "8qvg",
+    "themeId": "vespers",
+    "levelId": "vespers-8qvg",
+    "title": "Vespers",
+    "materialsCommit": "712404f9041571d41a30624f02ab8f374a7e5719",
+    "evaluatedCommit": "c19571d2d2130b0c1ad13c4111acca878ab3cbaf",
+    "payloadCommit": "df55a191717d71a1b9780da4ae5c24793ac8d780",
+    "manifestSha256": "e3ac019c7c3eefbce3316e888afe80b25c97498a412d8210639da5836d99ff8f",
+    "definitionSha256": "8cf98013eaee80b281dbd571f351162c7f49db69da1a4b8ef643947b05dada89",
+    "evaluatedSha256": "c3f1722c63978fba73703923fcaf40bcbde7e9c6e855abee81750e3909440041",
+    "payloadSha256": "afefe4871c7ff6f9fac465c5e9e9e08a6c009ff2b9580118689562c204eb1a1a",
+    "payloadDiffSha256": "5d6c18de6ef3151f09fe608b7556e9274115fdaefd629ed646e490f9a45cb047",
+    "sourcePath": "src/benchmark-levels/vespers-8qvg/",
+    "destinationPath": "src/benchmark-levels/vespers-8qvg/",
+    "roots": [
+      {
+        "id": "source",
+        "path": "src/benchmark-levels/vespers-8qvg",
+        "promotedPath": "src/benchmark-levels/vespers-8qvg",
+        "required": true,
+        "present": true
+      },
+      {
+        "id": "content",
+        "path": "public/level-content/vespers-8qvg",
+        "promotedPath": "public/level-content/vespers-8qvg",
+        "required": false,
+        "present": false
+      }
+    ],
+    "baseCommit": "563c1ab8c0b8ff1286bcbb8ab7dcab41a85196c3"
+  },
+  "promotionCommit": "be4c59c150181364955fac2b1b1d2c8d9f2e649b"
+}

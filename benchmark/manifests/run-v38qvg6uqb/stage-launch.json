@@ -1,0 +1,30 @@
+{
+  "command": [
+    "/home/pbatum/.nvm/versions/node/v22.19.0/bin/node",
+    "/home/pbatum/vibes/raild/scripts/benchmark/pi-cli.mjs",
+    "--worktree",
+    "/tmp/pareto-rail-run-v38qvg6uqb",
+    "--prompt",
+    "/home/pbatum/vibes/raild/benchmark/private/runs/run-v38qvg6uqb/rendered-assignment.md",
+    "--out",
+    "/home/pbatum/vibes/raild/benchmark/private/runs/run-v38qvg6uqb/stages/solo/pi",
+    "--model",
+    "deepseek/deepseek-v4-flash-0731",
+    "--effort",
+    "max",
+    "--timeout-seconds",
+    "43200",
+    "--provider",
+    "openrouter",
+    "--sandbox",
+    "true"
+  ],
+  "exitCode": 0,
+  "startedAt": "2026-08-01T19:26:10.929Z",
+  "finishedAt": "2026-08-01T20:27:08.944Z",
+  "wallTimeSeconds": 3351.595307959,
+  "stdoutSha256": "8dbfec959db2e2b386f235207aad3630859ec97a20eea6915dce7e6739314042",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout": "{\"sessionId\":\"019fbeca-8eb5-7806-a53c-7f7282559529\",\"usage\":{\"inputTokens\":225937,\"outputTokens\":261147,\"cacheReadTokens\":66312320,\"cacheWriteTokens\":0,\"reasoningTokens\":159126,\"vendorFields\":{\"modelUsage\":{\"deepseek/deepseek-v4-flash-0731\":{\"outputTokens\":261147,\"costUSD\":0.2904268359999999}}}},\"wallTimeSeconds\":3349.3697266910003}\n",
+  "stderr": ""
+}

@@ -235,6 +235,13 @@ export const configurationLabels = {
     effort: 'max',
     workflowSummary: 'One fresh unattended pi session driving Kimi K3 over OpenRouter. The model plans, implements, reviews, and verifies its own level without subagents or operator feedback.',
   },
+  'pi-openrouter-deepseek-v4-flash-max': {
+    modelName: 'DeepSeek V4 Flash',
+    workflowName: 'solo',
+    primaryModel: 'deepseek/deepseek-v4-flash-0731',
+    effort: 'max',
+    workflowSummary: 'One fresh unattended pi session driving DeepSeek V4 Flash over OpenRouter. The model plans, implements, reviews, and verifies its own level without subagents or operator feedback.',
+  },
 };
 
 // Publication scope: a configuration is published only when it carries a public
@@ -272,6 +279,7 @@ export const PUBLISHED_CONFIGURATIONS = new Set([
   'pi-openrouter-kimi-k3-max',
   'pi-openrouter-muse-spark-1-3-high',
   'pi-openrouter-union-alpha-high',
+  'pi-openrouter-deepseek-v4-flash-max',
 ]);
 
 const delegationIntroduction = 'Your work will be evaluated on a quality/cost pareto curve. Therefore you are encouraged to use your built in support for delegating work to subagents running cheaper models.';

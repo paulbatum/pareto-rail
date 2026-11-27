@@ -1,0 +1,22 @@
+{
+  "runId": "run-v38qvg6uqb",
+  "slotId": "8qvg",
+  "levelId": "vespers-8qvg",
+  "themeId": "vespers",
+  "themePath": "benchmark/themes/vespers.md",
+  "configurationId": "pi-openrouter-deepseek-v4-flash-max",
+  "recipePath": "benchmark/recipes/pi-cli.md",
+  "kind": "benchmark",
+  "stage": {
+    "adapter": "pi-cli",
+    "model": "deepseek/deepseek-v4-flash-0731",
+    "provider": "openrouter",
+    "effort": "max",
+    "timeoutSeconds": 43200
+  },
+  "entrantBaseline": "77173b463dad124e56dcbecbb0ff740c6f3687e5",
+  "benchmarkVersion": "v3",
+  "baselinePolicy": "scrubbed",
+  "materialsCommit": "712404f9041571d41a30624f02ab8f374a7e5719",
+  "levelTitle": "Vespers"
+}
